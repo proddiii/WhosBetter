@@ -5,7 +5,7 @@ const { randomBytes } = require('node:crypto');
 const { readFile } = require('node:fs/promises');
 const { networkInterfaces } = require('node:os');
 const { join } = require('node:path');
-const { makeRound, settle, transition } = require('./dist/game.js');
+const { cards, makeRound, settle, transition } = require('./dist/game.js');
 
 const port = Number(process.env.PORT ?? 4173);
 const maxRooms = 150;
@@ -16,6 +16,8 @@ const files = new Map([
   ['/styles.css', 'text/css; charset=utf-8'],
   ['/app.js', 'text/javascript; charset=utf-8'],
   ['/game.js', 'text/javascript; charset=utf-8'],
+  ['/assets/cover.jpg', 'image/jpeg'],
+  ...cards.map((_, index) => [`/assets/card-${index + 1}.jpg`, 'image/jpeg']),
 ]);
 
 function lanAddress() {
@@ -84,8 +86,8 @@ async function handle(request, response) {
   }
 
   const path = pathname === '/' ? '/index.html' : pathname;
-  const isImage = /^\/assets\/(?:card-(?:[1-9]|1[0-2])|cover)\.jpg$/.test(path);
-  const mime = isImage ? 'image/jpeg' : files.get(path);
+  const mime = files.get(path);
+  const isImage = mime === 'image/jpeg';
   if ((request.method === 'GET' || request.method === 'HEAD') && mime) {
     const file = await readFile(join(__dirname, 'dist', path.slice(1)));
     response.writeHead(200, { 'Content-Type': mime, 'Content-Length': file.length, 'Cache-Control': isImage ? 'public, max-age=3600' : 'no-cache' });

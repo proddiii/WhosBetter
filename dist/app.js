@@ -96,9 +96,11 @@ function render(next) {
     status.textContent = finished ? `Верных ответов: ${state.correct[index]}` : active ? 'Ход игрока' : 'Ожидает хода';
   });
 
-  $('question').classList.toggle('has-image', running);
-  $('question-art').hidden = !running;
-  if (running && card !== loadedCard) {
+  const showImage = running || paused;
+  $('question').classList.toggle('has-image', showImage);
+  $('question').classList.toggle('is-paused', paused);
+  $('question-art').hidden = !showImage;
+  if (showImage && card !== loadedCard) {
     $('question-art').style.backgroundImage = `url('assets/card-${card + 1}.jpg')`;
     loadedCard = card;
   }

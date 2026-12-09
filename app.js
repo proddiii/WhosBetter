@@ -10,6 +10,8 @@ const hostKey = new URLSearchParams(location.hash.slice(1)).get('key');
 const roomPattern = /^[A-F0-9]{6}$/;
 const storageKey = code => `whos-better-room-${code}`;
 const buttons = [...document.querySelectorAll('[data-action]')];
+const setupForm = $('create-room');
+const soloChoices = [...$('solo-choices').querySelectorAll('button')];
 const timers = [$('timer-one'), $('timer-two')].map(timer => ({
   name: timer.querySelector('.player'),
   time: timer.querySelector('.time'),
@@ -72,7 +74,8 @@ function createLocal(options) {
 function renderClock() {
   if (!state) return;
   const remaining = game.remainingAt(state, Date.now() + clockOffset);
-  timers.forEach(({ time, meter }, index) => {
+  timers.forEach(({ time, meter, timer }, index) => {
+    if (timer.hidden) return;
     const seconds = String(Math.ceil(remaining[index] / 1000)).padStart(2, '0');
     if (time.textContent !== seconds) time.textContent = seconds;
     meter.style.transform = `scaleX(${remaining[index] / (state.seconds * 1000)})`;
@@ -86,14 +89,17 @@ function render(next) {
   const ready = state.status === 'ready';
   const paused = state.status === 'paused';
   const finished = state.status === 'finished';
+  const solo = state.mode === 'solo';
   const activeName = state.names[state.active];
   const card = state.order[state.index];
 
   timers.forEach(({ name, status, timer }, index) => {
+    timer.hidden = index >= state.names.length;
+    if (timer.hidden) return;
     name.textContent = state.names[index];
     const active = !finished && state.active === index;
     timer.classList.toggle('active', active);
-    status.textContent = finished ? `Верных ответов: ${state.correct[index]}` : active ? 'Ход игрока' : 'Ожидает хода';
+    status.textContent = solo ? '' : finished ? `Верных ответов: ${state.correct[index]}` : active ? 'Ход игрока' : 'Ожидает хода';
   });
 
   const showImage = running || paused;
@@ -115,20 +121,27 @@ function render(next) {
   if (ready) {
     $('round-status').textContent = 'ГОТОВНОСТЬ';
     $('round-title').textContent = 'Угадайте персонажа';
-    $('round-description').textContent = `Первым отвечает ${activeName}. Ждём ведущего.`;
+    $('round-description').textContent = solo ? 'Выберите один из двух ответов.' : `Первым отвечает ${activeName}. Ждём ведущего.`;
   }
   if (paused) {
-    $('round-status').textContent = 'ТАЙМЕРЫ ОСТАНОВЛЕНЫ';
+    $('round-status').textContent = solo ? 'ТАЙМЕР ОСТАНОВЛЕН' : 'ТАЙМЕРЫ ОСТАНОВЛЕНЫ';
     $('round-title').textContent = 'Пауза';
-    $('round-description').textContent = `Следующий ответ за игроком «${activeName}».`;
+    $('round-description').textContent = solo ? '' : `Следующий ответ за игроком «${activeName}».`;
   }
   if (finished) {
     $('round-status').textContent = state.reason === 'time' ? 'ВРЕМЯ ВЫШЛО' : 'КАРТОЧКИ ЗАКОНЧИЛИСЬ';
-    $('round-title').textContent = state.winner === null ? 'Ничья' : `Победа — ${state.names[state.winner]}!`;
-    $('round-description').textContent = state.reason === 'deck' ? 'Результат определило оставшееся время.' : '';
+    if (solo) {
+      $('round-title').textContent = 'Раунд завершён';
+      $('round-description').textContent = `Верных ответов: ${state.correct[0]} из ${state.order.length}.`;
+    } else {
+      $('round-title').textContent = state.winner === null ? 'Ничья' : `Победа — ${state.names[state.winner]}!`;
+      $('round-description').textContent = state.reason === 'deck' ? 'Результат определило оставшееся время.' : '';
+    }
   }
 
-  if (isHost) {
+  if (solo) {
+    renderSoloControls({ running, ready, paused, finished });
+  } else if (isHost) {
     $('answer').hidden = ready || finished;
     $('answer-main').textContent = ready || finished ? '' : game.cards[card][0];
     $('answer-alias').textContent = ready || finished ? '' : game.cards[card][1];
@@ -144,6 +157,68 @@ function render(next) {
   }
   renderClock();
 }
+
+function renderSoloControls({ running, ready, paused, finished }) {
+  $('solo-title').hidden = !running;
+  $('solo-choices').hidden = !running;
+  $('solo-start').hidden = !ready && !paused;
+  $('solo-start').textContent = paused ? 'Продолжить' : 'Начать раунд';
+  $('solo-pause').hidden = !running;
+  $('solo-replay').hidden = !finished;
+  $('solo-home').hidden = !finished;
+  if (running) {
+    state.choices[state.index].forEach((choice, index) => {
+      soloChoices[index].textContent = game.cards[choice][0];
+    });
+  }
+}
+
+function openSolo(seconds) {
+  $('lobby').hidden = true;
+  $('arena').hidden = false;
+  $('host-panel').hidden = true;
+  $('solo-panel').hidden = false;
+  $('arena-label').textContent = 'СОЛО';
+  document.body.classList.add('solo-mode');
+
+  const round = game.makeRound({ seconds, mode: 'solo' });
+  render(game.transition(round, 'start', Date.now()));
+  soloChoices[0].focus({ preventScroll: true });
+  setInterval(() => {
+    render(game.settle(state, Date.now()));
+    renderClock();
+  }, 60);
+}
+
+soloChoices.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    if (state?.status !== 'running') return;
+    const now = Date.now();
+    if (now >= state.deadline) {
+      render(game.settle(state, now));
+      return;
+    }
+    const correct = state.choices[state.index][index] === state.order[state.index];
+    $('solo-feedback').textContent = correct ? 'Верно' : 'Неверно. −3 с';
+    render(game.transition(state, correct ? 'correct' : 'pass', now));
+  });
+});
+
+$('solo-pause').addEventListener('click', () => {
+  render(game.transition(state, 'pause', Date.now()));
+  $('solo-start').focus({ preventScroll: true });
+});
+$('solo-start').addEventListener('click', () => {
+  render(game.transition(state, 'start', Date.now()));
+  soloChoices[0].focus({ preventScroll: true });
+});
+$('solo-replay').addEventListener('click', () => {
+  const now = Date.now();
+  $('solo-feedback').textContent = '';
+  const round = game.transition(state, 'rematch', now);
+  render(game.transition(round, 'start', now));
+  soloChoices[0].focus({ preventScroll: true });
+});
 
 async function captureRoom(server) {
   if (server) {
@@ -187,13 +262,36 @@ async function act(action, server) {
   }
 }
 
+function updateLobbyMode() {
+  const solo = setupForm.elements.mode.value === 'solo';
+  $('player-fields').hidden = solo;
+  $('screen-toggle').hidden = solo;
+  $('mode-description').textContent = solo ? 'Угадайте персонажа из двух вариантов.' : 'Два игрока отвечают вслух. Ведущий сверяет ответы.';
+  $('time-label').textContent = solo ? 'Время на раунд' : 'Время на игрока';
+  $('create-submit').textContent = solo ? 'Начать соло' : 'Подготовить дуэль';
+  $('rule-correct').textContent = solo ? 'Появляется следующая карточка.' : 'Ход переходит сопернику.';
+  $('rule-penalty-title').textContent = solo ? 'Неверно' : 'Пропуск';
+  $('rule-penalty').textContent = solo ? 'Новая карточка и штраф 3 секунды.' : 'Новая карточка, тот же ход.';
+  $('rule-time').textContent = solo ? 'Игра покажет число верных ответов.' : 'Побеждает другой игрок.';
+}
+
+setupForm.addEventListener('change', event => {
+  if (event.target.name === 'mode') updateLobbyMode();
+});
+updateLobbyMode();
+
 $('screen-toggle').addEventListener('click', () => $('join-dialog').showModal());
-$('create-room').addEventListener('submit', async event => {
+setupForm.addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.currentTarget;
   const submit = event.submitter || form.querySelector('button');
   const values = new FormData(form);
-  const options = { names: [values.get('one'), values.get('two')], seconds: Number(values.get('seconds')) };
+  const seconds = Number(values.get('seconds'));
+  if (values.get('mode') === 'solo') {
+    openSolo(seconds);
+    return;
+  }
+  const options = { names: [values.get('one'), values.get('two')], seconds };
   submit.disabled = true;
   setMessage('create-error', '');
   try {

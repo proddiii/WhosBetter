@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
-  <meta name="description" content="Онлайн-дуэль на время для двух игроков по разным темам.">
+  <meta name="description" content="Угадывайте на время по разным темам в дуэли с ведущим или в соло.">
   <meta property="og:title" content="Кто знает больше?">
-  <meta property="og:description" content="Онлайн-дуэль на время для двух игроков по разным темам.">
+  <meta property="og:description" content="Угадывайте на время по разным темам в дуэли с ведущим или в соло.">
   <title>Кто знает больше?</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="game.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script defer src="game.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <header class="top">
@@ -25,44 +25,52 @@
       <section class="cover" aria-labelledby="cover-title">
         <div class="cover-art" aria-hidden="true"></div>
         <div class="cover-content">
-          <p class="category">ТЕМА ДУЭЛИ</p>
+          <p class="category">ТЕМА ИГРЫ</p>
           <h1 id="cover-title">МСТИТЕЛИ</h1>
-          <p class="cover-subtitle">Онлайн-дуэль на время для двух игроков по разным темам.</p>
+          <p class="cover-subtitle">Угадывайте на время по разным темам.</p>
         </div>
       </section>
 
       <section class="setup" aria-labelledby="setup-title">
-        <p class="category">РЕЖИМ С ВЕДУЩИМ</p>
-        <h2 id="setup-title">Новая дуэль</h2>
-        <p>Два игрока отвечают вслух. Ведущий управляет ходом игры.</p>
+        <h2 id="setup-title">Новая игра</h2>
+        <p id="mode-description">Два игрока отвечают вслух. Ведущий сверяет ответы.</p>
         <form id="create-room">
-          <label for="name-one">Игрок 1</label>
-          <input type="text" id="name-one" name="one" maxlength="24" autocomplete="off" placeholder="Введите имя">
-          <label for="name-two">Игрок 2</label>
-          <input type="text" id="name-two" name="two" maxlength="24" autocomplete="off" placeholder="Введите имя">
           <fieldset>
-            <legend>Время на игрока</legend>
-            <div class="durations">
+            <legend>Режим игры</legend>
+            <div class="segmented">
+              <label><input type="radio" name="mode" value="duel" checked><span>Дуэль</span></label>
+              <label><input type="radio" name="mode" value="solo"><span>Соло</span></label>
+            </div>
+          </fieldset>
+          <div class="player-fields" id="player-fields">
+            <label for="name-one">Игрок 1</label>
+            <input type="text" id="name-one" name="one" maxlength="24" autocomplete="off" placeholder="Введите имя">
+            <label for="name-two">Игрок 2</label>
+            <input type="text" id="name-two" name="two" maxlength="24" autocomplete="off" placeholder="Введите имя">
+          </div>
+          <fieldset>
+            <legend id="time-label">Время на игрока</legend>
+            <div class="segmented">
               <label><input type="radio" name="seconds" value="30"><span>30 сек</span></label>
               <label><input type="radio" name="seconds" value="45" checked><span>45 сек</span></label>
               <label><input type="radio" name="seconds" value="60"><span>60 сек</span></label>
             </div>
           </fieldset>
-          <button type="submit" class="primary wide">Подготовить дуэль</button>
+          <button type="submit" class="primary wide" id="create-submit">Подготовить дуэль</button>
           <p class="error" id="create-error" role="alert" hidden></p>
         </form>
       </section>
     </div>
 
-    <section class="rules" aria-label="Правила дуэли">
-      <div><i class="rule-icon" aria-hidden="true">↔</i><div><h3>Верно</h3><p>Ход переходит сопернику.</p></div></div>
-      <div><i class="rule-icon" aria-hidden="true">−3</i><div><h3>Пропуск</h3><p>Новая карточка, тот же ход.</p></div></div>
-      <div><i class="rule-icon" aria-hidden="true">◷</i><div><h3>Время вышло</h3><p>Побеждает другой игрок.</p></div></div>
+    <section class="rules" aria-label="Правила игры">
+      <div><i class="rule-icon" aria-hidden="true">↔</i><div><h3>Верно</h3><p id="rule-correct">Ход переходит сопернику.</p></div></div>
+      <div><i class="rule-icon" aria-hidden="true">−3</i><div><h3 id="rule-penalty-title">Пропуск</h3><p id="rule-penalty">Новая карточка, тот же ход.</p></div></div>
+      <div><i class="rule-icon" aria-hidden="true">◷</i><div><h3>Время вышло</h3><p id="rule-time">Побеждает другой игрок.</p></div></div>
     </section>
   </main>
 
   <main class="container arena" id="arena" hidden>
-    <div class="arena-heading"><div><p class="category">ТЕМА ДУЭЛИ</p><h1>Мстители</h1></div><p id="room-id" class="room-id"></p></div>
+    <div class="arena-heading"><div><p class="category" id="arena-label">ТЕМА ДУЭЛИ</p><h1>Мстители</h1></div><p id="room-id" class="room-id"></p></div>
     <div class="arena-grid">
       <section class="board" aria-label="Игровое поле">
         <div class="timers">
@@ -96,6 +104,21 @@
           <button class="text-button" id="phone-toggle" type="button" hidden>Пульт на телефоне</button>
         </div>
         <p id="connection" class="error" role="status" hidden></p>
+      </aside>
+
+      <aside class="setup host-panel" id="solo-panel" aria-labelledby="solo-title" hidden>
+        <h2 id="solo-title">Кто на кадре?</h2>
+        <div class="host-actions" id="solo-choices" hidden>
+          <button class="secondary wide" type="button"></button>
+          <button class="secondary wide" type="button"></button>
+        </div>
+        <p class="solo-feedback" id="solo-feedback" role="status"></p>
+        <div class="host-actions">
+          <button class="primary wide" id="solo-start" type="button" hidden>Начать раунд</button>
+          <button class="secondary wide" id="solo-pause" type="button" hidden>Пауза</button>
+          <button class="primary wide" id="solo-replay" type="button" hidden>Играть ещё</button>
+          <a class="secondary wide" id="solo-home" href="index.html" hidden>Выбрать режим</a>
+        </div>
       </aside>
     </div>
   </main>

@@ -88,6 +88,7 @@ form > .primary { margin-top: 8px; min-height: 49px; }
 .question { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #3b3338; border-radius: 12px; display: grid; place-items: center; text-align: center; min-height: clamp(250px, 40vw, 489px); background: radial-gradient(ellipse at 75% 15%, #502429, transparent 70%), #1e161b; }
 .question-art { position: absolute; z-index: -1; inset: 0; display: grid; place-items: center; font-size: clamp(5rem, 21vw, 13rem); color: #fff; background-position: center; background-size: contain; background-repeat: no-repeat; }
 .question.has-image { background: #0c0d0f; }
+.question.is-paused .question-art { filter: brightness(.34); }
 .question-copy { padding: 26px; overflow-wrap: anywhere; }
 .question-copy h2 { font-size: clamp(1.6rem, 5vw, 3.5rem); margin-block: 7px 10px; line-height: 1.02; letter-spacing: -.035em; }
 .question-copy > p:last-child { color: #ddd4cf; line-height: 1.4; }

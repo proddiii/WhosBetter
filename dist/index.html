@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Дуэль для двух игроков и ведущего по персонажам фильмов Marvel.">
+  <title>Кто знает больше? — Мстители</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="container top-inner">
+      <a href="index.html" class="brand" aria-label="Кто знает больше? На главную"><span class="brand-mark" aria-hidden="true">ϟ</span>КТО ЗНАЕТ<br>БОЛЬШЕ?</a>
+      <button class="outline top-action" id="screen-toggle" type="button">Подключить экран</button>
+    </div>
+  </header>
+
+  <main class="container" id="lobby">
+    <div class="lobby-grid">
+      <section class="cover" aria-labelledby="cover-title">
+        <div class="cover-art" aria-hidden="true"></div>
+        <div class="cover-content">
+          <p class="category">ТЕМА ДУЭЛИ</p>
+          <h1 id="cover-title">МСТИТЕЛИ</h1>
+          <p class="cover-subtitle">Угадай персонажей киновселенной Marvel.</p>
+        </div>
+      </section>
+
+      <section class="setup" aria-labelledby="setup-title">
+        <p class="category">РЕЖИМ С ВЕДУЩИМ</p>
+        <h2 id="setup-title">Новая дуэль</h2>
+        <p>Два игрока отвечают вслух. Ведущий управляет ходом игры.</p>
+        <form id="create-room">
+          <label for="name-one">Игрок 1</label>
+          <input type="text" id="name-one" name="one" maxlength="24" autocomplete="off" placeholder="Введите имя">
+          <label for="name-two">Игрок 2</label>
+          <input type="text" id="name-two" name="two" maxlength="24" autocomplete="off" placeholder="Введите имя">
+          <fieldset>
+            <legend>Время на игрока</legend>
+            <div class="durations">
+              <label><input type="radio" name="seconds" value="30"><span>30 сек</span></label>
+              <label><input type="radio" name="seconds" value="45" checked><span>45 сек</span></label>
+              <label><input type="radio" name="seconds" value="60"><span>60 сек</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="primary wide">Подготовить дуэль</button>
+          <p class="error" id="create-error" role="alert" hidden></p>
+        </form>
+      </section>
+    </div>
+
+    <section class="rules" aria-label="Правила дуэли">
+      <div><i class="rule-icon" aria-hidden="true">↔</i><div><h3>Верно</h3><p>Ход переходит сопернику.</p></div></div>
+      <div><i class="rule-icon" aria-hidden="true">−3</i><div><h3>Пропуск</h3><p>Новая карточка, тот же ход.</p></div></div>
+      <div><i class="rule-icon" aria-hidden="true">◷</i><div><h3>Время вышло</h3><p>Побеждает другой игрок.</p></div></div>
+    </section>
+  </main>
+
+  <main class="container arena" id="arena" hidden>
+    <div class="arena-heading"><div><p class="category">ТЕМА ДУЭЛИ</p><h1>Мстители</h1></div><p id="room-id" class="room-id"></p></div>
+    <div class="arena-grid">
+      <section class="board" aria-label="Игровое поле">
+        <div class="timers">
+          <div class="timer" id="timer-one"><p class="player"></p><strong class="time">45</strong><span class="timer-status"></span><div class="meter"><div></div></div></div>
+          <div class="timer" id="timer-two"><p class="player"></p><strong class="time">45</strong><span class="timer-status"></span><div class="meter"><div></div></div></div>
+        </div>
+        <div class="question" id="question">
+          <div class="question-art" id="question-art" role="img" aria-label="Кадр из фильма"></div>
+          <div class="question-copy" id="question-copy"><p class="category" id="round-status"></p><h2 id="round-title"></h2><p id="round-description"></p></div>
+          <span class="card-counter" id="card-counter"></span>
+        </div>
+      </section>
+
+      <aside class="setup host-panel" id="host-panel" aria-labelledby="host-title">
+        <p class="category">ПУЛЬТ ВЕДУЩЕГО</p>
+        <h2 id="host-title">Управление</h2>
+        <div class="answer" id="answer" hidden><span>Правильный ответ</span><strong id="answer-main"></strong><span id="answer-alias"></span></div>
+        <p class="host-note" id="host-note"></p>
+        <div class="host-actions">
+          <button class="primary wide" data-action="start" type="button">Начать дуэль</button>
+          <div class="judge-actions" id="judge-actions" hidden>
+            <button class="primary" data-action="correct" type="button">Верно</button>
+            <button class="secondary" data-action="pass" type="button">Пропуск <small>−3 с</small></button>
+            <button class="secondary wide" data-action="pause" type="button">Пауза</button>
+          </div>
+          <button class="secondary wide" data-action="rematch" type="button" hidden>Реванш</button>
+          <a class="secondary wide" id="new-pair" href="index.html" hidden>Следующая пара</a>
+        </div>
+        <div class="links">
+          <a class="secondary wide" id="open-screen" target="_blank" rel="noopener">Открыть общий экран</a>
+          <button class="text-button" id="phone-toggle" type="button" hidden>Пульт на телефоне</button>
+        </div>
+        <p id="connection" class="error" role="status" hidden></p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="join-dialog">
+    <form method="dialog" class="dialog-dismiss"><button type="submit" class="text-button" aria-label="Закрыть">✕</button></form>
+    <h2>Подключить экран</h2>
+    <p>Введите код с пульта ведущего.</p>
+    <form id="join-room">
+      <label for="join-code">Код комнаты</label>
+      <input id="join-code" name="code" maxlength="6" pattern="[A-Za-z0-9]{6}" required autocapitalize="characters" autocomplete="off" placeholder="Например, A3C8DF">
+      <button type="submit" class="primary wide">Подключиться</button>
+      <p class="error" id="join-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+
+  <dialog id="phone-dialog">
+    <form method="dialog" class="dialog-dismiss"><button type="submit" class="text-button" aria-label="Закрыть">✕</button></form>
+    <h2>Пульт на телефоне</h2>
+    <p id="phone-help">Подключите телефон к той же сети Wi-Fi и откройте ссылку.</p>
+    <label for="phone-link">Ссылка для ведущего</label>
+    <input id="phone-link" readonly aria-describedby="phone-help">
+    <button class="primary wide" id="copy-link" type="button">Скопировать ссылку</button>
+  </dialog>
+
+  <noscript><p class="noscript">Включите JavaScript в браузере, чтобы запустить игру.</p></noscript>
+</body>
+</html>

@@ -8,10 +8,10 @@
   <meta property="og:title" content="Кто знает больше?">
   <meta property="og:description" content="Угадывайте на время по разным темам в дуэли по ссылке, с ведущим или в соло.">
   <title>Кто знает больше?</title>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script defer src="game.js?v=6"></script>
-  <script defer src="online.js?v=4"></script>
-  <script defer src="app.js?v=6"></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script defer src="game.js?v=9"></script>
+  <script defer src="online.js?v=6"></script>
+  <script defer src="app.js?v=10"></script>
 </head>
 <body>
   <header class="top">
@@ -23,19 +23,27 @@
 
   <main class="container" id="lobby">
     <div class="lobby-grid">
-      <section class="cover" aria-labelledby="cover-title">
+      <section class="cover" id="theme-cover" aria-labelledby="cover-title">
         <div class="cover-art" aria-hidden="true"></div>
         <div class="cover-content">
           <p class="category">ТЕМА ИГРЫ</p>
-          <h1 id="cover-title">MARVEL MCU</h1>
-          <p class="cover-subtitle">Угадывайте на время по разным темам.</p>
+          <h1 id="cover-title" aria-live="polite">MARVEL MCU</h1>
+          <p class="cover-subtitle">Угадайте персонажей по кадрам из фильмов.</p>
         </div>
+        <button class="theme-arrow" type="button" data-theme-step="-1" aria-label="Предыдущая тема" hidden></button>
+        <button class="theme-arrow" type="button" data-theme-step="1" aria-label="Следующая тема" hidden></button>
       </section>
 
       <section class="setup" aria-labelledby="setup-title">
         <h2 id="setup-title">Новая игра</h2>
         <p id="mode-description">Два игрока отвечают вслух. Ведущий сверяет ответы.</p>
         <form id="create-room">
+          <div class="theme-field" id="theme-field">
+            <label for="theme-select">Тема игры</label>
+            <div class="theme-select-wrap">
+              <select id="theme-select" name="theme"></select>
+            </div>
+          </div>
           <fieldset id="mode-field">
             <legend>Режим игры</legend>
             <div class="segmented">
@@ -72,7 +80,7 @@
   </main>
 
   <main class="container arena" id="arena" hidden>
-    <div class="arena-heading"><div><p class="category" id="arena-label">ТЕМА ДУЭЛИ</p><h1>MARVEL MCU</h1></div><p id="room-id" class="room-id"></p></div>
+    <div class="arena-heading"><div><p class="category" id="arena-label">ТЕМА ДУЭЛИ</p><h1 id="arena-theme">MARVEL MCU</h1></div><p id="room-id" class="room-id"></p></div>
     <div class="arena-grid">
       <section class="board" aria-label="Игровое поле">
         <div class="timers">
@@ -106,9 +114,9 @@
         <div class="host-actions">
           <button class="primary wide" data-action="start" type="button">Начать дуэль</button>
           <div class="judge-actions" id="judge-actions" hidden>
-            <button class="primary" data-action="correct" type="button">Верно</button>
-            <button class="secondary" data-action="pass" type="button">Пропуск <small>−3 с</small></button>
-            <button class="secondary wide" data-action="pause" type="button">Пауза</button>
+            <button class="answer-choice" data-action="correct" type="button">Верно</button>
+            <button class="answer-choice" data-action="pass" type="button">Пропуск <small>−3 с</small></button>
+            <button class="secondary wide" data-action="pause" type="button"><span class="pause-icon" aria-hidden="true"></span>Пауза</button>
           </div>
           <button class="text-button" data-action="finish" type="button" hidden>Закончить</button>
           <button class="secondary wide" data-action="rematch" type="button" hidden>Реванш</button>

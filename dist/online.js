@@ -4,7 +4,7 @@
   const game = root.DuelGame;
   const relayUrl = 'https://ntfy.sh/';
   const tokenPattern = /^[a-f0-9]{32}$/;
-  const roomPattern = /^wb3-[a-f0-9]{32}$/;
+  const roomPattern = /^wb4-[a-f0-9]{32}$/;
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
@@ -100,28 +100,32 @@
   }
 
   function validRound(round) {
-    const cardIndex = value => Number.isInteger(value) && value >= 0 && value < game.cards.length;
+    const theme = game.getTheme(round?.theme);
+    const cardIndex = value => Number.isInteger(value) && value >= 0 && value < theme.cards.length;
     return round?.mode === 'online' && Number.isSafeInteger(round.version) &&
+      (round.theme === undefined || round.theme === theme.id) &&
       Number.isSafeInteger(round.roundVersion) && round.roundVersion >= 0 && round.roundVersion <= round.version &&
-      ['ready', 'running', 'paused', 'finished'].includes(round.status) && [0, 1].includes(round.active) &&
+      ['ready', 'running', 'feedback', 'paused', 'finished'].includes(round.status) && [0, 1].includes(round.active) &&
       game.durations.includes(round.seconds) && Array.isArray(round.names) && round.names.length === 2 &&
       round.names.every(name => typeof name === 'string' && name.length <= 24) &&
       Array.isArray(round.remaining) && round.remaining.length === 2 && round.remaining.every(Number.isFinite) &&
       Array.isArray(round.correct) && round.correct.length === 2 && round.correct.every(Number.isSafeInteger) &&
       Array.isArray(round.incorrect) && round.incorrect.length === 2 && round.incorrect.every(Number.isSafeInteger) &&
-      Array.isArray(round.order) && round.order.length > 0 && round.order.length <= game.cards.length &&
+      Array.isArray(round.order) && round.order.length > 0 && round.order.length <= theme.cards.length &&
       round.order.every(cardIndex) && new Set(round.order).size === round.order.length &&
       Array.isArray(round.choices) && round.choices.length === round.order.length &&
       round.choices.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(cardIndex)) &&
       Number.isInteger(round.index) && round.index >= 0 &&
       (round.index < round.order.length || (round.status === 'finished' && round.index === round.order.length)) &&
-      (round.status !== 'running' || Number.isFinite(round.deadline));
+      (round.status !== 'running' || Number.isFinite(round.deadline)) &&
+      (round.status !== 'feedback' || (Number.isFinite(round.feedback?.until) &&
+        typeof round.feedback.correct === 'boolean' && [0, 1].includes(round.feedback.choice)));
   }
 
-  function create({ invite, name, seconds, onChange }) {
+  function create({ invite, name, seconds, theme, onChange }) {
     const guest = Boolean(invite);
     const player = guest ? 1 : 0;
-    const id = guest ? invite : 'wb3-' + token();
+    const id = guest ? invite : 'wb4-' + token();
     const ownName = name.trim().slice(0, 24) || 'Игрок ' + (player + 1);
     const key = guest ? guestToken(id) : null;
     let session;
@@ -131,7 +135,6 @@
     let state;
     let phase = 'connecting';
     let message = '';
-    let feedback = '';
     let offset = 0;
     let pendingUntil = 0;
     let lastReceived = 0;
@@ -141,7 +144,7 @@
     let resend;
 
     function emit() {
-      onChange({ id, player, state, phase, message, feedback, offset, pending: pendingUntil > 0 });
+      onChange({ id, player, state, phase, message, offset, pending: pendingUntil > 0 });
     }
 
     function clearHandshake() {
@@ -157,7 +160,9 @@
     }
 
     function pauseOnDisconnect() {
-      if (!guest && state?.status === 'running') state = game.transition(state, 'pause', Date.now());
+      if (guest || !state) return;
+      const now = Math.max(Date.now(), state.feedback?.until ?? 0);
+      state = game.transition(game.settle(state, now), 'pause', now);
     }
 
     function fail(reason) {
@@ -170,21 +175,14 @@
     }
 
     function publish(ack) {
-      relay.send({ type: 'state', to: seatedSession, state, time: Date.now(), feedback, ack });
+      relay.send({ type: 'state', to: seatedSession, state, time: Date.now(), ack });
       emit();
     }
 
     function acceptChoice(playerIndex, choice, version) {
       const now = Date.now();
-      const current = game.settle(state, now);
-      if (current !== state) {
-        state = current;
-        feedback = '';
-      } else if (version === state.version) {
-        const next = game.answerChoice(state, playerIndex, choice, now);
-        if (next !== state) feedback = next.correct[playerIndex] > state.correct[playerIndex] ? 'Верно' : 'Неверно. −3 с';
-        state = next;
-      }
+      state = game.settle(state, now);
+      if (version === state.version) state = game.answerChoice(state, playerIndex, choice, now);
       publish(playerIndex === 1 ? version : undefined);
     }
 
@@ -201,7 +199,6 @@
         if (phase !== 'connected' || data.state.version !== state?.version || data.ack === state.version) pendingUntil = 0;
         state = data.state;
         offset = data.time - lastReceived;
-        feedback = typeof data.feedback === 'string' ? data.feedback.slice(0, 30) : '';
         phase = 'connected';
         emit();
       }
@@ -224,7 +221,7 @@
         if (seatedSession !== data.session) pauseOnDisconnect();
         seatedKey = data.key;
         seatedSession = data.session;
-        if (!state) state = game.makeRound({ names: [ownName, data.name], seconds, mode: 'online' });
+        if (!state) state = game.makeRound({ names: [ownName, data.name], seconds, mode: 'online', theme });
         lastReceived = Date.now();
         phase = 'connected';
         message = '';
@@ -235,8 +232,8 @@
           acceptChoice(1, data.choice, data.version);
         }
         if (data.type === 'finish' && data.roundVersion === state.roundVersion) {
-          state = game.transition(state, 'finish', Date.now());
-          feedback = '';
+          const now = Date.now();
+          state = game.transition(game.settle(state, now), 'finish', now);
           publish(data.version);
         }
       }
@@ -301,15 +298,21 @@
         relay.send(guest ? { type: 'ping', session } : { type: 'ping', to: seatedSession });
         lastPing = now;
       }
-      if (!guest) {
+      if (state.status === 'feedback') {
+        // Both players can resume from the deadline carried in the answer.
+        const next = game.settle(state, now + offset);
+        if (state !== next) {
+          state = next;
+          emit();
+        }
+      } else if (!guest) {
         const next = game.settle(state, now);
         if (state !== next) {
           state = next;
-          feedback = '';
           publish();
         }
       }
-    }, 250);
+    }, 50);
 
     root.addEventListener('pagehide', event => {
       closeRelay();
@@ -346,7 +349,6 @@
         const next = game.transition(state, action, Date.now());
         if (next !== state) {
           state = next;
-          feedback = '';
           publish();
         }
       },

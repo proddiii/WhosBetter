@@ -5,7 +5,7 @@ const { randomBytes } = require('node:crypto');
 const { readFile } = require('node:fs/promises');
 const { networkInterfaces } = require('node:os');
 const { join } = require('node:path');
-const { cards, makeRound, settle, transition } = require('./dist/game.js');
+const { themes, makeRound, settle, transition } = require('./dist/game.js');
 
 const port = Number(process.env.PORT ?? 4173);
 const maxRooms = 150;
@@ -17,8 +17,10 @@ const files = new Map([
   ['/app.js', 'text/javascript; charset=utf-8'],
   ['/game.js', 'text/javascript; charset=utf-8'],
   ['/online.js', 'text/javascript; charset=utf-8'],
-  ['/assets/cover.jpg', 'image/jpeg'],
-  ...cards.map((_, index) => [`/assets/card-${index + 1}.jpg`, 'image/jpeg']),
+  ...Object.values(themes).flatMap(({ assets, cards }) => [
+    [`/${assets}/cover.jpg`, 'image/jpeg'],
+    ...cards.map((_, index) => [`/${assets}/card-${index + 1}.jpg`, 'image/jpeg']),
+  ]),
 ]);
 
 function lanAddress() {
@@ -59,14 +61,14 @@ async function handle(request, response) {
   }
 
   if (request.method === 'POST' && pathname === '/api/rooms') {
-    const { names, seconds } = await body(request);
+    const { names, seconds, theme } = await body(request);
     const now = Date.now();
     for (const [code, room] of rooms) if (now - room.updated > roomLifetime) rooms.delete(code);
     if (rooms.size >= maxRooms) return json(response, 503, { error: 'Достигнут предел числа комнат.' });
     let code;
     do { code = randomBytes(3).toString('hex').toUpperCase(); } while (rooms.has(code));
     const key = randomBytes(16).toString('hex');
-    rooms.set(code, { key, state: makeRound({ names, seconds }), updated: now });
+    rooms.set(code, { key, state: makeRound({ names, seconds, theme }), updated: now });
     return json(response, 201, { code, key });
   }
 

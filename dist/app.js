@@ -3,6 +3,7 @@
 const $ = id => document.getElementById(id);
 const game = window.DuelGame;
 const params = new URLSearchParams(location.search);
+const onlineInvite = params.get('join');
 const role = params.get('view');
 const isHost = role === 'host';
 const room = (params.get('room') || '').toUpperCase();
@@ -12,6 +13,7 @@ const storageKey = code => `whos-better-room-${code}`;
 const buttons = [...document.querySelectorAll('[data-action]')];
 const setupForm = $('create-room');
 const soloChoices = [...$('solo-choices').querySelectorAll('button')];
+const onlineChoices = [...$('online-choices').querySelectorAll('button')];
 const timers = [$('timer-one'), $('timer-two')].map(timer => ({
   name: timer.querySelector('.player'),
   time: timer.querySelector('.time'),
@@ -25,6 +27,7 @@ let busy = false;
 let clockOffset = 0;
 let lastSync = Date.now();
 let loadedCard = -1;
+let onlineRoom;
 
 async function request(path, options) {
   const response = await fetch(path, { cache: 'no-store', ...options });
@@ -60,6 +63,17 @@ function setMessage(id, message) {
   const element = $(id);
   element.textContent = message;
   element.hidden = !message;
+}
+
+async function copyLink(input, button) {
+  input.select();
+  try {
+    if (navigator.clipboard) await navigator.clipboard.writeText(input.value);
+    else if (!document.execCommand('copy')) throw new Error();
+    button.textContent = 'Ссылка скопирована';
+  } catch {
+    button.textContent = 'Скопируйте выделенную ссылку';
+  }
 }
 
 function createLocal(options) {
@@ -141,7 +155,7 @@ function render(next) {
 
   if (solo) {
     renderSoloControls({ running, ready, paused, finished });
-  } else if (isHost) {
+  } else if (isHost && state.mode !== 'online') {
     $('answer').hidden = ready || finished;
     $('answer-main').textContent = ready || finished ? '' : game.cards[card][0];
     $('answer-alias').textContent = ready || finished ? '' : game.cards[card][1];
@@ -198,9 +212,10 @@ soloChoices.forEach((button, index) => {
       render(game.settle(state, now));
       return;
     }
-    const correct = state.choices[state.index][index] === state.order[state.index];
+    const next = game.answerChoice(state, 0, index, now);
+    const correct = next.correct[0] > state.correct[0];
     $('solo-feedback').textContent = correct ? 'Верно' : 'Неверно. −3 с';
-    render(game.transition(state, correct ? 'correct' : 'pass', now));
+    render(next);
   });
 });
 
@@ -219,6 +234,72 @@ $('solo-replay').addEventListener('click', () => {
   render(game.transition(round, 'start', now));
   soloChoices[0].focus({ preventScroll: true });
 });
+
+function renderOnline(view) {
+  const connected = view.phase === 'connected';
+  if (view.state && (connected || view.player === 0)) {
+    clockOffset = view.offset;
+    render(view.state);
+  } else if (state.status === 'running') {
+    render({ ...state, version: -2, status: 'paused', remaining: game.remainingAt(state, Date.now() + clockOffset) });
+  }
+
+  const running = connected && state.status === 'running';
+  const yourTurn = running && state.active === view.player;
+  const ready = state.status === 'ready';
+  const paused = state.status === 'paused';
+  if (ready) {
+    $('round-title').textContent = connected ? 'Игроки на месте' : view.player === 0 ? 'Ждём соперника' : 'Подключение к дуэли';
+    $('round-description').textContent = connected ? `Первым отвечает ${state.names[state.active]}.` : '';
+  }
+  $('online-title').textContent = yourTurn ? 'Кто на кадре?' : running ? 'Ход соперника' : 'Дуэль по ссылке';
+  const status = view.message || (
+    view.phase === 'connecting' ? 'Подключаемся к сервису…' :
+    view.phase === 'waiting' ? 'Отправьте ссылку другу и оставьте эту вкладку открытой.' :
+    connected && view.player === 1 && (ready || paused) ? 'Друг запустит дуэль.' : ''
+  );
+  setMessage('online-status', status);
+  setMessage('online-feedback', connected ? view.feedback : '');
+  $('online-invite').hidden = view.player !== 0 || view.phase !== 'waiting';
+  $('online-choices').hidden = !yourTurn;
+  $('online-start').hidden = view.player !== 0 || !connected || !(ready || paused);
+  $('online-start').textContent = paused ? 'Продолжить' : 'Начать дуэль';
+  $('online-replay').hidden = view.player !== 0 || !connected || state.status !== 'finished';
+  $('online-retry').hidden = view.phase !== 'error';
+  if (yourTurn) {
+    state.choices[state.index].forEach((choice, index) => {
+      onlineChoices[index].textContent = game.cards[choice][0];
+      onlineChoices[index].disabled = view.pending;
+    });
+  }
+
+  const url = location.protocol === 'https:' ? new URL('index.html', location.href) : new URL('https://proddiii.github.io/WhosBetter/');
+  url.searchParams.set('join', view.id);
+  $('online-link').value = url.href;
+}
+
+function openOnline({ name, seconds }) {
+  $('lobby').hidden = true;
+  $('arena').hidden = false;
+  $('host-panel').hidden = true;
+  $('online-panel').hidden = false;
+  $('arena-label').textContent = 'ДУЭЛЬ ПО ССЫЛКЕ';
+  document.body.classList.add('online-mode');
+
+  const names = onlineInvite ? ['Друг', name] : [name, 'Соперник'];
+  render(game.makeRound({ names, seconds, mode: 'online', version: -1 }));
+  onlineRoom = window.DuelOnline.create({ invite: onlineInvite, name, seconds, onChange: renderOnline });
+  onlineRoom.retry();
+  setInterval(renderClock, 60);
+}
+
+onlineChoices.forEach((button, index) => {
+  button.addEventListener('click', () => onlineRoom.choose(index));
+});
+$('online-start').addEventListener('click', () => onlineRoom.control('start'));
+$('online-replay').addEventListener('click', () => onlineRoom.control('rematch'));
+$('online-retry').addEventListener('click', () => onlineRoom.retry());
+$('online-copy').addEventListener('click', () => copyLink($('online-link'), $('online-copy')));
 
 async function captureRoom(server) {
   if (server) {
@@ -263,16 +344,31 @@ async function act(action, server) {
 }
 
 function updateLobbyMode() {
-  const solo = setupForm.elements.mode.value === 'solo';
+  const joining = onlineInvite !== null;
+  const mode = setupForm.elements.mode.value;
+  const solo = mode === 'solo' && !joining;
+  const online = mode === 'online' || joining;
   $('player-fields').hidden = solo;
-  $('screen-toggle').hidden = solo;
-  $('mode-description').textContent = solo ? 'Угадайте персонажа из двух вариантов.' : 'Два игрока отвечают вслух. Ведущий сверяет ответы.';
+  $('name-two').hidden = online;
+  $('name-two').labels[0].hidden = online;
+  $('name-one').labels[0].textContent = online ? 'Ваше имя' : 'Игрок 1';
+  $('mode-field').hidden = joining;
+  $('time-field').hidden = joining;
+  $('setup-title').textContent = joining ? 'Войти в дуэль' : 'Новая игра';
+  $('screen-toggle').hidden = solo || online;
+  $('mode-description').textContent = joining ? 'Введите имя и присоединитесь к другу.' : online ?
+    'Создайте комнату и пригласите друга по ссылке.' : solo ? 'Угадайте персонажа из двух вариантов.' :
+    'Два игрока отвечают вслух. Ведущий сверяет ответы.';
   $('time-label').textContent = solo ? 'Время на раунд' : 'Время на игрока';
-  $('create-submit').textContent = solo ? 'Начать соло' : 'Подготовить дуэль';
+  $('create-submit').textContent = joining ? 'Присоединиться' : online ? 'Создать комнату' : solo ? 'Начать соло' : 'Подготовить дуэль';
   $('rule-correct').textContent = solo ? 'Появляется следующая карточка.' : 'Ход переходит сопернику.';
-  $('rule-penalty-title').textContent = solo ? 'Неверно' : 'Пропуск';
-  $('rule-penalty').textContent = solo ? 'Новая карточка и штраф 3 секунды.' : 'Новая карточка, тот же ход.';
+  $('rule-penalty-title').textContent = solo || online ? 'Неверно' : 'Пропуск';
+  $('rule-penalty').textContent = solo || online ? 'Новая карточка и штраф 3 секунды.' : 'Новая карточка, тот же ход.';
   $('rule-time').textContent = solo ? 'Игра покажет число верных ответов.' : 'Побеждает другой игрок.';
+  if (joining && !window.DuelOnline.roomPattern.test(onlineInvite)) {
+    setMessage('create-error', 'Ссылка недействительна. Попросите друга прислать новую.');
+    $('create-submit').disabled = true;
+  }
 }
 
 setupForm.addEventListener('change', event => {
@@ -287,6 +383,12 @@ setupForm.addEventListener('submit', async event => {
   const submit = event.submitter || form.querySelector('button');
   const values = new FormData(form);
   const seconds = Number(values.get('seconds'));
+  if (onlineInvite !== null || values.get('mode') === 'online') {
+    if (onlineInvite === null || window.DuelOnline.roomPattern.test(onlineInvite)) {
+      openOnline({ name: String(values.get('one') ?? ''), seconds });
+    }
+    return;
+  }
   if (values.get('mode') === 'solo') {
     openSolo(seconds);
     return;
@@ -348,17 +450,7 @@ async function openRoom() {
       $('phone-link').value = url.href;
       $('phone-toggle').hidden = false;
       $('phone-toggle').addEventListener('click', () => $('phone-dialog').showModal());
-      $('copy-link').addEventListener('click', async () => {
-        const input = $('phone-link');
-        input.select();
-        try {
-          if (navigator.clipboard) await navigator.clipboard.writeText(input.value);
-          else if (!document.execCommand('copy')) throw new Error();
-          $('copy-link').textContent = 'Ссылка скопирована';
-        } catch {
-          $('copy-link').textContent = 'Скопируйте выделенную ссылку';
-        }
-      });
+      $('copy-link').addEventListener('click', () => copyLink($('phone-link'), $('copy-link')));
     }
   }
 

@@ -16,6 +16,9 @@ const files = new Map([
   ['/styles.css', 'text/css; charset=utf-8'],
   ['/app.js', 'text/javascript; charset=utf-8'],
   ['/game.js', 'text/javascript; charset=utf-8'],
+  ['/online.js', 'text/javascript; charset=utf-8'],
+  ['/peerjs-1.5.5.min.js', 'text/javascript; charset=utf-8'],
+  ['/peerjs-LICENSE.txt', 'text/plain; charset=utf-8'],
   ['/assets/cover.jpg', 'image/jpeg'],
   ...cards.map((_, index) => [`/assets/card-${index + 1}.jpg`, 'image/jpeg']),
 ]);

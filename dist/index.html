@@ -8,10 +8,10 @@
   <meta property="og:title" content="Кто знает больше?">
   <meta property="og:description" content="Квиз-дуэль для компаний">
   <title>Кто знает больше? — Квиз-дуэль для компаний</title>
-  <link rel="stylesheet" href="styles.css?v=17">
-  <script defer src="game.js?v=13"></script>
+  <link rel="stylesheet" href="styles.css?v=19">
+  <script defer src="game.js?v=14"></script>
   <script defer src="online.js?v=7"></script>
-  <script defer src="app.js?v=15"></script>
+  <script defer src="app.js?v=16"></script>
 </head>
 <body>
   <header class="top">
@@ -26,7 +26,10 @@
       <section class="cover" id="theme-cover" aria-labelledby="cover-title">
         <div class="cover-art" aria-hidden="true"></div>
         <div class="cover-content">
-          <p class="category">ТЕМА ИГРЫ</p>
+          <div class="cover-meta">
+            <p class="category">ТЕМА ИГРЫ</p>
+            <p class="cover-difficulty" id="theme-difficulty" hidden></p>
+          </div>
           <h1 id="cover-title" aria-live="polite">MARVEL MCU</h1>
           <p class="cover-subtitle" id="cover-subtitle">Угадайте персонажей по кадрам из фильмов.</p>
         </div>

@@ -220,6 +220,7 @@
       id: 'football',
       title: 'Звёзды футбола',
       subtitle: 'Угадайте звёзд мирового и российского футбола по фото.',
+      difficulty: 'сложно',
       assets: 'assets/football',
       cards: footballCards,
     },

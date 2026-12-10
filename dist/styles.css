@@ -44,10 +44,13 @@ p, h1, h2, h3 { margin: 0; }
 .cover[data-theme='harry-potter'] .category { color: #e4c48c; }
 .cover[data-theme='animation'] { --cover-image: url('assets/animation/cover.jpg'); background: #24264a; }
 .cover[data-theme='animation'] .category { color: #ffe29a; }
-.cover[data-theme='football'] { --cover-image: url('assets/football/cover.jpg'); background: #1b3425; }
+.cover[data-theme='football'] { --cover-image: url('assets/football/cover.jpg?v=3'); background: #1b3425; }
+.cover[data-theme='football'] .cover-art { background-position: center 16%; }
 .cover[data-theme='football'] .category { color: #d5ed9a; }
 .cover::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0d0b1014 12%, #21101d20 43%, #100e15b0 69%, #100e15 100%); }
 .cover-content { padding: clamp(24px, 4vw, 57px); width: 100%; }
+.cover-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.cover-difficulty { color: var(--cream); font-size: .8rem; font-weight: 750; }
 .category { font-weight: 850; font-size: .82rem; letter-spacing: .12em; color: #ff746b; }
 .cover h1 { font-family: var(--display); font-weight: 900; line-height: .96; letter-spacing: -.025em; }
 .cover h1 { font-size: clamp(4.3rem, 8.7vw, 8rem); margin: 11px 0 16px; text-wrap: balance; }
@@ -206,6 +209,8 @@ dialog h2 { padding-right: 21px; }
   .cover { min-height: 270px; }
   .cover:has(.theme-arrow:not([hidden])) .cover-content { padding-inline: calc(var(--cover-arrow-inset) + var(--cover-arrow-size) + 10px); }
   .cover .category { font-size: .7rem; }
+  .cover-meta { column-gap: 6px; }
+  .cover-difficulty { font-size: .72rem; }
   .cover h1 { font-size: clamp(1.7rem, 7.8vw, 3rem); margin-block: 8px 10px; overflow-wrap: anywhere; }
   .cover:is([data-theme='animation'], [data-theme='football']) h1 { font-size: clamp(1.12rem, 5.9vw, 2.75rem); }
   .cover-subtitle { font-size: clamp(.82rem, 3.7vw, .94rem); }

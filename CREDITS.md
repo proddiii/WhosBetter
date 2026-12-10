@@ -206,4 +206,4 @@
 39. Роман Широков. Дмитрий Садовников. [Фотография](https://commons.wikimedia.org/wiki/File:Spartak-Krasnodar_(2).jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 40. Дмитрий Сычёв. Кирилл Венедиктов. [Фотография](https://commons.wikimedia.org/wiki/File:Dmitry_Sychev_2021.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 
-- Обложка. Россия — Португалия, Кубок конфедераций 2017. Дмитрий Садовников. [Фотография](https://commons.wikimedia.org/wiki/File:Russia-Portugal_CC2017_(9).jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- Обложка. Фотография предоставлена пользователем.

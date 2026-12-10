@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
-  <meta name="description" content="Угадывайте на время по разным темам в дуэли по ссылке, с ведущим или в соло.">
+  <meta name="description" content="Квиз-дуэль для компаний">
   <meta property="og:title" content="Кто знает больше?">
-  <meta property="og:description" content="Угадывайте на время по разным темам в дуэли по ссылке, с ведущим или в соло.">
-  <title>Кто знает больше?</title>
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script defer src="game.js?v=9"></script>
-  <script defer src="online.js?v=6"></script>
-  <script defer src="app.js?v=10"></script>
+  <meta property="og:description" content="Квиз-дуэль для компаний">
+  <title>Кто знает больше? — Квиз-дуэль для компаний</title>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <script defer src="game.js?v=10"></script>
+  <script defer src="online.js?v=7"></script>
+  <script defer src="app.js?v=14"></script>
 </head>
 <body>
   <header class="top">
@@ -73,14 +73,26 @@
     </div>
 
     <section class="rules" aria-label="Правила игры">
-      <div><i class="rule-icon" aria-hidden="true">↔</i><div><h3>Верно</h3><p id="rule-correct">Ход переходит сопернику.</p></div></div>
-      <div><i class="rule-icon" aria-hidden="true">−3</i><div><h3 id="rule-penalty-title">Пропуск</h3><p id="rule-penalty">Новая карточка, тот же ход.</p></div></div>
-      <div><i class="rule-icon" aria-hidden="true">◷</i><div><h3>Время вышло</h3><p id="rule-time">Побеждает другой игрок.</p></div></div>
+      <div>
+        <span class="rule-icon rule-icon--turn" aria-hidden="true"></span>
+        <p id="rule-correct">Если отвечаешь правильно — ход переходит сопернику.</p>
+      </div>
+      <div>
+        <span class="rule-icon" aria-hidden="true">−3</span>
+        <p>Если отвечаешь неправильно — новая карточка и минус 3 секунды.</p>
+      </div>
+      <div>
+        <span class="rule-icon rule-icon--clock" aria-hidden="true"></span>
+        <p id="rule-time">Побеждает игрок, который угадал больше всего за время.</p>
+      </div>
     </section>
   </main>
 
   <main class="container arena" id="arena" hidden>
-    <div class="arena-heading"><div><p class="category" id="arena-label">ТЕМА ДУЭЛИ</p><h1 id="arena-theme">MARVEL MCU</h1></div><p id="room-id" class="room-id"></p></div>
+    <div class="arena-heading">
+      <h1 id="arena-title"></h1>
+      <p id="room-id" class="room-id"></p>
+    </div>
     <div class="arena-grid">
       <section class="board" aria-label="Игровое поле">
         <div class="timers">
@@ -106,39 +118,45 @@
         </div>
       </section>
 
-      <aside class="setup host-panel" id="host-panel" aria-labelledby="host-title">
-        <p class="category">ПУЛЬТ ВЕДУЩЕГО</p>
-        <h2 id="host-title">Управление</h2>
-        <div class="answer" id="answer" hidden><span>Правильный ответ</span><strong id="answer-main"></strong><span id="answer-alias"></span></div>
-        <p class="host-note" id="host-note"></p>
-        <div class="host-actions">
-          <button class="primary wide" data-action="start" type="button">Начать дуэль</button>
-          <div class="judge-actions" id="judge-actions" hidden>
-            <button class="answer-choice" data-action="correct" type="button">Верно</button>
-            <button class="answer-choice" data-action="pass" type="button">Пропуск <small>−3 с</small></button>
-            <button class="secondary wide" data-action="pause" type="button"><span class="pause-icon" aria-hidden="true"></span>Пауза</button>
+      <aside class="arena-sidebar" id="host-panel" aria-labelledby="host-title">
+        <div class="setup host-panel">
+          <p class="category">ПУЛЬТ ВЕДУЩЕГО</p>
+          <h2 id="host-title">Управление</h2>
+          <div class="answer" id="answer" hidden><span>Правильный ответ</span><strong id="answer-main"></strong><span id="answer-alias"></span></div>
+          <p class="host-note" id="host-note"></p>
+          <div class="host-actions">
+            <button class="primary wide" data-action="start" type="button">Начать дуэль</button>
+            <div class="judge-actions" id="judge-actions" hidden>
+              <button class="answer-choice" data-action="correct" type="button">Верно</button>
+              <button class="answer-choice" data-action="pass" type="button">Пропуск <small>−3 с</small></button>
+            </div>
+            <button class="secondary wide" data-action="rematch" type="button" hidden>Реванш</button>
           </div>
-          <button class="text-button" data-action="finish" type="button" hidden>Закончить</button>
-          <button class="secondary wide" data-action="rematch" type="button" hidden>Реванш</button>
+          <div class="links">
+            <a class="secondary wide" id="open-screen" target="_blank" rel="noopener">Открыть общий экран</a>
+            <button class="text-button" id="phone-toggle" type="button" hidden>Пульт на телефоне</button>
+          </div>
+          <p id="connection" class="error" role="status" hidden></p>
         </div>
-        <div class="links">
-          <a class="secondary wide" id="open-screen" target="_blank" rel="noopener">Открыть общий экран</a>
-          <button class="text-button" id="phone-toggle" type="button" hidden>Пульт на телефоне</button>
+        <div class="round-toolbar" id="host-round-controls" role="group" aria-label="Управление раундом" hidden>
+          <button class="round-action" data-action="pause" type="button" aria-pressed="false"><span class="pause-icon" aria-hidden="true"></span>Пауза</button>
+          <button class="round-action" data-action="finish" type="button">Закончить</button>
         </div>
-        <p id="connection" class="error" role="status" hidden></p>
       </aside>
 
-      <aside class="setup host-panel" id="solo-panel" aria-labelledby="solo-title" hidden>
-        <h2 id="solo-title">Кто на кадре?</h2>
-        <div class="host-actions answer-choices" id="solo-choices" hidden>
-          <button class="answer-choice wide" type="button"></button>
-          <button class="answer-choice wide" type="button"></button>
-        </div>
-        <div class="host-actions round-controls">
+      <aside class="arena-sidebar" id="solo-panel" aria-label="Соло" hidden>
+        <div class="setup host-panel">
+          <h2 id="solo-title">Кто на кадре?</h2>
+          <div class="host-actions answer-choices" id="solo-choices" hidden>
+            <button class="answer-choice wide" type="button"></button>
+            <button class="answer-choice wide" type="button"></button>
+          </div>
           <button class="primary wide" id="solo-start" type="button" hidden>Начать раунд</button>
-          <button class="secondary wide" id="solo-pause" type="button" hidden><span class="pause-icon" aria-hidden="true"></span>Пауза</button>
-          <button class="text-button" id="solo-finish" type="button" hidden>Закончить</button>
           <button class="primary wide" id="solo-replay" type="button" hidden>Играть ещё</button>
+        </div>
+        <div class="round-toolbar" id="solo-round-controls" role="group" aria-label="Управление раундом" hidden>
+          <button class="round-action" id="solo-pause" type="button" aria-pressed="false"><span class="pause-icon" aria-hidden="true"></span>Пауза</button>
+          <button class="round-action" id="solo-finish" type="button">Закончить</button>
         </div>
       </aside>
 

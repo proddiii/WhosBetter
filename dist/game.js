@@ -178,31 +178,27 @@
   function settle(state, now) {
     if (state.status === 'feedback' && now >= state.feedback.until) {
       const { feedback, ...next } = state;
-      const solo = state.mode === 'solo';
-      const opponent = solo ? null : 1 - state.active;
       next.version++;
       if (!feedback.correct) {
         next.remaining = [...state.remaining];
         next.remaining[state.active] = Math.max(0, next.remaining[state.active] - passCost);
       }
-      if (!next.remaining[state.active]) return finish(next, 'time', opponent);
+      if (!next.remaining[state.active]) return finish(next, 'time');
 
       next.index++;
-      if (feedback.correct && !solo) next.active = opponent;
-      if (next.index === next.order.length) {
-        const [first, second] = next.remaining;
-        return finish(next, 'deck', solo || first === second ? null : Number(second > first));
-      }
+      if (feedback.correct && state.mode !== 'solo') next.active = 1 - state.active;
+      if (next.index === next.order.length) return finish(next, 'deck');
       state = { ...next, status: 'running', deadline: feedback.until + next.remaining[next.active] };
     }
     if (state.status === 'running' && now >= state.deadline) {
-      const winner = state.mode === 'solo' ? null : 1 - state.active;
-      return finish({ ...state, remaining: remainingAt(state, now), version: state.version + 1 }, 'time', winner);
+      return finish({ ...state, remaining: remainingAt(state, now), version: state.version + 1 }, 'time');
     }
     return state;
   }
 
-  function finish(state, reason, winner) {
+  function finish(state, reason) {
+    const [first, second] = state.correct;
+    const winner = state.mode === 'solo' || reason === 'manual' || first === second ? null : Number(second > first);
     return { ...state, reason, winner, status: 'finished', deadline: null };
   }
 
@@ -219,7 +215,7 @@
       return { ...next, status: 'running', deadline: now + state.remaining[state.active] };
     }
     if (action === 'finish' && (state.status === 'running' || state.status === 'paused')) {
-      return finish({ ...next, remaining: remainingAt(state, now) }, 'manual', null);
+      return finish({ ...next, remaining: remainingAt(state, now) }, 'manual');
     }
     if (state.status !== 'running') return state;
 

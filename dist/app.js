@@ -118,6 +118,10 @@ function renderHostButtons() {
   });
 }
 
+function pauseAction() {
+  return state?.status === 'paused' ? 'start' : 'pause';
+}
+
 function render(next) {
   if (state?.version === next.version) return;
   state = next;
@@ -132,7 +136,8 @@ function render(next) {
   const card = state.order[state.index];
   const theme = game.getTheme(state.theme);
   const image = `${theme.assets}/card-${card + 1}.jpg`;
-  $('arena-theme').textContent = theme.title;
+  const mode = solo ? 'Соло' : state.mode === 'online' ? 'Дуэль по ссылке' : 'Дуэль с ведущим';
+  $('arena-title').textContent = `${mode} — ${theme.title}`;
   if (feedback) $('arena').dataset.answerResult = feedback.correct ? 'correct' : 'incorrect';
   else delete $('arena').dataset.answerResult;
   $('answer-message').textContent = feedback ? (feedback.correct ? 'Верно' : 'Неверно') : '';
@@ -180,7 +185,7 @@ function render(next) {
       state.reason === 'deck' ? 'КАРТОЧКИ ЗАКОНЧИЛИСЬ' : '';
     $('round-title').textContent = solo || state.reason === 'manual' ? 'Раунд завершён' :
       state.winner === null ? 'Ничья' : `Победа — ${state.names[state.winner]}!`;
-    $('round-description').textContent = !solo && state.reason === 'deck' ? 'Результат определило оставшееся время.' : '';
+    $('round-description').textContent = '';
     $('results-name').textContent = solo ? 'Режим' : 'Игрок';
     $('results-incorrect').textContent = solo || state.mode === 'online' ? 'Неверно' : 'Пропуски';
     $('results-players').replaceChildren(...state.names.map((name, index) => {
@@ -202,14 +207,14 @@ function render(next) {
     $('answer').hidden = ready || finished;
     $('answer-main').textContent = ready || finished ? '' : theme.cards[card][0];
     $('answer-alias').textContent = ready || finished ? '' : theme.cards[card][1];
-    $('host-note').textContent = ready ? 'Подключите общий экран и начните дуэль.' :
-      paused ? 'Нажмите «Продолжить», когда игроки будут готовы.' : '';
+    $('host-note').textContent = ready ? 'Подключите общий экран и начните дуэль.' : '';
     $('host-note').hidden = !$('host-note').textContent;
     const start = buttons.find(button => button.dataset.action === 'start');
     start.hidden = !ready && !paused;
     start.textContent = paused ? 'Продолжить' : 'Начать дуэль';
     $('judge-actions').hidden = !showingCard;
-    buttons.find(button => button.dataset.action === 'finish').hidden = !showingCard && !paused;
+    $('host-round-controls').hidden = !showingCard && !paused;
+    buttons.find(button => button.dataset.action === 'pause').setAttribute('aria-pressed', paused);
     buttons.find(button => button.dataset.action === 'rematch').hidden = !finished;
     renderHostButtons();
   }
@@ -221,9 +226,9 @@ function renderSoloControls({ showingCard, running, ready, paused, finished }) {
   $('solo-choices').hidden = !showingCard;
   $('solo-start').hidden = !ready && !paused;
   $('solo-start').textContent = paused ? 'Продолжить' : 'Начать раунд';
-  $('solo-pause').hidden = !showingCard;
-  $('solo-pause').disabled = !running;
-  $('solo-finish').hidden = !showingCard && !paused;
+  $('solo-round-controls').hidden = !showingCard && !paused;
+  $('solo-pause').setAttribute('aria-pressed', paused);
+  $('solo-pause').disabled = !running && !paused;
   $('solo-finish').disabled = !running && !paused;
   $('solo-replay').hidden = !finished;
   if (showingCard) renderChoices(soloChoices, !running);
@@ -234,7 +239,6 @@ function openSolo(seconds, theme) {
   $('arena').hidden = false;
   $('host-panel').hidden = true;
   $('solo-panel').hidden = false;
-  $('arena-label').textContent = 'СОЛО';
   document.body.classList.add('solo-mode');
 
   const round = game.makeRound({ seconds, mode: 'solo', theme });
@@ -254,8 +258,7 @@ soloChoices.forEach((button, index) => {
 });
 
 $('solo-pause').addEventListener('click', () => {
-  render(game.transition(state, 'pause', Date.now()));
-  $('solo-start').focus({ preventScroll: true });
+  render(game.transition(state, pauseAction(), Date.now()));
 });
 $('solo-start').addEventListener('click', () => {
   render(game.transition(state, 'start', Date.now()));
@@ -320,7 +323,6 @@ function openOnline({ name, seconds, theme }) {
   $('arena').hidden = false;
   $('host-panel').hidden = true;
   $('online-panel').hidden = false;
-  $('arena-label').textContent = 'ДУЭЛЬ ПО ССЫЛКЕ';
   document.body.classList.add('online-mode');
 
   const names = onlineInvite ? ['Друг', name] : [name, 'Соперник'];
@@ -411,10 +413,10 @@ function updateLobbyMode() {
     'Два игрока отвечают вслух. Ведущий сверяет ответы.';
   $('time-label').textContent = solo ? 'Время на раунд' : 'Время на игрока';
   $('create-submit').textContent = joining ? 'Присоединиться' : online ? 'Создать комнату' : solo ? 'Начать соло' : 'Подготовить дуэль';
-  $('rule-correct').textContent = solo ? 'Появляется следующая карточка.' : 'Ход переходит сопернику.';
-  $('rule-penalty-title').textContent = solo || online ? 'Неверно' : 'Пропуск';
-  $('rule-penalty').textContent = solo || online ? 'Новая карточка и штраф 3 секунды.' : 'Новая карточка, тот же ход.';
-  $('rule-time').textContent = solo ? 'Игра покажет число верных ответов.' : 'Побеждает другой игрок.';
+  $('rule-correct').textContent = solo ? 'Если отвечаешь правильно — открывается следующая карточка.' :
+    'Если отвечаешь правильно — ход переходит сопернику.';
+  $('rule-time').textContent = solo ? 'В конце раунда увидишь число верных ответов.' :
+    'Побеждает игрок, который угадал больше всего за время.';
   if (joining && !window.DuelOnline.roomPattern.test(onlineInvite)) {
     setMessage('create-error', 'Ссылка недействительна. Попросите друга прислать новую.');
     $('create-submit').disabled = true;
@@ -505,7 +507,10 @@ async function openRoom() {
 
   if (isHost) {
     $('open-screen').href = prepareUrl('screen', room);
-    buttons.forEach(button => button.addEventListener('click', () => act(button.dataset.action, server)));
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const action = button.dataset.action;
+      act(action === 'pause' ? pauseAction() : action, server);
+    }));
     if (server?.lanOrigin) {
       const url = prepareUrl('host', room, hostKey);
       const lanOrigin = new URL(server.lanOrigin);

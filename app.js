@@ -393,6 +393,9 @@ function updateLobbyTheme() {
   const theme = selectedTheme();
   $('cover-title').textContent = theme.title;
   $('cover-subtitle').textContent = theme.subtitle ?? 'Угадайте персонажей по кадрам из фильмов.';
+  const difficulty = $('theme-difficulty');
+  difficulty.hidden = !theme.difficulty;
+  difficulty.textContent = theme.difficulty ? `Уровень: ${theme.difficulty}` : '';
   $('theme-cover').dataset.theme = theme.id;
 }
 

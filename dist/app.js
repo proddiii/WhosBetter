@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const game = window.DuelGame;
 const params = new URLSearchParams(location.search);
-const onlineInvite = params.get('join');
+const onlineInvite = new URLSearchParams(location.hash.slice(1)).get('duel') ?? params.get('join');
 const role = params.get('view');
 const isHost = role === 'host';
 const room = (params.get('room') || '').toUpperCase();
@@ -273,9 +273,11 @@ function renderOnline(view) {
     });
   }
 
-  const url = location.protocol === 'https:' ? new URL('index.html', location.href) : new URL('https://proddiii.github.io/WhosBetter/');
-  url.searchParams.set('join', view.id);
-  $('online-link').value = url.href;
+  if (!$('online-invite').hidden) {
+    const url = location.protocol === 'https:' ? new URL('index.html', location.href) : new URL('https://proddiii.github.io/WhosBetter/');
+    url.hash = new URLSearchParams({ duel: view.id });
+    $('online-link').value = url.href;
+  }
 }
 
 function openOnline({ name, seconds }) {

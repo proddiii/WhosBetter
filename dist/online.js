@@ -2,32 +2,18 @@
   'use strict';
 
   const game = root.DuelGame;
-  const label = 'whosbetter-duel-v1';
-  const roomPattern = /^wb-[a-f0-9]{32}$/;
-  const iceServers = [
-    { urls: 'stun:stun.cloudflare.com:3478' },
-    { urls: 'stun:stun.l.google.com:19302' },
-  ];
-  let library;
+  const relayUrl = 'https://ntfy.sh/';
+  const tokenPattern = /^[a-f0-9]{32}$/;
+  const roomPattern = /^wb2-[a-f0-9]{32}$/;
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
 
-  function loadPeer() {
-    if (!library) {
-      library = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'peerjs-1.5.5.min.js';
-        script.onload = () => typeof root.Peer === 'function' ? resolve(root.Peer) : reject();
-        script.onerror = reject;
-        document.head.append(script);
-      }).catch(() => {
-        library = undefined;
-        throw new Error('Не удалось загрузить подключение. Попробуйте ещё раз.');
-      });
-    }
-    return library;
+  function hex(bytes) {
+    return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
   }
 
   function token() {
-    return [...crypto.getRandomValues(new Uint8Array(16))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    return hex(crypto.getRandomValues(new Uint8Array(16)));
   }
 
   function guestToken(room) {
@@ -35,12 +21,82 @@
     const value = token();
     try {
       const existing = sessionStorage.getItem(key);
-      if (existing && /^[a-f0-9]{32}$/.test(existing)) return existing;
+      if (tokenPattern.test(existing)) return existing;
       sessionStorage.setItem(key, value);
     } catch {
-      // Continue with an in-memory seat if the browser blocks storage.
+      // The current tab can still reconnect if browser storage is disabled.
     }
     return value;
+  }
+
+  async function openRelay(room, guest, { onOpen, onData, onError }) {
+    const secret = Uint8Array.from(room.slice(4).match(/../g), pair => parseInt(pair, 16));
+    const [key, digest] = await Promise.all([
+      crypto.subtle.importKey('raw', secret, 'AES-GCM', false, ['encrypt', 'decrypt']),
+      crypto.subtle.digest('SHA-256', secret),
+    ]);
+    const topic = 'whosbetter-' + hex(new Uint8Array(digest)).slice(0, 32);
+    const incoming = topic + (guest ? '-host' : '-guest');
+    const outgoing = topic + (guest ? '-guest' : '-host');
+    const stream = new EventSource(relayUrl + incoming + '/sse');
+    const controller = new AbortController();
+    let subscribed = false;
+    let receiving = Promise.resolve();
+    let sending = Promise.resolve();
+
+    stream.onopen = () => {
+      if (subscribed) return;
+      subscribed = true;
+      onOpen();
+    };
+    stream.onerror = () => onError('Связь с сервисом прервалась. Попробуйте подключиться снова.');
+    stream.onmessage = event => {
+      receiving = receiving.then(async () => {
+        let packet;
+        try {
+          const body = JSON.parse(event.data).message;
+          if (typeof body !== 'string' || body.length > 4096) return;
+          const bytes = Uint8Array.from(atob(body), char => char.charCodeAt(0));
+          const plaintext = await crypto.subtle.decrypt({
+            name: 'AES-GCM', iv: bytes.slice(0, 12), additionalData: encoder.encode(incoming),
+          }, key, bytes.slice(12));
+          packet = JSON.parse(decoder.decode(plaintext));
+        } catch {
+          return;
+        }
+        if (!controller.signal.aborted) onData(packet);
+      });
+    };
+
+    return {
+      close() {
+        stream.close();
+        controller.abort();
+      },
+      send(packet, loopback) {
+        sending = sending.then(async () => {
+          if (controller.signal.aborted) return;
+          const channel = loopback ? incoming : outgoing;
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const ciphertext = await crypto.subtle.encrypt({
+            name: 'AES-GCM', iv, additionalData: encoder.encode(channel),
+          }, key, encoder.encode(JSON.stringify(packet)));
+          const body = btoa(String.fromCharCode(...iv, ...new Uint8Array(ciphertext)));
+          const response = await fetch(relayUrl + channel, {
+            method: 'POST',
+            body,
+            headers: { 'X-Cache': 'no', 'X-Firebase': 'no' },
+            signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
+          });
+          if (!response.ok) throw new Error(response.status === 429 ?
+            'Сервис временно ограничил запросы. Подождите немного и повторите.' :
+            'Сервис не принял сообщение. Попробуйте подключиться снова.');
+        }).catch(error => {
+          if (!controller.signal.aborted) onError(error.name === 'TypeError' || error.name === 'TimeoutError' ?
+            'Не удалось отправить сообщение. Проверьте сеть и повторите подключение.' : error.message);
+        });
+      },
+    };
   }
 
   function validRound(round) {
@@ -61,178 +117,180 @@
 
   function create({ invite, name, seconds, onChange }) {
     const guest = Boolean(invite);
-    const id = guest ? invite : 'wb-' + token();
-    const ownName = name.trim().slice(0, 24) || (guest ? 'Игрок 2' : 'Игрок 1');
+    const player = guest ? 1 : 0;
+    const id = guest ? invite : 'wb2-' + token();
+    const ownName = name.trim().slice(0, 24) || 'Игрок ' + (player + 1);
     const key = guest ? guestToken(id) : null;
+    let session;
     let seatedKey;
-    let peer;
-    let connection;
+    let seatedSession;
+    let relay;
     let state;
     let phase = 'connecting';
     let message = '';
     let feedback = '';
     let offset = 0;
-    let pending = false;
+    let pendingUntil = 0;
     let lastReceived = 0;
     let lastPing = 0;
     let attempt = 0;
     let timeout;
+    let resend;
 
     function emit() {
-      onChange({ id, player: guest ? 1 : 0, state, phase, message, feedback, offset, pending });
+      onChange({ id, player, state, phase, message, feedback, offset, pending: pendingUntil > 0 });
     }
 
-    function publish() {
-      connection?.send({ type: 'state', state, time: Date.now(), feedback });
-      emit();
-    }
-
-    function resetPeer() {
-      const previous = peer;
-      peer = undefined;
-      connection = undefined;
+    function clearHandshake() {
       clearTimeout(timeout);
-      previous?.destroy();
+      clearTimeout(resend);
+    }
+
+    function closeRelay() {
+      attempt++;
+      clearHandshake();
+      relay?.close();
+      relay = undefined;
+    }
+
+    function pauseOnDisconnect() {
+      if (!guest && state?.status === 'running') state = game.transition(state, 'pause', Date.now());
     }
 
     function fail(reason) {
-      attempt++;
-      resetPeer();
-      if (!guest && state?.status === 'running') state = game.transition(state, 'pause', Date.now());
+      closeRelay();
+      pauseOnDisconnect();
       phase = 'error';
       message = reason;
-      pending = false;
+      pendingUntil = 0;
       emit();
     }
 
-    function disconnected(channel) {
-      if (connection !== channel) return;
-      connection = undefined;
-      channel.close();
-      clearTimeout(timeout);
-      if (guest) {
-        fail('Связь с соперником прервалась. Попробуйте подключиться снова.');
-        return;
-      }
-      if (state?.status === 'running') state = game.transition(state, 'pause', Date.now());
-      phase = 'waiting';
-      message = state ? 'Связь прервалась. Ждём повторного подключения соперника.' : '';
-      if (peer?.disconnected && !peer.destroyed) peer.reconnect();
+    function publish(ack) {
+      relay.send({ type: 'state', to: seatedSession, state, time: Date.now(), feedback, ack });
       emit();
     }
 
-    function acceptChoice(player, choice, version) {
+    function acceptChoice(playerIndex, choice, version) {
       const now = Date.now();
       const current = game.settle(state, now);
       if (current !== state) {
         state = current;
         feedback = '';
       } else if (version === state.version) {
-        const next = game.answerChoice(state, player, choice, now);
-        if (next !== state) feedback = next.correct[player] > state.correct[player] ? 'Верно' : 'Неверно. −3 с';
+        const next = game.answerChoice(state, playerIndex, choice, now);
+        if (next !== state) feedback = next.correct[playerIndex] > state.correct[playerIndex] ? 'Верно' : 'Неверно. −3 с';
         state = next;
       }
-      publish();
+      publish(playerIndex === 1 ? version : undefined);
     }
 
-    function receive(channel, data) {
-      if (connection !== channel || !data || typeof data !== 'object') return;
-      lastReceived = Date.now();
-      if (data.type === 'ping') return;
-
-      if (guest && data.type === 'busy') {
+    function receiveAsGuest(data) {
+      if (data.to !== session) return;
+      if (data.type === 'busy') {
         fail('В этой комнате уже есть второй игрок.');
-      } else if (guest && data.type === 'state' && validRound(data.state) && Number.isFinite(data.time) &&
+      } else if (data.type === 'ping') {
+        lastReceived = Date.now();
+      } else if (data.type === 'state' && validRound(data.state) && Number.isFinite(data.time) &&
         (!state || data.state.version >= state.version)) {
-        clearTimeout(timeout);
+        clearHandshake();
+        lastReceived = Date.now();
+        if (phase !== 'connected' || data.state.version !== state?.version || data.ack === state.version) pendingUntil = 0;
         state = data.state;
         offset = data.time - lastReceived;
         feedback = typeof data.feedback === 'string' ? data.feedback.slice(0, 30) : '';
         phase = 'connected';
-        pending = false;
         emit();
-      } else if (!guest && phase !== 'connected' && data.type === 'join' &&
-        typeof data.name === 'string' && typeof data.key === 'string' && /^[a-f0-9]{32}$/.test(data.key)) {
-        if (seatedKey && seatedKey !== data.key) {
-          channel.send({ type: 'busy' });
-          setTimeout(() => disconnected(channel), 350);
-          return;
-        }
-        clearTimeout(timeout);
-        seatedKey = data.key;
-        if (!state) state = game.makeRound({ names: [ownName, data.name], seconds, mode: 'online' });
-        phase = 'connected';
-        message = '';
-        publish();
-      } else if (!guest && phase === 'connected' && data.type === 'choice' && [0, 1].includes(data.choice)) {
-        acceptChoice(1, data.choice, data.version);
       }
     }
 
-    function attach(channel) {
-      connection = channel;
-      lastReceived = Date.now();
-      if (!guest) timeout = setTimeout(() => disconnected(channel), 23000);
-      channel.on('data', data => receive(channel, data));
-      channel.on('open', () => {
-        if (guest && connection === channel) channel.send({ type: 'join', name: ownName, key });
-      });
-      channel.on('close', () => disconnected(channel));
-      channel.on('error', () => disconnected(channel));
+    function receiveAsHost(data) {
+      if (data.type === 'probe' && phase === 'connecting' && data.session === session) {
+        clearHandshake();
+        phase = 'waiting';
+        message = state ? 'Сервис снова доступен. Ждём соперника.' : '';
+        emit();
+        return;
+      }
+      if (phase !== 'waiting' && phase !== 'connected') return;
+      if (data.type === 'join' && typeof data.name === 'string' && tokenPattern.test(data.key)) {
+        if (seatedKey && seatedKey !== data.key) {
+          relay.send({ type: 'busy', to: data.session });
+          return;
+        }
+        if (seatedSession !== data.session) pauseOnDisconnect();
+        seatedKey = data.key;
+        seatedSession = data.session;
+        if (!state) state = game.makeRound({ names: [ownName, data.name], seconds, mode: 'online' });
+        lastReceived = Date.now();
+        phase = 'connected';
+        message = '';
+        publish();
+      } else if (phase === 'connected' && data.session === seatedSession) {
+        lastReceived = Date.now();
+        if (data.type === 'choice' && [0, 1].includes(data.choice) && Number.isSafeInteger(data.version)) {
+          acceptChoice(1, data.choice, data.version);
+        }
+      }
     }
 
     async function retry() {
-      const current = ++attempt;
-      resetPeer();
+      closeRelay();
+      const current = attempt;
       phase = 'connecting';
       message = '';
       emit();
-      timeout = setTimeout(() => fail(guest ? 'Соперник не отвечает. Проверьте ссылку и попробуйте снова.' :
-        'Сервис подключения не ответил. Попробуйте снова.'), 25000);
+      if (!crypto.subtle || typeof EventSource !== 'function') {
+        fail('Откройте игру по HTTPS в современном браузере.');
+        return;
+      }
+      session = token();
+      timeout = setTimeout(() => fail(guest ? 'Друг не ответил. Попросите его оставить комнату открытой и повторите.' :
+        'Сервис подключения не ответил. Попробуйте снова.'), 18000);
       try {
-        if (typeof root.RTCPeerConnection !== 'function') throw new Error('Этот браузер не поддерживает подключение по ссылке.');
-        const Peer = await loadPeer();
-        if (current !== attempt) return;
-        peer = new Peer(guest ? 'wb-' + token() : id, { secure: true, config: { iceServers } });
-        peer.on('open', () => {
-          if (current !== attempt) return;
-          if (guest) {
-            attach(peer.connect(id, { label, reliable: true, serialization: 'json' }));
-          } else {
-            if (!connection) {
-              clearTimeout(timeout);
-              phase = 'waiting';
-              emit();
-            }
-          }
+        const nextRelay = await openRelay(id, guest, {
+          onOpen() {
+            if (current !== attempt) return;
+            const packet = guest ? { type: 'join', session, name: ownName, key } : { type: 'probe', session };
+            relay.send(packet, !guest);
+            resend = setTimeout(() => relay.send(packet, !guest), 6000);
+          },
+          onData(data) {
+            if (current !== attempt || !data || typeof data !== 'object') return;
+            if (guest) receiveAsGuest(data);
+            else if (tokenPattern.test(data.session)) receiveAsHost(data);
+          },
+          onError(reason) {
+            if (current === attempt) fail(reason);
+          },
         });
-        peer.on('connection', channel => {
-          if (current !== attempt || guest || connection || channel.label !== label) channel.close();
-          else attach(channel);
-        });
-        peer.on('error', error => {
-          if (current !== attempt || connection?.open) return;
-          const reason = error.type === 'peer-unavailable' ? 'Комната недоступна. Попросите друга оставить вкладку открытой.' :
-            'Не удалось установить связь. Попробуйте ещё раз.';
-          fail(reason);
-        });
-        peer.on('disconnected', () => {
-          if (current === attempt && !connection?.open) fail('Связь с сервисом подключения прервалась.');
-        });
-      } catch (error) {
-        if (current === attempt) fail(error.message);
+        if (current === attempt) relay = nextRelay;
+        else nextRelay.close();
+      } catch {
+        if (current === attempt) fail('Не удалось открыть комнату. Попробуйте подключиться снова.');
       }
     }
 
     const timer = setInterval(() => {
-      const now = Date.now();
       if (phase !== 'connected') return;
-      if (now - lastReceived > 20000) {
-        disconnected(connection);
+      const now = Date.now();
+      if (pendingUntil && now >= pendingUntil) {
+        fail('Ответ сопернику не подтверждён. Подключитесь снова, чтобы продолжить.');
         return;
       }
-      if (now - lastPing >= 4000) {
-        connection.send({ type: 'ping' });
+      if (now - lastReceived > 40000) {
+        if (guest) {
+          fail('Друг перестал отвечать. Попробуйте подключиться снова.');
+        } else {
+          pauseOnDisconnect();
+          phase = 'waiting';
+          message = 'Связь прервалась. Ждём повторного подключения соперника.';
+          emit();
+        }
+        return;
+      }
+      if (now - lastPing >= 15000) {
+        relay.send(guest ? { type: 'ping', session } : { type: 'ping', to: seatedSession });
         lastPing = now;
       }
       if (!guest) {
@@ -245,22 +303,27 @@
       }
     }, 250);
 
-    root.addEventListener('pagehide', () => {
-      attempt++;
-      clearInterval(timer);
-      resetPeer();
-    }, { once: true });
+    root.addEventListener('pagehide', event => {
+      closeRelay();
+      pauseOnDisconnect();
+      pendingUntil = 0;
+      phase = 'connecting';
+      if (!event.persisted) clearInterval(timer);
+    });
+    root.addEventListener('pageshow', event => {
+      if (event.persisted) retry();
+    });
 
     return {
       retry,
       choose(choice) {
-        if (phase !== 'connected' || pending || state.status !== 'running' || state.active !== (guest ? 1 : 0)) return;
+        if (phase !== 'connected' || pendingUntil || state.status !== 'running' || state.active !== player) return;
         if (guest) {
-          pending = true;
-          connection.send({ type: 'choice', choice, version: state.version });
+          pendingUntil = Date.now() + 12000;
+          relay.send({ type: 'choice', session, choice, version: state.version });
           emit();
         } else {
-          acceptChoice(0, choice, state.version);
+          acceptChoice(player, choice, state.version);
         }
       },
       control(action) {

@@ -392,6 +392,7 @@ function selectedTheme() {
 function updateLobbyTheme() {
   const theme = selectedTheme();
   $('cover-title').textContent = theme.title;
+  $('cover-subtitle').textContent = theme.subtitle ?? 'Угадайте персонажей по кадрам из фильмов.';
   $('theme-cover').dataset.theme = theme.id;
 }
 

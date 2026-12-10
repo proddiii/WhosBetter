@@ -54,6 +54,7 @@
     cards.flatMap(([, , candidateGroup], candidate) => candidate !== index && candidateGroup === group ? [candidate] : []));
   const durations = [30, 45, 60];
   const passCost = 3000;
+  const cardsPerRound = 32;
 
   function shuffle(count) {
     const order = Array.from({ length: count }, (_, index) => index);
@@ -67,7 +68,7 @@
   function makeRound({ names, seconds, starter = 0, version = 0, mode = 'duel' }) {
     const duration = durations.includes(seconds) ? seconds : 45;
     const solo = mode === 'solo';
-    const order = shuffle(cards.length);
+    const order = shuffle(cards.length).slice(0, cardsPerRound);
     return {
       mode,
       names: solo ? ['Время раунда'] : [0, 1].map(index => String(names?.[index] ?? '').trim().slice(0, 24) || `Игрок ${index + 1}`),

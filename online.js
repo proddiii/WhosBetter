@@ -4,7 +4,7 @@
   const game = root.DuelGame;
   const relayUrl = 'https://ntfy.sh/';
   const tokenPattern = /^[a-f0-9]{32}$/;
-  const roomPattern = /^wb2-[a-f0-9]{32}$/;
+  const roomPattern = /^wb3-[a-f0-9]{32}$/;
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
@@ -102,11 +102,13 @@
   function validRound(round) {
     const cardIndex = value => Number.isInteger(value) && value >= 0 && value < game.cards.length;
     return round?.mode === 'online' && Number.isSafeInteger(round.version) &&
+      Number.isSafeInteger(round.roundVersion) && round.roundVersion >= 0 && round.roundVersion <= round.version &&
       ['ready', 'running', 'paused', 'finished'].includes(round.status) && [0, 1].includes(round.active) &&
       game.durations.includes(round.seconds) && Array.isArray(round.names) && round.names.length === 2 &&
       round.names.every(name => typeof name === 'string' && name.length <= 24) &&
       Array.isArray(round.remaining) && round.remaining.length === 2 && round.remaining.every(Number.isFinite) &&
       Array.isArray(round.correct) && round.correct.length === 2 && round.correct.every(Number.isSafeInteger) &&
+      Array.isArray(round.incorrect) && round.incorrect.length === 2 && round.incorrect.every(Number.isSafeInteger) &&
       Array.isArray(round.order) && round.order.length === game.cards.length && round.order.every(cardIndex) &&
       Array.isArray(round.choices) && round.choices.length === round.order.length &&
       round.choices.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(cardIndex)) &&
@@ -118,7 +120,7 @@
   function create({ invite, name, seconds, onChange }) {
     const guest = Boolean(invite);
     const player = guest ? 1 : 0;
-    const id = guest ? invite : 'wb2-' + token();
+    const id = guest ? invite : 'wb3-' + token();
     const ownName = name.trim().slice(0, 24) || 'Игрок ' + (player + 1);
     const key = guest ? guestToken(id) : null;
     let session;
@@ -231,6 +233,11 @@
         if (data.type === 'choice' && [0, 1].includes(data.choice) && Number.isSafeInteger(data.version)) {
           acceptChoice(1, data.choice, data.version);
         }
+        if (data.type === 'finish' && data.roundVersion === state.roundVersion) {
+          state = game.transition(state, 'finish', Date.now());
+          feedback = '';
+          publish(data.version);
+        }
       }
     }
 
@@ -327,7 +334,14 @@
         }
       },
       control(action) {
-        if (guest || phase !== 'connected') return;
+        if (phase !== 'connected') return;
+        if (guest) {
+          if (action !== 'finish' || pendingUntil || !['running', 'paused'].includes(state.status)) return;
+          pendingUntil = Date.now() + 12000;
+          relay.send({ type: 'finish', session, roundVersion: state.roundVersion, version: state.version });
+          emit();
+          return;
+        }
         const next = game.transition(state, action, Date.now());
         if (next !== state) {
           state = next;

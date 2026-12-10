@@ -2,31 +2,56 @@
   'use strict';
 
   const cards = [
-    ['Железный человек', 'Тони Старк'],
-    ['Капитан Америка', 'Стив Роджерс'],
-    ['Тор', 'Тор Одинсон'],
-    ['Халк', 'Брюс Бэннер'],
-    ['Чёрная вдова', 'Наташа Романофф'],
-    ['Соколиный глаз', 'Клинт Бартон'],
-    ['Чёрная пантера', 'Т’Чалла'],
-    ['Человек-паук', 'Питер Паркер'],
-    ['Доктор Стрэндж', 'Стивен Стрэндж'],
-    ['Человек-муравей', 'Скотт Лэнг'],
-    ['Алая Ведьма', 'Ванда Максимофф'],
-    ['Танос', 'Безумный Титан'],
-    ['Капитан Марвел', 'Кэрол Дэнверс'],
-    ['Звёздный Лорд', 'Питер Квилл'],
-    ['Грут', 'Groot'],
-    ['Ракета', 'Енот Ракета'],
-    ['Вижн', 'Vision'],
-    ['Зимний солдат', 'Баки Барнс'],
-    ['Локи', 'Локи Лафейсон'],
-    ['Альтрон', 'Ultron'],
-    ['Хела', 'Богиня смерти'],
-    ['Киллмонгер', 'Эрик Стивенс / Н’Джадака'],
-    ['Красный Череп', 'Иоганн Шмидт'],
-    ['Мистерио', 'Квентин Бек'],
+    // For characters who change sides, use their role in the film shown.
+    ['Железный человек', 'Тони Старк', 'hero'],
+    ['Капитан Америка', 'Стив Роджерс', 'hero'],
+    ['Тор', 'Тор Одинсон', 'hero'],
+    ['Халк', 'Брюс Бэннер', 'hero'],
+    ['Чёрная вдова', 'Наташа Романофф', 'heroine'],
+    ['Соколиный глаз', 'Клинт Бартон', 'hero'],
+    ['Чёрная пантера', 'Т’Чалла', 'hero'],
+    ['Человек-паук', 'Питер Паркер', 'hero'],
+    ['Доктор Стрэндж', 'Стивен Стрэндж', 'hero'],
+    ['Человек-муравей', 'Скотт Лэнг', 'hero'],
+    ['Алая Ведьма', 'Ванда Максимофф', 'heroine'],
+    ['Танос', 'Безумный Титан', 'villain'],
+    ['Капитан Марвел', 'Кэрол Дэнверс', 'heroine'],
+    ['Звёздный Лорд', 'Питер Квилл', 'hero'],
+    ['Грут', 'Groot', 'hero'],
+    ['Ракета', 'Енот Ракета', 'hero'],
+    ['Вижн', 'Vision', 'hero'],
+    ['Зимний солдат', 'Баки Барнс', 'villain'],
+    ['Локи', 'Локи Лафейсон', 'villain'],
+    ['Альтрон', 'Ultron', 'villain'],
+    ['Хела', 'Богиня смерти', 'villainess'],
+    ['Киллмонгер', 'Эрик Стивенс / Н’Джадака', 'villain'],
+    ['Красный Череп', 'Иоганн Шмидт', 'villain'],
+    ['Мистерио', 'Квентин Бек', 'villain'],
+    ['Гамора', 'Гамора', 'heroine'],
+    ['Высший Эволюционер', 'Герберт Уиндэм', 'villain'],
+    ['Адам Уорлок', 'Адам', 'villain'],
+    ['Краглин', 'Краглин Обфонтери', 'hero'],
+    ['Оса', 'Хоуп ван Дайн', 'heroine'],
+    ['Канг Завоеватель', 'Канг', 'villain'],
+    ['Джанет ван Дайн', 'Первая Оса', 'heroine'],
+    ['Хэнк Пим', 'Первый Человек-муравей', 'hero'],
+    ['Дженторра', 'Лидер борцов за свободу', 'heroine'],
+    ['Кваз', 'Кваз', 'hero'],
+    ['Шури', 'Шури из Ваканды', 'heroine'],
+    ['Нэмор', 'К’ук’улькан', 'villain'],
+    ['Намора', 'Воительница Талокана', 'villainess'],
+    ['Аттума', 'Воин Талокана', 'villain'],
+    ['Железное сердце', 'Рири Уильямс', 'heroine'],
+    ['Анека', 'Дора Миладже', 'heroine'],
+    ['Елена Белова', 'Белая Вдова', 'heroine'],
+    ['Красный Страж', 'Алексей Шостаков', 'hero'],
+    ['Призрак', 'Эйва Старр', 'heroine'],
+    ['Валентина Аллегра де Фонтейн', 'Вэл', 'villainess'],
+    ['Дар-Бенн', 'Супремор крии', 'villainess'],
+    ['Мисс Марвел', 'Камала Хан', 'heroine'],
   ];
+  const distractors = cards.map(([, , group], index) =>
+    cards.flatMap(([, , candidateGroup], candidate) => candidate !== index && candidateGroup === group ? [candidate] : []));
   const durations = [30, 45, 60];
   const passCost = 3000;
 
@@ -51,9 +76,11 @@
       active: starter,
       remaining: solo ? [duration * 1000] : [duration * 1000, duration * 1000],
       correct: solo ? [0] : [0, 0],
+      incorrect: solo ? [0] : [0, 0],
       order,
       choices: solo || mode === 'online' ? order.map(card => {
-        const distractor = (card + 1 + Math.floor(Math.random() * (cards.length - 1))) % cards.length;
+        const pool = distractors[card];
+        const distractor = pool[Math.floor(Math.random() * pool.length)];
         return Math.random() < .5 ? [card, distractor] : [distractor, card];
       }) : undefined,
       index: 0,
@@ -62,6 +89,7 @@
       winner: null,
       reason: null,
       version,
+      roundVersion: version,
     };
   }
 
@@ -98,6 +126,9 @@
     if (action === 'start' && (state.status === 'ready' || state.status === 'paused')) {
       return { ...next, status: 'running', deadline: now + state.remaining[state.active] };
     }
+    if (action === 'finish' && (state.status === 'running' || state.status === 'paused')) {
+      return finish({ ...next, remaining: remainingAt(state, now) }, 'manual', null);
+    }
     if (state.status !== 'running') return state;
 
     const remaining = remainingAt(state, now);
@@ -105,6 +136,10 @@
     if (action !== 'correct' && action !== 'pass') return state;
 
     if (action === 'pass') {
+      if (state.incorrect) {
+        next.incorrect = [...state.incorrect];
+        next.incorrect[state.active]++;
+      }
       remaining[state.active] = Math.max(0, remaining[state.active] - passCost);
       if (remaining[state.active] === 0) return finish({ ...next, remaining }, 'time', opponent);
     } else {

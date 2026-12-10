@@ -92,7 +92,13 @@ form > .primary { margin-top: 8px; min-height: 49px; }
 .question.is-paused .question-art { filter: brightness(.34); }
 .question-copy { padding: 26px; overflow-wrap: anywhere; }
 .question-copy h2 { font-size: clamp(1.6rem, 5vw, 3.5rem); margin-block: 7px 10px; line-height: 1.02; letter-spacing: -.035em; }
-.question-copy > p:last-child { color: #ddd4cf; line-height: 1.4; }
+#round-description { color: #ddd4cf; line-height: 1.4; }
+.round-results { margin-top: 20px; }
+.round-results table { border-collapse: collapse; margin: 0 auto 20px; max-width: 100%; }
+.round-results :is(th, td) { padding: 9px clamp(8px, 2vw, 20px); border-bottom: 1px solid #ffffff30; }
+.round-results thead { color: #ddd4cf; }
+.round-results :is(th, td):first-child { text-align: left; }
+.round-results td { font-variant-numeric: tabular-nums; }
 .card-counter { position: absolute; right: 12px; bottom: 12px; border-radius: 4px; background: #111116e8; padding: 6px 9px; font-size: .9rem; font-weight: 700; }
 .card-counter:empty { display: none; }
 .host-panel { padding: clamp(20px, 2.6vw, 36px); }
@@ -111,7 +117,7 @@ form > .primary { margin-top: 8px; min-height: 49px; }
 .solo-feedback { min-height: 1.45em; margin-block: 10px; font-weight: 700; }
 .online-status:not(:empty) { margin-bottom: 12px; }
 .online-actions { margin-top: 12px; }
-.online-actions > a { justify-self: start; }
+.online-actions > :is(a, .text-button) { justify-self: start; }
 #online-invite > label { font-size: .92rem; font-weight: 750; }
 .display-mode .arena { width: min(100% - 5vw, 1600px); min-height: 440px; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); padding-block: 16px; }
 .display-mode .arena h1 { font-size: clamp(2rem, 3.8vw, 3.6rem); }
@@ -153,7 +159,7 @@ dialog h2 { padding-right: 21px; }
   .rules { grid-template-columns: 1fr; }
   .rules > div + div { border-left: none; border-top: 1px solid #303135; }
   .arena { padding-top: 16px; }
-  .host-mode .question { display: none; }
+  .host-mode .question:not(.is-finished) { display: none; }
   :is(.solo-mode, .online-mode) .arena-heading { margin-bottom: 10px; }
   :is(.solo-mode, .online-mode) .timers { margin-bottom: 8px; }
   :is(.solo-mode, .online-mode) .time { font-size: 2.6rem; }

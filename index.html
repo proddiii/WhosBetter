@@ -8,10 +8,10 @@
   <meta property="og:title" content="Кто знает больше?">
   <meta property="og:description" content="Угадывайте на время по разным темам в дуэли по ссылке, с ведущим или в соло.">
   <title>Кто знает больше?</title>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script defer src="game.js?v=4"></script>
-  <script defer src="online.js?v=2"></script>
-  <script defer src="app.js?v=4"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script defer src="game.js?v=5"></script>
+  <script defer src="online.js?v=3"></script>
+  <script defer src="app.js?v=5"></script>
 </head>
 <body>
   <header class="top">
@@ -81,7 +81,18 @@
         </div>
         <div class="question" id="question">
           <div class="question-art" id="question-art" role="img" aria-label="Кадр из фильма"></div>
-          <div class="question-copy" id="question-copy"><p class="category" id="round-status"></p><h2 id="round-title"></h2><p id="round-description"></p></div>
+          <div class="question-copy" id="question-copy">
+            <p class="category" id="round-status"></p>
+            <h2 id="round-title" tabindex="-1"></h2>
+            <p id="round-description"></p>
+            <div class="round-results" id="round-results" hidden>
+              <table aria-label="Статистика ответов">
+                <thead><tr><th scope="col" id="results-name">Игрок</th><th scope="col">Верно</th><th scope="col" id="results-incorrect">Неверно</th></tr></thead>
+                <tbody id="results-players"></tbody>
+              </table>
+              <a class="primary" href="index.html">На главный экран</a>
+            </div>
+          </div>
           <span class="card-counter" id="card-counter"></span>
         </div>
       </section>
@@ -98,8 +109,8 @@
             <button class="secondary" data-action="pass" type="button">Пропуск <small>−3 с</small></button>
             <button class="secondary wide" data-action="pause" type="button">Пауза</button>
           </div>
+          <button class="text-button" data-action="finish" type="button" hidden>Закончить</button>
           <button class="secondary wide" data-action="rematch" type="button" hidden>Реванш</button>
-          <a class="secondary wide" id="new-pair" href="index.html" hidden>Следующая пара</a>
         </div>
         <div class="links">
           <a class="secondary wide" id="open-screen" target="_blank" rel="noopener">Открыть общий экран</a>
@@ -118,8 +129,8 @@
         <div class="host-actions">
           <button class="primary wide" id="solo-start" type="button" hidden>Начать раунд</button>
           <button class="secondary wide" id="solo-pause" type="button" hidden>Пауза</button>
+          <button class="text-button" id="solo-finish" type="button" hidden>Закончить</button>
           <button class="primary wide" id="solo-replay" type="button" hidden>Играть ещё</button>
-          <a class="secondary wide" id="solo-home" href="index.html" hidden>Выбрать режим</a>
         </div>
       </aside>
 
@@ -138,9 +149,10 @@
         <p class="solo-feedback" id="online-feedback" role="status" hidden></p>
         <div class="host-actions online-actions">
           <button class="primary wide" id="online-start" type="button" hidden>Начать дуэль</button>
+          <button class="text-button" id="online-finish" type="button" hidden>Закончить</button>
           <button class="primary wide" id="online-replay" type="button" hidden>Реванш</button>
           <button class="primary wide" id="online-retry" type="button" hidden>Подключиться снова</button>
-          <a class="text-button" href="index.html">Выйти из комнаты</a>
+          <a class="text-button" id="online-leave" href="index.html">Выйти из комнаты</a>
         </div>
       </aside>
     </div>

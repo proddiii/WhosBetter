@@ -113,12 +113,13 @@ function render(next) {
     name.textContent = state.names[index];
     const active = !finished && state.active === index;
     timer.classList.toggle('active', active);
-    status.textContent = solo ? '' : finished ? `Верных ответов: ${state.correct[index]}` : active ? 'Ход игрока' : 'Ожидает хода';
+    status.textContent = solo || finished ? '' : active ? 'Ход игрока' : 'Ожидает хода';
   });
 
   const showImage = running || paused;
   $('question').classList.toggle('has-image', showImage);
   $('question').classList.toggle('is-paused', paused);
+  $('question').classList.toggle('is-finished', finished);
   $('question-art').hidden = !showImage;
   if (showImage && card !== loadedCard) {
     $('question-art').style.backgroundImage = `url('assets/card-${card + 1}.jpg')`;
@@ -130,6 +131,7 @@ function render(next) {
     if (nextCard !== undefined) new Image().src = `assets/card-${nextCard + 1}.jpg`;
   }
   $('question-copy').hidden = running;
+  $('round-results').hidden = !finished;
   $('card-counter').textContent = running ? `${state.index + 1} / ${state.order.length}` : '';
 
   if (ready) {
@@ -143,14 +145,24 @@ function render(next) {
     $('round-description').textContent = solo ? '' : `Следующий ответ за игроком «${activeName}».`;
   }
   if (finished) {
-    $('round-status').textContent = state.reason === 'time' ? 'ВРЕМЯ ВЫШЛО' : 'КАРТОЧКИ ЗАКОНЧИЛИСЬ';
-    if (solo) {
-      $('round-title').textContent = 'Раунд завершён';
-      $('round-description').textContent = `Верных ответов: ${state.correct[0]} из ${state.order.length}.`;
-    } else {
-      $('round-title').textContent = state.winner === null ? 'Ничья' : `Победа — ${state.names[state.winner]}!`;
-      $('round-description').textContent = state.reason === 'deck' ? 'Результат определило оставшееся время.' : '';
-    }
+    $('round-status').textContent = state.reason === 'time' ? 'ВРЕМЯ ВЫШЛО' :
+      state.reason === 'deck' ? 'КАРТОЧКИ ЗАКОНЧИЛИСЬ' : '';
+    $('round-title').textContent = solo || state.reason === 'manual' ? 'Раунд завершён' :
+      state.winner === null ? 'Ничья' : `Победа — ${state.names[state.winner]}!`;
+    $('round-description').textContent = !solo && state.reason === 'deck' ? 'Результат определило оставшееся время.' : '';
+    $('results-name').textContent = solo ? 'Режим' : 'Игрок';
+    $('results-incorrect').textContent = solo || state.mode === 'online' ? 'Неверно' : 'Пропуски';
+    $('results-players').replaceChildren(...state.names.map((name, index) => {
+      const row = document.createElement('tr');
+      const label = document.createElement('th');
+      label.scope = 'row';
+      label.textContent = solo ? 'Соло' : name;
+      row.append(label);
+      row.insertCell().textContent = state.correct[index];
+      row.insertCell().textContent = state.incorrect?.[index] ?? '—';
+      return row;
+    }));
+    $('round-title').focus();
   }
 
   if (solo) {
@@ -166,8 +178,8 @@ function render(next) {
     start.hidden = !ready && !paused;
     start.textContent = paused ? 'Продолжить' : 'Начать дуэль';
     $('judge-actions').hidden = !running;
+    buttons.find(button => button.dataset.action === 'finish').hidden = !running && !paused;
     buttons.find(button => button.dataset.action === 'rematch').hidden = !finished;
-    $('new-pair').hidden = !finished;
   }
   renderClock();
 }
@@ -178,8 +190,8 @@ function renderSoloControls({ running, ready, paused, finished }) {
   $('solo-start').hidden = !ready && !paused;
   $('solo-start').textContent = paused ? 'Продолжить' : 'Начать раунд';
   $('solo-pause').hidden = !running;
+  $('solo-finish').hidden = !running && !paused;
   $('solo-replay').hidden = !finished;
-  $('solo-home').hidden = !finished;
   if (running) {
     state.choices[state.index].forEach((choice, index) => {
       soloChoices[index].textContent = game.cards[choice][0];
@@ -227,6 +239,10 @@ $('solo-start').addEventListener('click', () => {
   render(game.transition(state, 'start', Date.now()));
   soloChoices[0].focus({ preventScroll: true });
 });
+$('solo-finish').addEventListener('click', () => {
+  $('solo-feedback').textContent = '';
+  render(game.transition(state, 'finish', Date.now()));
+});
 $('solo-replay').addEventListener('click', () => {
   const now = Date.now();
   $('solo-feedback').textContent = '';
@@ -248,6 +264,7 @@ function renderOnline(view) {
   const yourTurn = running && state.active === view.player;
   const ready = state.status === 'ready';
   const paused = state.status === 'paused';
+  const finished = state.status === 'finished';
   if (ready) {
     $('round-title').textContent = connected ? 'Игроки на месте' : view.player === 0 ? 'Ждём соперника' : 'Подключение к дуэли';
     $('round-description').textContent = connected ? `Первым отвечает ${state.names[state.active]}.` : '';
@@ -264,7 +281,10 @@ function renderOnline(view) {
   $('online-choices').hidden = !yourTurn;
   $('online-start').hidden = view.player !== 0 || !connected || !(ready || paused);
   $('online-start').textContent = paused ? 'Продолжить' : 'Начать дуэль';
-  $('online-replay').hidden = view.player !== 0 || !connected || state.status !== 'finished';
+  $('online-finish').hidden = !connected || !(running || paused);
+  $('online-finish').disabled = view.pending;
+  $('online-replay').hidden = view.player !== 0 || !connected || !finished;
+  $('online-leave').hidden = finished;
   $('online-retry').hidden = view.phase !== 'error';
   if (yourTurn) {
     state.choices[state.index].forEach((choice, index) => {
@@ -299,6 +319,7 @@ onlineChoices.forEach((button, index) => {
   button.addEventListener('click', () => onlineRoom.choose(index));
 });
 $('online-start').addEventListener('click', () => onlineRoom.control('start'));
+$('online-finish').addEventListener('click', () => onlineRoom.control('finish'));
 $('online-replay').addEventListener('click', () => onlineRoom.control('rematch'));
 $('online-retry').addEventListener('click', () => onlineRoom.retry());
 $('online-copy').addEventListener('click', () => copyLink($('online-link'), $('online-copy')));

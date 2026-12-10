@@ -1,6 +1,6 @@
 # Источники кадров
 
-Кадры из фильмов Marvel Studios. Права на изображения принадлежат их правообладателям.
+Кадры и промоматериалы из фильмов Marvel Studios. Права на изображения принадлежат их правообладателям.
 
 - Железный человек. [Источник](https://www.gamesradar.com/tony-stark-dies-today-marvel-timeline-mcu-iron-man-thanos-death/)
 - Капитан Америка. [Источник](https://wall.alphacoders.com/big.php?i=1174052)
@@ -26,4 +26,11 @@
 - Киллмонгер. [Источник](https://www.cinemablend.com/news/2481377/michael-b-jordan-loves-killmonger-comparisons-to-dragon-ball-zs-vegeta)
 - Красный Череп. [Источник](https://www.imdb.com/title/tt0458339/characters/nm0915989/)
 - Мистерио. [Источник](https://www.looper.com/711708/why-didnt-we-see-mysterio-in-spider-man-no-way-home/)
+- Гамора, Высший Эволюционер, Адам Уорлок и Краглин. [D23 — «Стражи Галактики. Часть 3»](https://d23.com/meet-the-characters-of-guardians-of-the-galaxy-vol-3/)
+- Оса, Канг Завоеватель, Джанет ван Дайн, Хэнк Пим, Дженторра и Кваз. [D23 — «Человек-муравей и Оса: Квантомания»](https://d23.com/meet-the-characters-of-ant-man-and-the-wasp-quantumania/)
+- Шури. [D23 — «Чёрная пантера: Ваканда навеки»](https://d23.com/5-things-you-need-to-know-about-black-panther-wakanda-forever/)
+- Нэмор, Намора, Аттума, Железное сердце и Анека. [D23 — «Чёрная пантера: Ваканда навеки»](https://d23.com/meet-the-new-characters-of-black-panther-wakanda-forever/)
+- Елена Белова, Красный Страж, Призрак и Валентина Аллегра де Фонтейн. [D23 — «Громовержцы*»](https://d23.com/meet-the-characters-of-marvel-studios-thunderbolts/)
+- Дар-Бенн. [Inverse — «Капитан Марвел 2»](https://www.inverse.com/entertainment/zawe-ashon-the-marvels-interview)
+- Мисс Марвел. [D23 — «Капитан Марвел 2»](https://d23.com/meet-the-characters-of-marvel-studios-the-marvels/)
 - Обложка. [Источник](https://www.looper.com/823018/the-entire-avengers-timeline-explained/)

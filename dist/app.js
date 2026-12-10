@@ -28,6 +28,7 @@ let clockOffset = 0;
 let lastSync = Date.now();
 let loadedCard = -1;
 let onlineRoom;
+let feedbackTimeout;
 
 async function request(path, options) {
   const response = await fetch(path, { cache: 'no-store', ...options });
@@ -96,8 +97,33 @@ function renderClock() {
   });
 }
 
+function clearAnswerFeedback() {
+  clearTimeout(feedbackTimeout);
+  feedbackTimeout = undefined;
+  delete $('arena').dataset.answerResult;
+  timers.forEach(({ timer }) => timer.classList.remove('answer-flash'));
+  $('answer-message').textContent = '';
+}
+
+function updateAnswerFeedback(previous) {
+  if (feedbackTimeout !== undefined) clearAnswerFeedback();
+  if (!state.choices || previous?.status !== 'running' || state.roundVersion !== previous.roundVersion ||
+    state.version !== previous.version + 1) return;
+
+  const player = previous.active;
+  const correct = state.correct[player] > previous.correct[player];
+  const incorrect = state.incorrect[player] > previous.incorrect[player];
+  if (!correct && !incorrect) return;
+
+  $('arena').dataset.answerResult = correct ? 'correct' : 'incorrect';
+  timers[player].timer.classList.add('answer-flash');
+  if (state.status === 'running') $('answer-message').textContent = correct ? 'Верно' : 'Неверно · −3 с';
+  feedbackTimeout = setTimeout(clearAnswerFeedback, 1000);
+}
+
 function render(next) {
   if (state?.version === next.version) return;
+  const previous = state;
   state = next;
   const running = state.status === 'running';
   const ready = state.status === 'ready';
@@ -182,6 +208,7 @@ function render(next) {
     buttons.find(button => button.dataset.action === 'rematch').hidden = !finished;
   }
   renderClock();
+  updateAnswerFeedback(previous);
 }
 
 function renderSoloControls({ running, ready, paused, finished }) {
@@ -219,15 +246,7 @@ function openSolo(seconds) {
 soloChoices.forEach((button, index) => {
   button.addEventListener('click', () => {
     if (state?.status !== 'running') return;
-    const now = Date.now();
-    if (now >= state.deadline) {
-      render(game.settle(state, now));
-      return;
-    }
-    const next = game.answerChoice(state, 0, index, now);
-    const correct = next.correct[0] > state.correct[0];
-    $('solo-feedback').textContent = correct ? 'Верно' : 'Неверно. −3 с';
-    render(next);
+    render(game.answerChoice(state, 0, index, Date.now()));
   });
 });
 
@@ -240,12 +259,10 @@ $('solo-start').addEventListener('click', () => {
   soloChoices[0].focus({ preventScroll: true });
 });
 $('solo-finish').addEventListener('click', () => {
-  $('solo-feedback').textContent = '';
   render(game.transition(state, 'finish', Date.now()));
 });
 $('solo-replay').addEventListener('click', () => {
   const now = Date.now();
-  $('solo-feedback').textContent = '';
   const round = game.transition(state, 'rematch', now);
   render(game.transition(round, 'start', now));
   soloChoices[0].focus({ preventScroll: true });
@@ -276,7 +293,6 @@ function renderOnline(view) {
     connected && view.player === 1 && (ready || paused) ? 'Друг запустит дуэль.' : ''
   );
   setMessage('online-status', status);
-  setMessage('online-feedback', connected ? view.feedback : '');
   $('online-invite').hidden = view.player !== 0 || view.phase !== 'waiting';
   $('online-choices').hidden = !yourTurn;
   $('online-start').hidden = view.player !== 0 || !connected || !(ready || paused);

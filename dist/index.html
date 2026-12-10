@@ -8,10 +8,10 @@
   <meta property="og:title" content="Кто знает больше?">
   <meta property="og:description" content="Угадывайте на время по разным темам в дуэли по ссылке, с ведущим или в соло.">
   <title>Кто знает больше?</title>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script defer src="game.js?v=5"></script>
-  <script defer src="online.js?v=3"></script>
-  <script defer src="app.js?v=5"></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script defer src="game.js?v=6"></script>
+  <script defer src="online.js?v=4"></script>
+  <script defer src="app.js?v=6"></script>
 </head>
 <body>
   <header class="top">
@@ -81,6 +81,7 @@
         </div>
         <div class="question" id="question">
           <div class="question-art" id="question-art" role="img" aria-label="Кадр из фильма"></div>
+          <p class="answer-message" id="answer-message" role="status"></p>
           <div class="question-copy" id="question-copy">
             <p class="category" id="round-status"></p>
             <h2 id="round-title" tabindex="-1"></h2>
@@ -121,14 +122,13 @@
 
       <aside class="setup host-panel" id="solo-panel" aria-labelledby="solo-title" hidden>
         <h2 id="solo-title">Кто на кадре?</h2>
-        <div class="host-actions" id="solo-choices" hidden>
-          <button class="secondary wide" type="button"></button>
-          <button class="secondary wide" type="button"></button>
+        <div class="host-actions answer-choices" id="solo-choices" hidden>
+          <button class="answer-choice wide" type="button"></button>
+          <button class="answer-choice wide" type="button"></button>
         </div>
-        <p class="solo-feedback" id="solo-feedback" role="status"></p>
-        <div class="host-actions">
+        <div class="host-actions round-controls">
           <button class="primary wide" id="solo-start" type="button" hidden>Начать раунд</button>
-          <button class="secondary wide" id="solo-pause" type="button" hidden>Пауза</button>
+          <button class="secondary wide" id="solo-pause" type="button" hidden><span class="pause-icon" aria-hidden="true"></span>Пауза</button>
           <button class="text-button" id="solo-finish" type="button" hidden>Закончить</button>
           <button class="primary wide" id="solo-replay" type="button" hidden>Играть ещё</button>
         </div>
@@ -142,11 +142,10 @@
           <input type="text" id="online-link" readonly>
           <button class="primary wide" id="online-copy" type="button">Скопировать ссылку</button>
         </div>
-        <div class="host-actions" id="online-choices" hidden>
-          <button class="secondary wide" type="button"></button>
-          <button class="secondary wide" type="button"></button>
+        <div class="host-actions answer-choices" id="online-choices" hidden>
+          <button class="answer-choice wide" type="button"></button>
+          <button class="answer-choice wide" type="button"></button>
         </div>
-        <p class="solo-feedback" id="online-feedback" role="status" hidden></p>
         <div class="host-actions online-actions">
           <button class="primary wide" id="online-start" type="button" hidden>Начать дуэль</button>
           <button class="text-button" id="online-finish" type="button" hidden>Закончить</button>

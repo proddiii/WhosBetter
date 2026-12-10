@@ -109,7 +109,8 @@
       Array.isArray(round.remaining) && round.remaining.length === 2 && round.remaining.every(Number.isFinite) &&
       Array.isArray(round.correct) && round.correct.length === 2 && round.correct.every(Number.isSafeInteger) &&
       Array.isArray(round.incorrect) && round.incorrect.length === 2 && round.incorrect.every(Number.isSafeInteger) &&
-      Array.isArray(round.order) && round.order.length === game.cards.length && round.order.every(cardIndex) &&
+      Array.isArray(round.order) && round.order.length > 0 && round.order.length <= game.cards.length &&
+      round.order.every(cardIndex) && new Set(round.order).size === round.order.length &&
       Array.isArray(round.choices) && round.choices.length === round.order.length &&
       round.choices.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(cardIndex)) &&
       Number.isInteger(round.index) && round.index >= 0 &&

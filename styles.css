@@ -109,12 +109,16 @@ form > .primary { margin-top: 8px; min-height: 49px; }
 .solo-mode .timers { grid-template-columns: 1fr; }
 .solo-mode .timer-status:empty { display: none; }
 .solo-feedback { min-height: 1.45em; margin-block: 10px; font-weight: 700; }
+.online-status:not(:empty) { margin-bottom: 12px; }
+.online-actions { margin-top: 12px; }
+.online-actions > a { justify-self: start; }
+#online-invite > label { font-size: .92rem; font-weight: 750; }
 .display-mode .arena { width: min(100% - 5vw, 1600px); min-height: 440px; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); padding-block: 16px; }
 .display-mode .arena h1 { font-size: clamp(2rem, 3.8vw, 3.6rem); }
 .display-mode .arena-grid, .display-mode .board { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; min-height: 0; }
 .display-mode .board { grid-template-rows: auto minmax(0, 1fr); }
 .display-mode .question { min-height: 0; }
-.display-mode .top, .display-mode #host-panel, .host-mode #screen-toggle, .solo-mode #screen-toggle { display: none; }
+.display-mode .top, .display-mode #host-panel, .host-mode #screen-toggle, .solo-mode #screen-toggle, .online-mode #screen-toggle { display: none; }
 
 dialog { color-scheme: light; width: min(calc(100% - 28px), 435px); color: var(--ink); background: var(--cream); border: none; border-radius: 10px; padding: 27px; }
 dialog::backdrop { background: #000a; }
@@ -126,9 +130,9 @@ dialog h2 { padding-right: 21px; }
 .noscript { text-align: center; padding: 25px; }
 
 @media (min-width: 651px) {
-  .solo-mode .arena { height: calc(100dvh - 76px); min-height: 540px; display: grid; grid-template-rows: auto minmax(0, 1fr); }
-  .solo-mode .board { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
-  .solo-mode .question { min-height: 0; }
+  :is(.solo-mode, .online-mode) .arena { height: calc(100dvh - 76px); min-height: 540px; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  :is(.solo-mode, .online-mode) .board { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  :is(.solo-mode, .online-mode) .question { min-height: 0; }
 }
 
 @media (max-width: 850px) {
@@ -150,12 +154,12 @@ dialog h2 { padding-right: 21px; }
   .rules > div + div { border-left: none; border-top: 1px solid #303135; }
   .arena { padding-top: 16px; }
   .host-mode .question { display: none; }
-  .solo-mode .arena-heading { margin-bottom: 10px; }
-  .solo-mode .timers { margin-bottom: 8px; }
-  .solo-mode .time { font-size: 2.6rem; }
-  .solo-mode .question { min-height: clamp(170px, 35dvh, 250px); }
-  .solo-mode .host-panel { padding: 16px; }
-  .solo-mode .host-panel h2 { font-size: 1.4rem; margin-top: 0; }
-  #solo-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #solo-choices button { overflow-wrap: anywhere; padding-inline: 10px; }
+  :is(.solo-mode, .online-mode) .arena-heading { margin-bottom: 10px; }
+  :is(.solo-mode, .online-mode) .timers { margin-bottom: 8px; }
+  :is(.solo-mode, .online-mode) .time { font-size: 2.6rem; }
+  :is(.solo-mode, .online-mode) .question { min-height: clamp(170px, 35dvh, 250px); }
+  :is(.solo-mode, .online-mode) .host-panel { padding: 16px; }
+  :is(.solo-mode, .online-mode) .host-panel h2 { font-size: 1.4rem; margin-top: 0; }
+  :is(#solo-choices, #online-choices) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(#solo-choices, #online-choices) button { overflow-wrap: anywhere; padding-inline: 10px; }
 }

@@ -52,7 +52,7 @@
       remaining: solo ? [duration * 1000] : [duration * 1000, duration * 1000],
       correct: solo ? [0] : [0, 0],
       order,
-      choices: solo ? order.map(card => {
+      choices: solo || mode === 'online' ? order.map(card => {
         const distractor = (card + 1 + Math.floor(Math.random() * (cards.length - 1))) % cards.length;
         return Math.random() < .5 ? [card, distractor] : [distractor, card];
       }) : undefined,
@@ -122,7 +122,14 @@
     return next;
   }
 
-  const game = { cards, durations, makeRound, remainingAt, settle, transition };
+  function answerChoice(previous, player, choice, now) {
+    const state = settle(previous, now);
+    if (state.status !== 'running' || state.active !== player || !state.choices || ![0, 1].includes(choice)) return state;
+    const correct = state.choices[state.index][choice] === state.order[state.index];
+    return transition(state, correct ? 'correct' : 'pass', now);
+  }
+
+  const game = { cards, durations, makeRound, remainingAt, settle, transition, answerChoice };
   if (typeof module !== 'undefined') module.exports = game;
   else root.DuelGame = game;
 })(globalThis);

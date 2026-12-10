@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
-  <meta name="description" content="Угадывайте на время по разным темам в дуэли с ведущим или в соло.">
+  <meta name="description" content="Угадывайте на время по разным темам в дуэли по ссылке, с ведущим или в соло.">
   <meta property="og:title" content="Кто знает больше?">
-  <meta property="og:description" content="Угадывайте на время по разным темам в дуэли с ведущим или в соло.">
+  <meta property="og:description" content="Угадывайте на время по разным темам в дуэли по ссылке, с ведущим или в соло.">
   <title>Кто знает больше?</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script defer src="game.js?v=3"></script>
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script defer src="game.js?v=4"></script>
+  <script defer src="online.js?v=1"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <header class="top">
@@ -35,11 +36,12 @@
         <h2 id="setup-title">Новая игра</h2>
         <p id="mode-description">Два игрока отвечают вслух. Ведущий сверяет ответы.</p>
         <form id="create-room">
-          <fieldset>
+          <fieldset id="mode-field">
             <legend>Режим игры</legend>
             <div class="segmented">
               <label><input type="radio" name="mode" value="duel" checked><span>Дуэль</span></label>
               <label><input type="radio" name="mode" value="solo"><span>Соло</span></label>
+              <label><input type="radio" name="mode" value="online"><span>По ссылке</span></label>
             </div>
           </fieldset>
           <div class="player-fields" id="player-fields">
@@ -48,7 +50,7 @@
             <label for="name-two">Игрок 2</label>
             <input type="text" id="name-two" name="two" maxlength="24" autocomplete="off" placeholder="Введите имя">
           </div>
-          <fieldset>
+          <fieldset id="time-field">
             <legend id="time-label">Время на игрока</legend>
             <div class="segmented">
               <label><input type="radio" name="seconds" value="30"><span>30 сек</span></label>
@@ -118,6 +120,27 @@
           <button class="secondary wide" id="solo-pause" type="button" hidden>Пауза</button>
           <button class="primary wide" id="solo-replay" type="button" hidden>Играть ещё</button>
           <a class="secondary wide" id="solo-home" href="index.html" hidden>Выбрать режим</a>
+        </div>
+      </aside>
+
+      <aside class="setup host-panel" id="online-panel" aria-labelledby="online-title" hidden>
+        <h2 id="online-title">Дуэль по ссылке</h2>
+        <p id="online-status" class="online-status" role="status"></p>
+        <div class="host-actions" id="online-invite" hidden>
+          <label for="online-link">Ссылка для друга</label>
+          <input type="text" id="online-link" readonly>
+          <button class="primary wide" id="online-copy" type="button">Скопировать ссылку</button>
+        </div>
+        <div class="host-actions" id="online-choices" hidden>
+          <button class="secondary wide" type="button"></button>
+          <button class="secondary wide" type="button"></button>
+        </div>
+        <p class="solo-feedback" id="online-feedback" role="status" hidden></p>
+        <div class="host-actions online-actions">
+          <button class="primary wide" id="online-start" type="button" hidden>Начать дуэль</button>
+          <button class="primary wide" id="online-replay" type="button" hidden>Реванш</button>
+          <button class="primary wide" id="online-retry" type="button" hidden>Подключиться снова</button>
+          <a class="text-button" href="index.html">Выйти из комнаты</a>
         </div>
       </aside>
     </div>

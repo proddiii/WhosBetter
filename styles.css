@@ -206,8 +206,6 @@ form > .primary { margin-top: 8px; min-height: 49px; }
 .round-results thead { color: #ddd4cf; }
 .round-results :is(th, td):first-child { text-align: left; }
 .round-results td { font-variant-numeric: tabular-nums; }
-.card-counter { position: absolute; right: 12px; bottom: 12px; border-radius: 4px; background: #111116e8; padding: 6px 9px; font-size: .9rem; font-weight: 700; }
-.card-counter:empty { display: none; }
 .host-panel { padding: clamp(20px, 2.6vw, 36px); }
 .arena-sidebar { display: grid; gap: 12px; min-width: 0; }
 .host-note { margin: 13px 0; }

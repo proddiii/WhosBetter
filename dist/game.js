@@ -568,7 +568,6 @@
   const durations = [30, 45, 60];
   const countdownSeconds = 3;
   const passCost = 3000;
-  const cardsPerRound = 32;
   const choicesPerCard = 3;
   const feedbackDuration = 500;
 
@@ -602,13 +601,7 @@
 
   function deal(theme, mode) {
     const { cards } = getTheme(theme);
-    const pool = cards ? shuffle(cards.length) : [];
-    let order = pool.slice(0, cardsPerRound);
-    if (theme === mixedTheme.id) {
-      const representatives = new Set(themeIds.map(id => pool.find(card => mixedSources[card].theme.id === id)));
-      const selected = [...representatives, ...pool.filter(card => !representatives.has(card)).slice(0, cardsPerRound - representatives.size)];
-      order = shuffle(selected.length).map(index => selected[index]);
-    }
+    const order = cards ? shuffle(cards.length) : [];
     return {
       theme,
       order,

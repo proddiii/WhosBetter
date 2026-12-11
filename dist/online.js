@@ -100,12 +100,25 @@
     };
   }
 
+  function roundForGuest(round) {
+    // Send the current card and the next two so large decks fit in a relay message.
+    const first = Math.min(round.index, Math.max(0, round.order.length - 1));
+    const end = first + 3;
+    return {
+      ...round,
+      index: round.index - first,
+      order: round.order.slice(first, end),
+      choices: round.choices.slice(first, end),
+    };
+  }
+
   function validRound(round, room) {
     const theme = game.getTheme(round?.theme);
     const choiceCount = room.startsWith('wb7-') ? 2 : game.choicesPerCard;
     const newRandomRoom = room.startsWith(roomPrefixes.random);
     const randomRoom = newRandomRoom || ['wb11-', 'wb9-'].some(prefix => room.startsWith(prefix));
-    const awaitingTheme = randomRoom && round && game.awaitingFirstCard(round);
+    const awaitingTheme = randomRoom && round && (game.awaitingFirstCard(round) ||
+      (round.status === 'finished' && theme === game.randomTheme));
     const mixedRoom = room.startsWith(roomPrefixes.mixed) || room.startsWith('wb12-');
     const filmRoom = room.startsWith(roomPrefixes.films);
     const cartoonRoom = room.startsWith(roomPrefixes.cartoons);
@@ -194,7 +207,7 @@
     }
 
     function publish(ack) {
-      relay.send({ type: 'state', to: seatedSession, state, time: Date.now(), ack });
+      relay.send({ type: 'state', to: seatedSession, state: roundForGuest(state), time: Date.now(), ack });
       emit();
     }
 

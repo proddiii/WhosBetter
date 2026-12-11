@@ -194,7 +194,6 @@ function render(next) {
   $('question-copy').hidden = showingCard || countingDown;
   $('round-countdown').hidden = !countingDown;
   $('round-results').hidden = !finished;
-  $('card-counter').textContent = showingCard ? `${state.index + 1} / ${state.order.length}` : '';
 
   if (ready) {
     $('round-status').textContent = 'ГОТОВНОСТЬ';

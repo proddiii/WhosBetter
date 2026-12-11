@@ -90,7 +90,14 @@ function createLocal(options) {
 
 function renderClock() {
   if (!state) return;
-  const remaining = game.remainingAt(state, Date.now() + clockOffset);
+  const now = Date.now() + clockOffset;
+  if (state.status === 'countdown') {
+    const seconds = Math.ceil((state.deadline - now) / 1000);
+    const digit = String(Math.max(1, Math.min(game.countdownSeconds, seconds)));
+    const countdown = $('round-countdown');
+    if (countdown.textContent !== digit) countdown.textContent = digit;
+  }
+  const remaining = game.remainingAt(state, now);
   timers.forEach(({ time, meter, timer }, index) => {
     if (timer.hidden) return;
     const seconds = String(Math.ceil(remaining[index] / 1000)).padStart(2, '0');
@@ -101,8 +108,11 @@ function renderClock() {
 
 function renderChoices(choiceButtons, locked) {
   const { cards } = game.getTheme(state.theme);
-  state.choices[state.index].forEach((choice, index) => {
-    const button = choiceButtons[index];
+  const choices = state.choices[state.index];
+  choiceButtons.forEach((button, index) => {
+    const choice = choices[index];
+    button.inert = choice === undefined;
+    if (button.inert) return;
     button.textContent = cards[choice][0];
     button.disabled = locked;
     button.classList.toggle('answer-selected', state.feedback?.choice === index);
@@ -122,20 +132,28 @@ function pauseAction() {
   return state?.status === 'paused' ? 'start' : 'pause';
 }
 
+function cardImagePath(theme, card) {
+  const { theme: source, index } = game.cardSource(theme, card);
+  const path = `${source.assets}/card-${index + 1}.jpg`;
+  return source.cardImageVersion ? `${path}?v=${source.cardImageVersion}` : path;
+}
+
 function render(next) {
   if (state?.version === next.version) return;
+  const wasCountingDown = state?.status === 'countdown';
   state = next;
   const running = state.status === 'running';
   const feedback = state.status === 'feedback' ? state.feedback : null;
   const showingCard = running || Boolean(feedback);
   const ready = state.status === 'ready';
+  const countingDown = state.status === 'countdown';
   const paused = state.status === 'paused';
   const finished = state.status === 'finished';
   const solo = state.mode === 'solo';
   const activeName = state.names[state.active];
   const card = state.order[state.index];
   const theme = game.getTheme(state.theme);
-  const image = `${theme.assets}/card-${card + 1}.jpg`;
+  const image = card === undefined ? null : cardImagePath(theme, card);
   const mode = solo ? 'Соло' : state.mode === 'online' ? 'Дуэль по ссылке' : 'Дуэль с ведущим';
   $('arena-title').textContent = `${mode} — ${theme.title}`;
   if (feedback) $('arena').dataset.answerResult = feedback.correct ? 'correct' : 'incorrect';
@@ -146,14 +164,15 @@ function render(next) {
     timer.hidden = index >= state.names.length;
     if (timer.hidden) return;
     name.textContent = state.names[index];
-    const active = !finished && state.active === index;
+    const active = !finished && !countingDown && state.active === index;
     timer.classList.toggle('active', active);
     timer.classList.toggle('answer-flash', active && Boolean(feedback));
-    status.textContent = solo || finished ? '' : active ? 'Ход игрока' : 'Ожидает хода';
+    status.textContent = solo || finished || countingDown ? '' : active ? 'Ход игрока' : 'Ожидает хода';
   });
 
-  const showImage = showingCard || paused;
+  const showImage = image !== null && (showingCard || (paused && !game.awaitingFirstCard(state)));
   $('question').classList.toggle('has-image', showImage);
+  $('question').classList.toggle('is-countdown', countingDown);
   $('question').classList.toggle('is-paused', paused);
   $('question').classList.toggle('is-finished', finished);
   $('question-art').hidden = !showImage;
@@ -161,19 +180,21 @@ function render(next) {
     $('question-art').style.backgroundImage = `url('${image}')`;
     loadedCard = image;
   }
-  if (ready) new Image().src = image;
-  if (!finished) {
+  const beforeRound = game.awaitingFirstCard(state);
+  if (!finished && image && (!beforeRound || state.themeSelection !== game.randomTheme.id)) {
+    if (beforeRound) new Image().src = image;
     const nextCard = state.order[state.index + 1];
-    if (nextCard !== undefined) new Image().src = `${theme.assets}/card-${nextCard + 1}.jpg`;
+    if (nextCard !== undefined) new Image().src = cardImagePath(theme, nextCard);
   }
-  $('question-copy').hidden = showingCard;
+  $('question-copy').hidden = showingCard || countingDown;
+  $('round-countdown').hidden = !countingDown;
   $('round-results').hidden = !finished;
   $('card-counter').textContent = showingCard ? `${state.index + 1} / ${state.order.length}` : '';
 
   if (ready) {
     $('round-status').textContent = 'ГОТОВНОСТЬ';
-    $('round-title').textContent = 'Угадайте персонажа';
-    $('round-description').textContent = solo ? 'Выберите один из двух ответов.' : `Первым отвечает ${activeName}. Ждём ведущего.`;
+    $('round-title').textContent = theme === game.randomTheme ? 'Тема откроется с началом раунда' : 'Угадайте персонажа';
+    $('round-description').textContent = solo ? 'Выберите правильный ответ.' : `Первым отвечает ${activeName}. Ждём ведущего.`;
   }
   if (paused) {
     $('round-status').textContent = solo ? 'ТАЙМЕР ОСТАНОВЛЕН' : 'ТАЙМЕРЫ ОСТАНОВЛЕНЫ';
@@ -205,18 +226,18 @@ function render(next) {
   }
 
   if (solo) {
-    renderSoloControls({ showingCard, running, ready, paused, finished });
+    renderSoloControls({ showingCard, running, ready, paused, countingDown, finished });
+    if (wasCountingDown && running) soloChoices[0].focus({ preventScroll: true });
   } else if (isHost && state.mode !== 'online') {
-    $('answer').hidden = ready || finished;
-    $('answer-main').textContent = ready || finished ? '' : theme.cards[card][0];
-    $('answer-alias').textContent = ready || finished ? '' : theme.cards[card][1];
+    $('host-prompt').inert = !showingCard;
+    $('answer-main').textContent = showingCard ? theme.cards[card][0] : '';
+    $('answer-alias').textContent = showingCard ? theme.cards[card][1] : '';
     $('host-note').textContent = ready ? 'Подключите общий экран и начните дуэль.' : '';
     $('host-note').hidden = !$('host-note').textContent;
     const start = buttons.find(button => button.dataset.action === 'start');
     start.hidden = !ready && !paused;
     start.textContent = paused ? 'Продолжить' : 'Начать дуэль';
-    $('judge-actions').hidden = !showingCard;
-    $('host-round-controls').hidden = !showingCard && !paused;
+    $('host-round-controls').hidden = !showingCard && !paused && !countingDown;
     buttons.find(button => button.dataset.action === 'pause').setAttribute('aria-pressed', paused);
     buttons.find(button => button.dataset.action === 'rematch').hidden = !finished;
     renderHostButtons();
@@ -224,15 +245,14 @@ function render(next) {
   renderClock();
 }
 
-function renderSoloControls({ showingCard, running, ready, paused, finished }) {
-  $('solo-title').hidden = !showingCard;
-  $('solo-choices').hidden = !showingCard;
+function renderSoloControls({ showingCard, running, ready, paused, countingDown, finished }) {
+  $('solo-prompt').inert = !showingCard;
   $('solo-start').hidden = !ready && !paused;
   $('solo-start').textContent = paused ? 'Продолжить' : 'Начать раунд';
-  $('solo-round-controls').hidden = !showingCard && !paused;
+  $('solo-round-controls').hidden = !showingCard && !paused && !countingDown;
   $('solo-pause').setAttribute('aria-pressed', paused);
-  $('solo-pause').disabled = !running && !paused;
-  $('solo-finish').disabled = !running && !paused;
+  $('solo-pause').disabled = !running && !paused && !countingDown;
+  $('solo-finish').disabled = !running && !paused && !countingDown;
   $('solo-replay').hidden = !finished;
   if (showingCard) renderChoices(soloChoices, !running);
 }
@@ -246,7 +266,6 @@ function openSolo(seconds, theme) {
 
   const round = game.makeRound({ seconds, mode: 'solo', theme });
   render(game.transition(round, 'start', Date.now()));
-  soloChoices[0].focus({ preventScroll: true });
   setInterval(() => {
     render(game.settle(state, Date.now()));
     renderClock();
@@ -274,7 +293,6 @@ $('solo-replay').addEventListener('click', () => {
   const now = Date.now();
   const round = game.transition(state, 'rematch', now);
   render(game.transition(round, 'start', now));
-  soloChoices[0].focus({ preventScroll: true });
 });
 
 function renderOnline(view) {
@@ -282,21 +300,27 @@ function renderOnline(view) {
   if (view.state && (connected || view.player === 0)) {
     clockOffset = view.offset;
     render(view.state);
+  } else if (state.status === 'countdown') {
+    render({ ...state, version: -2, status: 'ready', deadline: null });
   } else if (state.status === 'running' || state.status === 'feedback') {
     render({ ...state, version: -2, status: 'paused', remaining: game.remainingAt(state, Date.now() + clockOffset) });
   }
 
   const running = connected && state.status === 'running';
   const showingCard = running || (connected && state.status === 'feedback');
-  const yourTurn = showingCard && state.active === view.player;
+  const countingDown = connected && state.status === 'countdown';
+  const yourTurn = state.active === view.player;
   const ready = state.status === 'ready';
   const paused = state.status === 'paused';
   const finished = state.status === 'finished';
   if (ready) {
     $('round-title').textContent = connected ? 'Игроки на месте' : view.player === 0 ? 'Ждём соперника' : 'Подключение к дуэли';
-    $('round-description').textContent = connected ? `Первым отвечает ${state.names[state.active]}.` : '';
+    const starter = connected ? `Первым отвечает ${state.names[state.active]}.` : '';
+    $('round-description').textContent = state.theme === game.randomTheme.id ?
+      `${starter} ${game.randomTheme.subtitle}`.trim() : starter;
   }
-  $('online-title').textContent = yourTurn ? 'Кто на кадре?' : showingCard ? 'Ход соперника' : 'Дуэль по ссылке';
+  $('online-title').textContent = showingCard || countingDown || paused ?
+    (yourTurn ? 'Кто на кадре?' : 'Ход соперника') : 'Дуэль по ссылке';
   const status = view.message || (
     view.phase === 'connecting' ? 'Подключаемся к сервису…' :
     view.phase === 'waiting' ? 'Отправьте ссылку другу и оставьте эту вкладку открытой.' :
@@ -304,19 +328,21 @@ function renderOnline(view) {
   );
   setMessage('online-status', status);
   $('online-invite').hidden = view.player !== 0 || view.phase !== 'waiting';
-  $('online-choices').hidden = !yourTurn;
+  const answers = $('online-choices');
+  answers.hidden = !(showingCard || countingDown || paused);
+  answers.inert = !showingCard || !yourTurn;
   $('online-start').hidden = view.player !== 0 || !connected || !(ready || paused);
   $('online-start').textContent = paused ? 'Продолжить' : 'Начать дуэль';
-  $('online-finish').hidden = !connected || !(showingCard || paused);
-  $('online-finish').disabled = view.pending || !(running || paused);
+  $('online-finish').hidden = !connected || !(showingCard || paused || countingDown);
+  $('online-finish').disabled = view.pending || !(running || paused || countingDown);
   $('online-replay').hidden = view.player !== 0 || !connected || !finished;
   $('online-leave').hidden = finished;
   $('online-retry').hidden = view.phase !== 'error';
-  if (yourTurn) renderChoices(onlineChoices, !running || view.pending);
+  if (showingCard && yourTurn) renderChoices(onlineChoices, !running || view.pending);
 
   if (!$('online-invite').hidden) {
     const url = new URL('index.html', location.href);
-    url.hash = new URLSearchParams({ duel: view.id, theme: state.theme });
+    url.hash = new URLSearchParams({ duel: view.id, theme: state.themeSelection ?? state.theme });
     $('online-link').value = url.href;
   }
 }
@@ -346,7 +372,8 @@ $('online-copy').addEventListener('click', () => copyLink($('online-link'), $('o
 
 async function captureRoom(server) {
   if (server) {
-    const reply = await request(`/api/rooms/${room}`);
+    const headers = isHost && hostKey ? { Authorization: `Bearer ${hostKey}` } : undefined;
+    const reply = await request(`/api/rooms/${room}`, { headers });
     clockOffset = reply.now - Date.now();
     return reply.state;
   }
@@ -354,7 +381,7 @@ async function captureRoom(server) {
   if (!record) throw new Error('Комната не найдена в этом браузере.');
   const next = game.settle(record.state, Date.now());
   if (next !== record.state) saveLocal(room, { ...record, state: next });
-  return next;
+  return isHost && record.key === hostKey ? next : game.screenRound(next);
 }
 
 async function act(action, server) {
@@ -389,7 +416,9 @@ async function act(action, server) {
 }
 
 function selectedTheme() {
-  return game.getTheme(onlineInvite !== null ? fragment.get('theme') : themeSelect.value);
+  if (onlineInvite !== null) return game.getTheme(fragment.get('theme'));
+  if (themeSelect.value === game.randomTheme.id && $('mix-themes').checked) return game.mixedTheme;
+  return game.getTheme(themeSelect.value);
 }
 
 function updateLobbyTheme() {
@@ -399,7 +428,8 @@ function updateLobbyTheme() {
   const difficulty = $('theme-difficulty');
   difficulty.hidden = !theme.difficulty;
   difficulty.textContent = theme.difficulty ? `Уровень: ${theme.difficulty}` : '';
-  $('theme-cover').dataset.theme = theme.id;
+  $('theme-cover').dataset.theme = theme === game.mixedTheme ? game.randomTheme.id : theme.id;
+  $('mix-theme-option').hidden = onlineInvite !== null || themeSelect.value !== game.randomTheme.id;
 }
 
 function updateLobbyMode() {
@@ -416,7 +446,7 @@ function updateLobbyMode() {
   $('setup-title').textContent = joining ? 'Войти в дуэль' : 'Новая игра';
   $('screen-toggle').hidden = solo || online;
   $('mode-description').textContent = joining ? 'Введите имя и присоединитесь к другу.' : online ?
-    'Создайте комнату и пригласите друга по ссылке.' : solo ? 'Угадайте персонажа из двух вариантов.' :
+    'Создайте комнату и пригласите друга по ссылке.' : solo ? 'Угадайте персонажа по кадру.' :
     'Два игрока отвечают вслух. Ведущий сверяет ответы.';
   $('time-label').textContent = solo ? 'Время на раунд' : 'Время на игрока';
   $('create-submit').textContent = joining ? 'Присоединиться' : online ? 'Создать комнату' : solo ? 'Начать соло' : 'Подготовить дуэль';
@@ -430,12 +460,14 @@ function updateLobbyMode() {
   }
 }
 
-themeSelect.replaceChildren(...Object.values(game.themes).map(({ id, title }) => new Option(title, id)));
+const concreteThemes = Object.values(game.themes);
+themeSelect.replaceChildren(...[game.randomTheme, ...concreteThemes].map(({ id, title }) => new Option(title, id)));
 if (onlineInvite === null && role !== 'host' && role !== 'screen') {
-  themeSelect.selectedIndex = Math.floor(Math.random() * themeSelect.length);
+  themeSelect.value = concreteThemes[Math.floor(Math.random() * concreteThemes.length)].id;
 }
 $('theme-field').hidden = onlineInvite !== null;
 themeSelect.addEventListener('change', updateLobbyTheme);
+$('mix-themes').addEventListener('change', updateLobbyTheme);
 themeArrows.forEach(arrow => {
   arrow.hidden = onlineInvite !== null || themeSelect.length < 2;
   arrow.addEventListener('click', () => {
@@ -544,7 +576,7 @@ async function openRoom() {
         if (Date.now() - lastSync > 2200 && isHost) setMessage('connection', 'Связь с комнатой потеряна. Переподключаемся…');
       }
     }
-    const playing = state.status === 'running' || state.status === 'feedback';
+    const playing = ['countdown', 'running', 'feedback'].includes(state.status);
     setTimeout(refresh, playing ? 75 : 230);
   };
   refresh();

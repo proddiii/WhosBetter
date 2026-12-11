@@ -4,7 +4,9 @@
   const game = root.DuelGame;
   const relayUrl = 'https://ntfy.sh/';
   const tokenPattern = /^[a-f0-9]{32}$/;
-  const roomPattern = /^wb6-[a-f0-9]{32}$/;
+  const roomPattern = /^wb(?:[789]|1[012])-([a-f0-9]{32})$/;
+  const randomRoomPrefix = 'wb11-';
+  const mixedRoomPrefix = 'wb12-';
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
@@ -30,7 +32,7 @@
   }
 
   async function openRelay(room, guest, { onOpen, onData, onError }) {
-    const secret = Uint8Array.from(room.slice(4).match(/../g), pair => parseInt(pair, 16));
+    const secret = Uint8Array.from(roomPattern.exec(room)[1].match(/../g), pair => parseInt(pair, 16));
     const [key, digest] = await Promise.all([
       crypto.subtle.importKey('raw', secret, 'AES-GCM', false, ['encrypt', 'decrypt']),
       crypto.subtle.digest('SHA-256', secret),
@@ -99,33 +101,43 @@
     };
   }
 
-  function validRound(round) {
+  function validRound(round, room) {
     const theme = game.getTheme(round?.theme);
-    const cardIndex = value => Number.isInteger(value) && value >= 0 && value < theme.cards.length;
+    const choiceCount = room.startsWith('wb7-') ? 2 : game.choicesPerCard;
+    const randomRoom = room.startsWith(randomRoomPrefix) || room.startsWith('wb9-');
+    const awaitingTheme = randomRoom && round && game.awaitingFirstCard(round);
+    const mixedRoom = room.startsWith(mixedRoomPrefix);
+    const cardCount = theme.cards?.length ?? 0;
+    const cardIndex = value => Number.isInteger(value) && value >= 0 && value < cardCount;
     return round?.mode === 'online' && Number.isSafeInteger(round.version) &&
       (round.theme === undefined || round.theme === theme.id) &&
+      (randomRoom === (round.themeSelection === game.randomTheme.id)) &&
+      (awaitingTheme === (theme === game.randomTheme)) &&
+      (mixedRoom === (theme === game.mixedTheme)) &&
       Number.isSafeInteger(round.roundVersion) && round.roundVersion >= 0 && round.roundVersion <= round.version &&
-      ['ready', 'running', 'feedback', 'paused', 'finished'].includes(round.status) && [0, 1].includes(round.active) &&
+      ['ready', 'countdown', 'running', 'feedback', 'paused', 'finished'].includes(round.status) && [0, 1].includes(round.active) &&
       game.durations.includes(round.seconds) && Array.isArray(round.names) && round.names.length === 2 &&
       round.names.every(name => typeof name === 'string' && name.length <= 24) &&
       Array.isArray(round.remaining) && round.remaining.length === 2 && round.remaining.every(Number.isFinite) &&
       Array.isArray(round.correct) && round.correct.length === 2 && round.correct.every(Number.isSafeInteger) &&
       Array.isArray(round.incorrect) && round.incorrect.length === 2 && round.incorrect.every(Number.isSafeInteger) &&
-      Array.isArray(round.order) && round.order.length > 0 && round.order.length <= theme.cards.length &&
+      Array.isArray(round.order) && (awaitingTheme ? round.order.length === 0 : round.order.length > 0 && round.order.length <= cardCount) &&
       round.order.every(cardIndex) && new Set(round.order).size === round.order.length &&
       Array.isArray(round.choices) && round.choices.length === round.order.length &&
-      round.choices.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(cardIndex)) &&
+      round.choices.every((choices, index) => Array.isArray(choices) && choices.length === choiceCount &&
+        choices.every(cardIndex) && new Set(choices).size === choiceCount && choices.includes(round.order[index])) &&
       Number.isInteger(round.index) && round.index >= 0 &&
-      (round.index < round.order.length || (round.status === 'finished' && round.index === round.order.length)) &&
-      (round.status !== 'running' || Number.isFinite(round.deadline)) &&
+      (round.index < round.order.length || ((awaitingTheme || round.status === 'finished') && round.index === round.order.length)) &&
+      (!['countdown', 'running'].includes(round.status) || Number.isFinite(round.deadline)) &&
       (round.status !== 'feedback' || (Number.isFinite(round.feedback?.until) &&
-        typeof round.feedback.correct === 'boolean' && [0, 1].includes(round.feedback.choice)));
+        typeof round.feedback.correct === 'boolean' && game.isChoiceIndex(round.choices[round.index], round.feedback.choice)));
   }
 
   function create({ invite, name, seconds, theme, onChange }) {
     const guest = Boolean(invite);
     const player = guest ? 1 : 0;
-    const id = guest ? invite : 'wb6-' + token();
+    const prefix = theme === game.mixedTheme.id ? mixedRoomPrefix : theme === game.randomTheme.id ? randomRoomPrefix : 'wb10-';
+    const id = guest ? invite : prefix + token();
     const ownName = name.trim().slice(0, 24) || 'Игрок ' + (player + 1);
     const key = guest ? guestToken(id) : null;
     let session;
@@ -162,7 +174,8 @@
     function pauseOnDisconnect() {
       if (guest || !state) return;
       const now = Math.max(Date.now(), state.feedback?.until ?? 0);
-      state = game.transition(game.settle(state, now), 'pause', now);
+      const current = state.status === 'countdown' ? state : game.settle(state, now);
+      state = game.transition(current, 'pause', now);
     }
 
     function fail(reason) {
@@ -192,7 +205,7 @@
         fail('В этой комнате уже есть второй игрок.');
       } else if (data.type === 'ping') {
         lastReceived = Date.now();
-      } else if (data.type === 'state' && validRound(data.state) && Number.isFinite(data.time) &&
+      } else if (data.type === 'state' && validRound(data.state, id) && Number.isFinite(data.time) &&
         (!state || data.state.version >= state.version)) {
         clearHandshake();
         lastReceived = Date.now();
@@ -228,7 +241,7 @@
         publish();
       } else if (phase === 'connected' && data.session === seatedSession) {
         lastReceived = Date.now();
-        if (data.type === 'choice' && [0, 1].includes(data.choice) && Number.isSafeInteger(data.version)) {
+        if (data.type === 'choice' && game.isChoiceIndex(state.choices[state.index], data.choice) && Number.isSafeInteger(data.version)) {
           acceptChoice(1, data.choice, data.version);
         }
         if (data.type === 'finish' && data.roundVersion === state.roundVersion) {
@@ -329,6 +342,7 @@
       retry,
       choose(choice) {
         if (phase !== 'connected' || pendingUntil || state.status !== 'running' || state.active !== player) return;
+        if (!game.isChoiceIndex(state.choices[state.index], choice)) return;
         if (guest) {
           pendingUntil = Date.now() + 12000;
           relay.send({ type: 'choice', session, choice, version: state.version });
@@ -340,7 +354,7 @@
       control(action) {
         if (phase !== 'connected') return;
         if (guest) {
-          if (action !== 'finish' || pendingUntil || !['running', 'paused'].includes(state.status)) return;
+          if (action !== 'finish' || pendingUntil || !['countdown', 'running', 'paused'].includes(state.status)) return;
           pendingUntil = Date.now() + 12000;
           relay.send({ type: 'finish', session, roundVersion: state.roundVersion, version: state.version });
           emit();

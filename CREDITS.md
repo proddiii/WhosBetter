@@ -3,21 +3,21 @@
 Кадры и промоматериалы из фильмов Marvel Studios. Права на изображения принадлежат их правообладателям.
 
 - Железный человек. [Источник](https://www.gamesradar.com/tony-stark-dies-today-marvel-timeline-mcu-iron-man-thanos-death/)
-- Капитан Америка. [Источник](https://wall.alphacoders.com/big.php?i=1174052)
+- Капитан Америка. [Источник](https://www.looper.com/1155852/the-messed-up-part-of-captain-america-that-fans-are-happy-to-ignore/)
 - Тор. [Источник](https://wall.alphacoders.com/big.php?i=940426)
 - Халк. [Источник](https://www.artofvfx.com/avengers-endgame-stuart-penn-vfx-supervisor-with-max-solomon-animation-supervisor-framestore/)
 - Чёрная вдова. [Источник](https://www.digitalspy.com/movies/a28618418/avengers-endgame-black-widow-death-explained/)
-- Соколиный глаз. [Источник](https://www.gamesradar.com/jeremy-renner-wont-re-watch-avengers-endgame-because-its-too-emotional/)
+- Соколиный глаз. [Источник](https://www.gqindia.com/content/heres-what-jeremy-renner-is-doing-after-breaking-both-his-arms-filming-avengers-infinity-war)
 - Чёрная пантера. [Источник](https://www.looper.com/242286/marvel-movies-chadwick-boseman-had-in-the-works-before-his-death/)
 - Человек-паук. [Источник](https://www.imdb.com/title/tt4154756/characters/nm4043618/)
 - Доктор Стрэндж. [Источник](https://www.cinemablend.com/news/2564204/doctor-stranges-powers-how-they-work-and-what-they-can-do)
 - Человек-муравей. [Источник](https://www.cinemablend.com/news/2482148/whats-next-for-ant-man-after-avengers-endgame-kevin-feige-has-a-cryptic-answer)
 - Алая Ведьма. [Источник](https://www.imdb.com/title/tt4154796/characters/nm0647634/)
 - Танос. [Источник](https://www.inverse.com/entertainment/marvel-phase-4-theory-villain-red-skull-falcon-winter-soldier-soul-stone)
-- Капитан Марвел. [Источник](https://abcnews.go.com/amp/GMA/Culture/10-moments-proved-female-marvel-heroes-damsels-distress/story?id=61517400)
+- Капитан Марвел. [Источник](https://epicstream.com/article/captain-marvel-origins-goals-strengths-weaknesses)
 - Звёздный Лорд. [Источник](https://www.elitedaily.com/p/is-star-lord-in-avengers-4-chris-pratt-fans-want-answers-8907656)
 - Грут. [Источник](https://www.empireonline.com/movies/features/100-greatest-movie-characters/)
-- Ракета. [Источник](https://www.disneylatino.com/novedades/los-4-momentos-mas-emotivos-de-guardianes-de-la-galaxia-vol-3)
+- Ракета. [Источник](https://www.slashfilm.com/1276415/guardians-of-the-galaxy-vol-3-ending-explained/)
 - Вижн. [Источник](https://www.looper.com/347493/paul-bettanys-best-onscreen-performances/)
 - Зимний солдат. [Источник](https://www.heyuguys.com/extended-tv-spot-captain-america-winter-soldier-reveals-new-footage/)
 - Локи. [Источник](https://www.cinemablend.com/news/2562404/thor-behind-the-scenes-facts-about-the-mcu-movie)
@@ -29,10 +29,31 @@
 - Гамора, Высший Эволюционер, Адам Уорлок и Краглин. [D23 — «Стражи Галактики. Часть 3»](https://d23.com/meet-the-characters-of-guardians-of-the-galaxy-vol-3/)
 - Оса, Канг Завоеватель, Джанет ван Дайн, Хэнк Пим, Дженторра и Кваз. [D23 — «Человек-муравей и Оса: Квантомания»](https://d23.com/meet-the-characters-of-ant-man-and-the-wasp-quantumania/)
 - Шури. [D23 — «Чёрная пантера: Ваканда навеки»](https://d23.com/5-things-you-need-to-know-about-black-panther-wakanda-forever/)
-- Нэмор, Намора, Аттума, Железное сердце и Анека. [D23 — «Чёрная пантера: Ваканда навеки»](https://d23.com/meet-the-new-characters-of-black-panther-wakanda-forever/)
+- Нэмор. [Источник](https://www.looper.com/1101412/namor-fans-think-he-held-back-his-true-power-in-wakanda-forever/)
+- Намора. [Источник](https://www.digitalspy.com/movies/a42014936/black-panther-wakanda-forever-underwater-costume-challenge/)
+- Аттума. [Источник](https://www.looper.com/1118043/attuma-facts-marvel-comics-fans-know-about-the-namor-villain/)
+- Железное сердце. [Источник](https://www.marvel.com/articles/movies/black-panther-wakanda-forever-dominique-thorne-riri-williams)
+- Анека. [Источник](https://www.wmagazine.com/culture/black-panther-wakanda-forever-trailer)
 - Елена Белова, Красный Страж, Призрак и Валентина Аллегра де Фонтейн. [D23 — «Громовержцы*»](https://d23.com/meet-the-characters-of-marvel-studios-thunderbolts/)
 - Дар-Бенн. [Inverse — «Капитан Марвел 2»](https://www.inverse.com/entertainment/zawe-ashon-the-marvels-interview)
-- Мисс Марвел. [D23 — «Капитан Марвел 2»](https://d23.com/meet-the-characters-of-marvel-studios-the-marvels/)
+- Мисс Марвел. [Источник](https://www.gamesradar.com/entertainment/marvel-movies/ms-marvel-star-iman-vellani-gives-her-verdict-on-the-fantastic-four-first-steps/)
+- Мистер Фантастик. [Источник](https://d23.com/the-fantastic-vision-of-the-fantastic-four-first-steps/)
+- Невидимая леди. [Источник](https://d23.com/meet-the-characters-of-marvel-studios-the-fantastic-four-first-steps/)
+- Человек-факел. [Источник](https://d23.com/meet-the-characters-of-marvel-studios-the-fantastic-four-first-steps/)
+- Существо. [Источник](https://d23.com/meet-the-characters-of-marvel-studios-the-fantastic-four-first-steps/)
+- Серебряный Сёрфер. [Источник](https://www.cinemablend.com/superheroes/marvel-cinematic-universe/story-behind-julia-garner-gender-swapped-silver-surfer-fantastic-four-first-steps)
+- Галактус. [Источник](https://geektyrant.com/news/ralph-ineson-hits-back-at-rob-liefeld-after-the-fantastic-four-vfx-criticism)
+- Шан-Чи. [Источник](https://d23.com/meet-the-characters-of-shang-chi-and-the-legend-of-the-ten-rings/)
+- Вэньу. [Источник](https://d23.com/meet-the-characters-of-shang-chi-and-the-legend-of-the-ten-rings/)
+- Ин Ли. [Источник](https://d23.com/meet-the-characters-of-shang-chi-and-the-legend-of-the-ten-rings/)
+- Сялин. [Источник](https://d23.com/meet-the-characters-of-shang-chi-and-the-legend-of-the-ten-rings/)
+- Кулак-бритва. [Источник](https://d23.com/meet-the-characters-of-shang-chi-and-the-legend-of-the-ten-rings/)
+- Ин Нань. [Источник](https://d23.com/meet-the-characters-of-shang-chi-and-the-legend-of-the-ten-rings/)
+- Могучий Тор. [Источник](https://d23.com/everything-you-need-to-know-about-thor-love-thunder/)
+- Валькирия. [Источник](https://d23.com/everything-you-need-to-know-about-thor-love-thunder/)
+- Красный Халк. [Источник](https://d23.com/captain-america-brave-new-world-cast-reveals-how-the-marvel-studios-film-showcases-sam-wilsons-true-superpower/)
+- Сокол. [Источник](https://d23.com/captain-america-brave-new-world-cast-reveals-how-the-marvel-studios-film-showcases-sam-wilsons-true-superpower/)
+- Космо. [Источник](https://d23.com/meet-the-characters-of-guardians-of-the-galaxy-vol-3/)
 - Обложка. [Источник](https://www.looper.com/823018/the-entire-avengers-timeline-explained/)
 
 ## Гарри Поттер
@@ -98,9 +119,22 @@
 57. Нимфадора Тонкс. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/nymphadora-tonks-fact-file)
 58. Ксенофилиус Лавгуд. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/xenophilius-lovegood-fact-file)
 
+- Лили Поттер. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/lily-potter)
+- Джеймс Поттер. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/james-potter)
+- Аберфорт Дамблдор. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/aberforth-dumbledore-fact-file)
+- Гаррик Олливандер. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/garrick-ollivander)
+- Крюкохват. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/griphook-fact-file)
+- Кикимер. [Источник](https://www.harrypotterfanzone.com/pictures/kreacher-the-house-elf/)
+- Букля. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/hedwig)
+- Клювокрыл. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/buckbeak)
+- Нагайна. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/nagini)
+- Фоукс. [Источник](https://www.slashfilm.com/722049/richard-harris-thought-fawkes-was-a-real-bird-in-harry-potter-and-the-chamber-of-secrets/)
+- Батильда Бэгшот. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/bathilda-bagshot)
+- Почти Безголовый Ник. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/nearly-headless-nick)
+- Арабелла Фигг. [Источник](https://www.harrypotter.com/fact-file/characters-and-pets/arabella-figg)
 - Обложка с Хогвартсом. [Источник](https://www.harrypotter.com/fact-file/locations/hogwarts)
 
-## Герои мультфильмов
+## Герои мультиков
 
 Кадры из мультфильмов Disney, Pixar и DreamWorks. Права на изображения принадлежат их правообладателям.
 
@@ -157,11 +191,32 @@
 51. Алекс. «Мадагаскар». [Источник](https://www.dreamworks.com/movies/madagascar)
 52. Глория. «Мадагаскар 2». [Источник](https://clip.cafe/madagascar-escape-2-africa-2008/goodness-girl-huge/)
 
+- Лило. [Источник](https://www.elitedaily.com/p/a-live-action-lilo-stitch-movie-is-coming-so-try-to-contain-your-excitement-12145586)
+- Жасмин. [Источник](https://www.buzzfeed.com/almondmilk13/wedding-dress-style-disney-princess-quiz)
+- Гастон. [Источник](https://disneyanimation.com/films/beauty-and-the-beast/)
+- Гэри Змейсон. [Источник](https://d23.com/meet-the-characters-of-walt-disney-animation-studios-zootopia-2/)
+- Блиц. [Источник](https://d23.com/meet-the-characters-of-walt-disney-animation-studios-zootopia-2/)
+- Мерида. [Источник](https://www.pixar.com/brave)
+- Королева Элинор. [Источник](https://www.pixar.com/brave)
+- Салли Каррера. [Источник](https://www.pixar.com/cars)
+- Док Хадсон. [Источник](https://www.pixar.com/cars)
+- Брезгливость. [Источник](https://www.pixar.com/inside-out)
+- Страх. [Источник](https://www.pixar.com/inside-out)
+- Райли Андерсон. [Источник](https://www.pixar.com/inside-out)
+- Тревожность. [Источник](https://www.pixar.com/inside-out-2)
+- Эктор. [Источник](https://www.pixar.com/coco)
+- Эрнесто де ла Крус. [Источник](https://www.pixar.com/coco)
+- Джек-Джек. [Источник](https://www.pixar.com/the-incredibles)
+- Антон Эго. [Источник](https://www.pixar.com/ratatouille)
+- Стоик Обширный. [Источник](https://www.dreamworks.com/how-to-train-your-dragon)
+- Валька. [Источник](https://www.dreamworks.com/how-to-train-your-dragon)
+- Король Джулиан. [Источник](https://www.wayfairertravel.com/inspiration/how-to-bring-the-madagascar-movie-to-life)
+- Марти. [Источник](https://tv.apple.com/us/clip/madagascar/umc.cmc.hb138reoecyk4tdq9yssbu05?targetId=umc.cmc.19t7o37dut0ky1m2yleph2a52&targetType=Movie)
 - Обложка. «Как приручить дракона». [Источник](https://www.dreamworks.com/how-to-train-your-dragon/explore/toothless)
 
 ## Звёзды футбола
 
-Мировая подборка составлена по числу подписчиков в Instagram. Российская подборка опирается на опросы болельщиков и журналистов. [MVP Rankings](https://instagrammvp.com/ranking/global/futbolistas), [ВЦИОМ](https://wciom.ru/analytical-reviews/analiticheskii-obzor/futbol-v-rossii-obshchestvennyi-diagnoz), [Спорт-Экспресс](https://www.sport-express.net/football/rfpl/reviews/andrey-arshavin-luchshiy-futbolist-rossii-xxi-veka-itogi-bolshogo-golosovaniya-se-2395713/)
+Первая мировая подборка опирается на число подписчиков в Instagram, первая российская — на опросы болельщиков и журналистов. В расширенную колоду вошли известные футболисты разных поколений. [MVP Rankings](https://instagrammvp.com/ranking/global/futbolistas), [ВЦИОМ](https://wciom.ru/analytical-reviews/analiticheskii-obzor/futbol-v-rossii-obshchestvennyi-diagnoz), [Спорт-Экспресс](https://www.sport-express.net/football/rfpl/reviews/andrey-arshavin-luchshiy-futbolist-rossii-xxi-veka-itogi-bolshogo-golosovaniya-se-2395713/)
 
 Фотографии с Wikimedia Commons кадрированы и уменьшены для игры. Для каждого обработанного файла действует указанная лицензия оригинала.
 
@@ -206,4 +261,44 @@
 39. Роман Широков. Дмитрий Садовников. [Фотография](https://commons.wikimedia.org/wiki/File:Spartak-Krasnodar_(2).jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 40. Дмитрий Сычёв. Кирилл Венедиктов. [Фотография](https://commons.wikimedia.org/wiki/File:Dmitry_Sychev_2021.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 
+- Пеле. Автор не указан. El Gráfico. [Фото](https://commons.wikimedia.org/wiki/File:Pele_con_brasil_(cropped).jpg) · общественное достояние.
+- Диего Марадона. Автор не указан. El Gráfico. [Фото](https://commons.wikimedia.org/wiki/File:Argentina_celebrando_copa_(cropped).jpg) · общественное достояние.
+- Роналдо. Milly barzellai. [Фото](https://commons.wikimedia.org/wiki/File:Ronaldo_2002_cropped.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Зинедин Зидан. Hadi Abyar (Tasnim News Agency). [Фото](https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).
+- Лука Модрич. Bryan Berlin (Bryan Berlin / WikiPortraits). [Фото](https://commons.wikimedia.org/wiki/File:Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Роберт Левандовский. Bryan Berlin. [Фото](https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Луис Суарес. Анна Нэсси. [Фото](https://commons.wikimedia.org/wiki/File:Luis_Su%C3%A1rez_in_2018.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Андрес Иньеста. Mahdi Zare/Fars News Agency (Fars Media Corporation). [Фото](https://commons.wikimedia.org/wiki/File:Andr%C3%A9s_Iniesta_2018.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).
+- Антуан Гризманн. Антон Зайцев. [Фото](https://commons.wikimedia.org/wiki/File:FRA-ARG_(10)_(cropped).jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Кевин Де Брёйне. Bryan Berlin. [Фото](https://commons.wikimedia.org/wiki/File:Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_(cropped).jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Садио Мане. Bryan Berlin (Bryan Berlin / WikiPortraits). [Фото](https://commons.wikimedia.org/wiki/File:Sadio_Mane_France_v_Senegal_16_June_2026-450.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Сон Хын Мин. Bryan Berlin. [Фото](https://commons.wikimedia.org/wiki/File:Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Ашраф Хакими. Bryan Berlin. [Фото](https://commons.wikimedia.org/wiki/File:Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Н’Голо Канте. Bryan Berlin (Bryan Berlin / WikiPortraits). [Фото](https://commons.wikimedia.org/wiki/File:N%27Golo_Kante_France_v_Senegal_16_June_2026-397.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Кака. Евгений Асмолов. [Фото](https://commons.wikimedia.org/wiki/File:Kak%C3%A1_visited_Stadium_St._Petersburg.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Джанлуиджи Буффон. MichaelEmilio. [Фото](https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_44_(Gianluigi_Buffon).jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).
+- Мануэль Нойер. Bryan Berlin (Bryan Berlin / WikiPortraits). [Фото](https://commons.wikimedia.org/wiki/File:Manuel_Neuer_Ecuador_v_Germany_25_June_2026-148.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Серхио Агуэро. Кирилл Венедиктов. [Фото](https://commons.wikimedia.org/wiki/File:Ag%C3%BCero_in_2018.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Усман Дембеле. Bryan Berlin (Bryan Berlin / WikiPortraits). [Фото](https://commons.wikimedia.org/wiki/File:Ousmane_Dembele_France_v_Senegal_16_June_2026-341_(cropped).jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- Самюэль Это’о. Майоров Владимир. [Фото](https://commons.wikimedia.org/wiki/File:Samuel_2011.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Андрей Тихонов. Новикова Юлия. [Фото](https://commons.wikimedia.org/wiki/File:Andrei_Tikhonov_2011.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Дмитрий Лоськов. Елена Рыбакова. [Фото](https://commons.wikimedia.org/wiki/File:Dmitri_Loskov_2017.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Алексей Смертин. Dmitry Parshin. [Фото](https://commons.wikimedia.org/wiki/File:Smertin.JPG) · [CC BY-SA 1.0](https://creativecommons.org/licenses/by-sa/1.0).
+- Константин Зырянов. Михаил Разуваев. [Фото](https://commons.wikimedia.org/wiki/File:Zenit_soccerman_(10).jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Александр Анюков. Кирилл Венедиктов. [Фото](https://commons.wikimedia.org/wiki/File:Zenit-Slavia_Pr_(8).jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Василий Березуцкий. Садовников Дмитрий. [Фото](https://commons.wikimedia.org/wiki/File:Vasili_Berezutski_2014.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Игорь Денисов. Елена Рыбакова. [Фото](https://commons.wikimedia.org/wiki/File:Loco-Spar18_(7)_(cropped).jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Вячеслав Малафеев. Михаил Разуваев. [Фото](https://commons.wikimedia.org/wiki/File:Zenit_soccerman_(11).jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Владимир Быстров. Кирилл Венедиктов. [Фото](https://commons.wikimedia.org/wiki/File:Vladimir_Bystrov_2022.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Сергей Овчинников. ФК "Динамо" Москва. [Фото](https://commons.wikimedia.org/wiki/File:Sergey_Ovchinnikov_in_2020.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Александр Кокорин. Антон Зайцев. [Фото](https://commons.wikimedia.org/wiki/File:Aleksandr_Kokorin_Sochi.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Арсен Захарян. Анна Нэсси. [Фото](https://commons.wikimedia.org/wiki/File:Arsen_Zakharyan_2021_v_Zenit.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Иван Обляков. Антон Зайцев. [Фото](https://commons.wikimedia.org/wiki/File:Ivan_Oblyakov_2022.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Максим Глушенков. Вячеслав Евдокимов. [Фото](https://commons.wikimedia.org/wiki/File:1354872_sPICT.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Денис Глушаков. Артем Гусев. [Фото](https://commons.wikimedia.org/wiki/File:Denis_Glushakov_in_2020.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Роман Зобнин. Антон Зайцев. [Фото](https://commons.wikimedia.org/wiki/File:Roman_Zobnin_2022.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Виктор Онопко. Майоров Владимир. [Фото](https://commons.wikimedia.org/wiki/File:Viktor_Onopko_2011.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Динияр Билялетдинов. Дмитрий Садовников. [Фото](https://commons.wikimedia.org/wiki/File:Spar-Rub15_(7).jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- Магомед Оздоев. PAOK FC. [Фото](https://commons.wikimedia.org/wiki/File:Magomed_Ozdoyev_(May_2024).png) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- Константин Тюкавин. Антон Зайцев. [Фото](https://commons.wikimedia.org/wiki/File:Konstantin_Tyukavin_2021.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
 - Обложка. Фотография предоставлена пользователем.

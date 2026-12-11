@@ -5,7 +5,7 @@ const { randomBytes } = require('node:crypto');
 const { readFile } = require('node:fs/promises');
 const { networkInterfaces } = require('node:os');
 const { join } = require('node:path');
-const { themes, makeRound, settle, transition } = require('./dist/game.js');
+const { themes, makeRound, screenRound, settle, transition } = require('./dist/game.js');
 
 const port = Number(process.env.PORT ?? 4173);
 const maxRooms = 150;
@@ -48,9 +48,9 @@ async function body(request) {
   return value;
 }
 
-function roomReply(response, room, now) {
+function roomReply(response, room, now, host) {
   room.updated = now;
-  json(response, 200, { state: room.state, now });
+  json(response, 200, { state: host ? room.state : screenRound(room.state), now });
 }
 
 async function handle(request, response) {
@@ -78,13 +78,14 @@ async function handle(request, response) {
     if (!room) return json(response, 404, { error: 'Комната не найдена. Проверьте код.' });
     const now = Date.now();
     room.state = settle(room.state, now);
-    if (request.method === 'GET') return roomReply(response, room, now);
+    const host = request.headers.authorization === `Bearer ${room.key}`;
+    if (request.method === 'GET') return roomReply(response, room, now, host);
     if (request.method === 'POST') {
-      if (request.headers.authorization !== `Bearer ${room.key}`) return json(response, 403, { error: 'Откройте пульт ведущего по его ссылке.' });
+      if (!host) return json(response, 403, { error: 'Откройте пульт ведущего по его ссылке.' });
       const { action, version } = await body(request);
       const actionTime = Date.now();
       if (version === room.state.version) room.state = transition(room.state, action, actionTime);
-      return roomReply(response, room, actionTime);
+      return roomReply(response, room, actionTime, host);
     }
   }
 

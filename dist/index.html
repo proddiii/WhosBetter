@@ -8,10 +8,10 @@
   <meta property="og:title" content="Кто знает больше?">
   <meta property="og:description" content="Квиз-дуэль для компаний">
   <title>Кто знает больше? — Квиз-дуэль для компаний</title>
-  <link rel="stylesheet" href="styles.css?v=19">
-  <script defer src="game.js?v=15"></script>
-  <script defer src="online.js?v=8"></script>
-  <script defer src="app.js?v=18"></script>
+  <link rel="stylesheet" href="styles.css?v=25">
+  <script defer src="game.js?v=22"></script>
+  <script defer src="online.js?v=14"></script>
+  <script defer src="app.js?v=24"></script>
 </head>
 <body>
   <header class="top">
@@ -46,6 +46,9 @@
             <div class="theme-select-wrap">
               <select id="theme-select" name="theme"></select>
             </div>
+            <label class="mix-theme-option" id="mix-theme-option" hidden>
+              <input type="checkbox" id="mix-themes">Перемешать карточки всех тем
+            </label>
           </div>
           <fieldset id="mode-field">
             <legend>Режим игры</legend>
@@ -106,6 +109,7 @@
         <div class="question" id="question">
           <div class="question-art" id="question-art" role="img" aria-label="Изображение на карточке"></div>
           <p class="answer-message" id="answer-message" role="status"></p>
+          <p class="round-countdown" id="round-countdown" role="status" aria-atomic="true" hidden></p>
           <div class="question-copy" id="question-copy">
             <p class="category" id="round-status"></p>
             <h2 id="round-title" tabindex="-1"></h2>
@@ -126,15 +130,18 @@
         <div class="setup host-panel">
           <p class="category">ПУЛЬТ ВЕДУЩЕГО</p>
           <h2 id="host-title">Управление</h2>
-          <div class="answer" id="answer" hidden><span>Правильный ответ</span><strong id="answer-main"></strong><span id="answer-alias"></span></div>
           <p class="host-note" id="host-note"></p>
-          <div class="host-actions">
-            <button class="primary wide" data-action="start" type="button">Начать дуэль</button>
-            <div class="judge-actions" id="judge-actions" hidden>
-              <button class="answer-choice" data-action="correct" type="button">Верно</button>
-              <button class="answer-choice" data-action="pass" type="button">Пропуск <small>−3 с</small></button>
+          <div class="answer-stage">
+            <p class="round-preparation">Приготовьтесь!</p>
+            <div class="host-actions" id="host-prompt" inert>
+              <div class="answer"><span>Правильный ответ</span><strong id="answer-main"></strong><span id="answer-alias"></span></div>
+              <div class="judge-actions">
+                <button class="answer-choice" data-action="correct" type="button">Верно</button>
+                <button class="answer-choice" data-action="pass" type="button">Пропуск <small>−3 с</small></button>
+              </div>
             </div>
-            <button class="secondary wide" data-action="rematch" type="button" hidden>Реванш</button>
+            <button class="primary wide answer-stage-action" data-action="start" type="button">Начать дуэль</button>
+            <button class="secondary wide answer-stage-action" data-action="rematch" type="button" hidden>Реванш</button>
           </div>
           <div class="links">
             <a class="secondary wide" id="open-screen" target="_blank" rel="noopener">Открыть общий экран</a>
@@ -150,13 +157,19 @@
 
       <aside class="arena-sidebar" id="solo-panel" aria-label="Соло" hidden>
         <div class="setup host-panel">
-          <h2 id="solo-title">Кто на кадре?</h2>
-          <div class="host-actions answer-choices" id="solo-choices" hidden>
-            <button class="answer-choice wide" type="button"></button>
-            <button class="answer-choice wide" type="button"></button>
+          <div class="answer-stage">
+            <p class="round-preparation">Приготовьтесь!</p>
+            <div id="solo-prompt" inert>
+              <h2>Кто на кадре?</h2>
+              <div class="host-actions answer-choices" id="solo-choices">
+                <button class="answer-choice wide" type="button"></button>
+                <button class="answer-choice wide" type="button"></button>
+                <button class="answer-choice wide" type="button"></button>
+              </div>
+            </div>
+            <button class="primary wide answer-stage-action" id="solo-start" type="button" hidden>Начать раунд</button>
+            <button class="primary wide answer-stage-action" id="solo-replay" type="button" hidden>Играть ещё</button>
           </div>
-          <button class="primary wide" id="solo-start" type="button" hidden>Начать раунд</button>
-          <button class="primary wide" id="solo-replay" type="button" hidden>Играть ещё</button>
         </div>
         <div class="round-toolbar" id="solo-round-controls" role="group" aria-label="Управление раундом" hidden>
           <button class="round-action" id="solo-pause" type="button" aria-pressed="false"><span class="pause-icon" aria-hidden="true"></span>Пауза</button>
@@ -172,12 +185,16 @@
           <input type="text" id="online-link" readonly>
           <button class="primary wide" id="online-copy" type="button">Скопировать ссылку</button>
         </div>
-        <div class="host-actions answer-choices" id="online-choices" hidden>
-          <button class="answer-choice wide" type="button"></button>
-          <button class="answer-choice wide" type="button"></button>
+        <div class="answer-stage">
+          <p class="round-preparation">Приготовьтесь!</p>
+          <div class="host-actions answer-choices" id="online-choices" hidden inert>
+            <button class="answer-choice wide" type="button"></button>
+            <button class="answer-choice wide" type="button"></button>
+            <button class="answer-choice wide" type="button"></button>
+          </div>
+          <button class="primary wide answer-stage-action" id="online-start" type="button" hidden>Начать дуэль</button>
         </div>
         <div class="host-actions online-actions">
-          <button class="primary wide" id="online-start" type="button" hidden>Начать дуэль</button>
           <button class="text-button" id="online-finish" type="button" hidden>Закончить</button>
           <button class="primary wide" id="online-replay" type="button" hidden>Реванш</button>
           <button class="primary wide" id="online-retry" type="button" hidden>Подключиться снова</button>

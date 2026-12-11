@@ -207,19 +207,31 @@
     ['Дмитрий Сычёв', 'Россия', 'russia-light'],
   ];
   const themes = {
-    marvel: { id: 'marvel', title: 'MARVEL MCU', assets: 'assets', cards: marvelCards },
-    'harry-potter': { id: 'harry-potter', title: 'Гарри Поттер', assets: 'assets/harry-potter', cards: potterCards },
+    marvel: {
+      id: 'marvel',
+      title: 'MARVEL MCU',
+      subtitle: 'Персонажи киновселенной Марвел',
+      assets: 'assets',
+      cards: marvelCards,
+    },
+    'harry-potter': {
+      id: 'harry-potter',
+      title: 'Гарри Поттер',
+      subtitle: 'Персонажи поттерианы',
+      assets: 'assets/harry-potter',
+      cards: potterCards,
+    },
     animation: {
       id: 'animation',
-      title: 'Мультфильмы',
-      subtitle: 'Угадайте героев Disney, Pixar и DreamWorks.',
+      title: 'Герои мультфильмов',
+      subtitle: 'Герои Disney, Pixar и Dreamworks',
       assets: 'assets/animation',
       cards: animationCards,
     },
     football: {
       id: 'football',
       title: 'Звёзды футбола',
-      subtitle: 'Угадайте звёзд мирового и российского футбола по фото.',
+      subtitle: 'Звёзды мирового и российского футбола по фото',
       difficulty: 'сложно',
       assets: 'assets/football',
       cards: footballCards,
@@ -308,8 +320,13 @@
   }
 
   function finish(state, reason) {
-    const [first, second] = state.correct;
-    const winner = state.mode === 'solo' || reason === 'manual' || first === second ? null : Number(second > first);
+    let winner = null;
+    if (state.mode !== 'solo' && reason !== 'manual') {
+      const [firstCorrect, secondCorrect] = state.correct;
+      const [firstIncorrect, secondIncorrect] = state.incorrect ?? [0, 0];
+      if (firstCorrect !== secondCorrect) winner = Number(secondCorrect > firstCorrect);
+      else if (firstIncorrect !== secondIncorrect) winner = Number(secondIncorrect < firstIncorrect);
+    }
     return { ...state, reason, winner, status: 'finished', deadline: null };
   }
 

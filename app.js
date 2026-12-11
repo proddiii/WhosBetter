@@ -185,7 +185,10 @@ function render(next) {
       state.reason === 'deck' ? 'КАРТОЧКИ ЗАКОНЧИЛИСЬ' : '';
     $('round-title').textContent = solo || state.reason === 'manual' ? 'Раунд завершён' :
       state.winner === null ? 'Ничья' : `Победа — ${state.names[state.winner]}!`;
-    $('round-description').textContent = '';
+    const equalCorrect = state.correct[0] === state.correct[1];
+    const penalty = state.mode === 'online' ? 'неверных ответов' : 'пропусков';
+    $('round-description').textContent = equalCorrect && state.winner !== null ?
+      `При равном счёте победил игрок с меньшим числом ${penalty}.` : '';
     $('results-name').textContent = solo ? 'Режим' : 'Игрок';
     $('results-incorrect').textContent = solo || state.mode === 'online' ? 'Неверно' : 'Пропуски';
     $('results-players').replaceChildren(...state.names.map((name, index) => {
@@ -392,7 +395,7 @@ function selectedTheme() {
 function updateLobbyTheme() {
   const theme = selectedTheme();
   $('cover-title').textContent = theme.title;
-  $('cover-subtitle').textContent = theme.subtitle ?? 'Угадайте персонажей по кадрам из фильмов.';
+  $('cover-subtitle').textContent = theme.subtitle;
   const difficulty = $('theme-difficulty');
   difficulty.hidden = !theme.difficulty;
   difficulty.textContent = theme.difficulty ? `Уровень: ${theme.difficulty}` : '';
@@ -420,7 +423,7 @@ function updateLobbyMode() {
   $('rule-correct').textContent = solo ? 'Если отвечаешь правильно — открывается следующая карточка.' :
     'Если отвечаешь правильно — ход переходит сопернику.';
   $('rule-time').textContent = solo ? 'В конце раунда увидишь число верных ответов.' :
-    'Побеждает игрок, который угадал больше всего за время.';
+    'Больше верных — победа. При равенстве — меньше ошибок.';
   if (joining && !window.DuelOnline.roomPattern.test(onlineInvite)) {
     setMessage('create-error', 'Ссылка недействительна. Попросите друга прислать новую.');
     $('create-submit').disabled = true;
@@ -428,6 +431,9 @@ function updateLobbyMode() {
 }
 
 themeSelect.replaceChildren(...Object.values(game.themes).map(({ id, title }) => new Option(title, id)));
+if (onlineInvite === null && role !== 'host' && role !== 'screen') {
+  themeSelect.selectedIndex = Math.floor(Math.random() * themeSelect.length);
+}
 $('theme-field').hidden = onlineInvite !== null;
 themeSelect.addEventListener('change', updateLobbyTheme);
 themeArrows.forEach(arrow => {

@@ -4,7 +4,7 @@
   const game = root.DuelGame;
   const relayUrl = 'https://ntfy.sh/';
   const tokenPattern = /^[a-f0-9]{32}$/;
-  const roomPattern = /^wb5-[a-f0-9]{32}$/;
+  const roomPattern = /^wb6-[a-f0-9]{32}$/;
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
@@ -125,7 +125,7 @@
   function create({ invite, name, seconds, theme, onChange }) {
     const guest = Boolean(invite);
     const player = guest ? 1 : 0;
-    const id = guest ? invite : 'wb5-' + token();
+    const id = guest ? invite : 'wb6-' + token();
     const ownName = name.trim().slice(0, 24) || 'Игрок ' + (player + 1);
     const key = guest ? guestToken(id) : null;
     let session;

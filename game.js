@@ -49,6 +49,23 @@
     ['Валентина Аллегра де Фонтейн', 'Вэл', 'villainess'],
     ['Дар-Бенн', 'Супремор крии', 'villainess'],
     ['Мисс Марвел', 'Камала Хан', 'heroine'],
+    ['Мистер Фантастик', 'Рид Ричардс', 'hero'],
+    ['Невидимая леди', 'Сью Шторм', 'heroine'],
+    ['Человек-факел', 'Джонни Шторм', 'hero'],
+    ['Существо', 'Бен Гримм', 'hero'],
+    ['Серебряный Сёрфер', 'Шалла-Бал', 'villainess'],
+    ['Галактус', '', 'villain'],
+    ['Шан-Чи', 'Сюй Шан-Чи', 'hero'],
+    ['Вэньу', 'Сюй Вэньу', 'villain'],
+    ['Ин Ли', '', 'heroine'],
+    ['Сялин', 'Сюй Сялин', 'heroine'],
+    ['Кулак-бритва', 'Рэйзор Фист', 'villain'],
+    ['Ин Нань', '', 'heroine'],
+    ['Могучий Тор', 'Джейн Фостер', 'heroine'],
+    ['Валькирия', '', 'heroine'],
+    ['Красный Халк', 'Таддеус Росс', 'villain'],
+    ['Сокол', 'Хоакин Торрес', 'hero'],
+    ['Космо', 'Космическая собака', 'heroine'],
   ];
   const potterCards = [
     ['Гарри Поттер', 'Мальчик, который выжил', 'male'],
@@ -109,6 +126,19 @@
     ['Мардж Дурсль', '', 'female'],
     ['Нимфадора Тонкс', '', 'female'],
     ['Ксенофилиус Лавгуд', '', 'male'],
+    ['Лили Поттер', '', 'female'],
+    ['Джеймс Поттер', '', 'male'],
+    ['Аберфорт Дамблдор', '', 'male'],
+    ['Гаррик Олливандер', '', 'male'],
+    ['Крюкохват', 'Грипхук', 'male'],
+    ['Кикимер', '', 'male'],
+    ['Букля', '', 'female'],
+    ['Клювокрыл', '', 'male'],
+    ['Нагайна', '', 'female'],
+    ['Фоукс', '', 'male'],
+    ['Батильда Бэгшот', '', 'female'],
+    ['Почти Безголовый Ник', 'Сэр Николас де Мимси-Дельфингтон', 'male'],
+    ['Арабелла Фигг', '', 'female'],
   ];
   const animationCards = [
     ['Эльза', 'Холодное сердце', 'female'],
@@ -163,6 +193,27 @@
     ['Беззубик', 'Как приручить дракона', 'male'],
     ['Алекс', 'Мадагаскар', 'male'],
     ['Глория', 'Мадагаскар 2', 'female'],
+    ['Лило', 'Лило и Стич', 'female'],
+    ['Жасмин', 'Аладдин', 'female'],
+    ['Гастон', 'Красавица и Чудовище', 'male'],
+    ['Гэри Змейсон', 'Зверополис 2', 'male'],
+    ['Блиц', 'Зверополис 2', 'male'],
+    ['Мерида', 'Храбрая сердцем', 'female'],
+    ['Королева Элинор', 'Храбрая сердцем', 'female'],
+    ['Салли Каррера', 'Тачки', 'female'],
+    ['Док Хадсон', 'Тачки', 'male'],
+    ['Брезгливость', 'Головоломка', 'female'],
+    ['Страх', 'Головоломка', 'male'],
+    ['Райли Андерсон', 'Головоломка', 'female'],
+    ['Тревожность', 'Головоломка 2', 'female'],
+    ['Эктор', 'Тайна Коко', 'male'],
+    ['Эрнесто де ла Крус', 'Тайна Коко', 'male'],
+    ['Джек-Джек', 'Суперсемейка', 'male'],
+    ['Антон Эго', 'Рататуй', 'male'],
+    ['Стоик Обширный', 'Как приручить дракона', 'male'],
+    ['Валька', 'Как приручить дракона 2', 'female'],
+    ['Король Джулиан', 'Мадагаскар', 'male'],
+    ['Марти', 'Мадагаскар', 'male'],
   ];
   const footballCards = [
     ['Криштиану Роналду', 'Португалия', 'world-light'],
@@ -205,6 +256,46 @@
     ['Алексей Миранчук', 'Россия', 'russia-light'],
     ['Роман Широков', 'Россия', 'russia-light'],
     ['Дмитрий Сычёв', 'Россия', 'russia-light'],
+    ['Пеле', 'Бразилия', 'world-dark'],
+    ['Диего Марадона', 'Аргентина', 'world-medium'],
+    ['Роналдо', 'Бразилия', 'world-medium'],
+    ['Зинедин Зидан', 'Франция', 'world-light'],
+    ['Лука Модрич', 'Хорватия', 'world-light'],
+    ['Роберт Левандовский', 'Польша', 'world-light'],
+    ['Луис Суарес', 'Уругвай', 'world-light'],
+    ['Андрес Иньеста', 'Испания', 'world-light'],
+    ['Антуан Гризманн', 'Франция', 'world-light'],
+    ['Кевин Де Брёйне', 'Бельгия', 'world-light'],
+    ['Садио Мане', 'Сенегал', 'world-dark'],
+    ['Сон Хын Мин', 'Южная Корея', 'world-light'],
+    ['Ашраф Хакими', 'Марокко', 'world-medium'],
+    ['Н’Голо Канте', 'Франция', 'world-dark'],
+    ['Кака', 'Бразилия', 'world-light'],
+    ['Джанлуиджи Буффон', 'Италия', 'world-light'],
+    ['Мануэль Нойер', 'Германия', 'world-light'],
+    ['Серхио Агуэро', 'Аргентина', 'world-medium'],
+    ['Усман Дембеле', 'Франция', 'world-dark'],
+    ['Самюэль Это’о', 'Камерун', 'world-dark'],
+    ['Андрей Тихонов', 'Россия', 'russia-light'],
+    ['Дмитрий Лоськов', 'Россия', 'russia-light'],
+    ['Алексей Смертин', 'Россия', 'russia-light'],
+    ['Константин Зырянов', 'Россия', 'russia-light'],
+    ['Александр Анюков', 'Россия', 'russia-light'],
+    ['Василий Березуцкий', 'Россия', 'russia-light'],
+    ['Игорь Денисов', 'Россия', 'russia-light'],
+    ['Вячеслав Малафеев', 'Россия', 'russia-light'],
+    ['Владимир Быстров', 'Россия', 'russia-light'],
+    ['Сергей Овчинников', 'Россия', 'russia-light'],
+    ['Александр Кокорин', 'Россия', 'russia-light'],
+    ['Арсен Захарян', 'Россия', 'russia-light'],
+    ['Иван Обляков', 'Россия', 'russia-light'],
+    ['Максим Глушенков', 'Россия', 'russia-light'],
+    ['Денис Глушаков', 'Россия', 'russia-light'],
+    ['Роман Зобнин', 'Россия', 'russia-light'],
+    ['Виктор Онопко', 'Россия', 'russia-light'],
+    ['Динияр Билялетдинов', 'Россия', 'russia-light'],
+    ['Магомед Оздоев', 'Россия', 'russia-light'],
+    ['Константин Тюкавин', 'Россия', 'russia-light'],
   ];
   const themes = {
     marvel: {
@@ -212,6 +303,7 @@
       title: 'MARVEL MCU',
       subtitle: 'Персонажи киновселенной Марвел',
       assets: 'assets',
+      cardImageVersion: 2,
       cards: marvelCards,
     },
     'harry-potter': {
@@ -219,11 +311,12 @@
       title: 'Гарри Поттер',
       subtitle: 'Персонажи поттерианы',
       assets: 'assets/harry-potter',
+      cardImageVersion: 2,
       cards: potterCards,
     },
     animation: {
       id: 'animation',
-      title: 'Герои мультфильмов',
+      title: 'Герои мультиков',
       subtitle: 'Герои Disney, Pixar и Dreamworks',
       assets: 'assets/animation',
       cards: animationCards,
@@ -241,9 +334,22 @@
     id, cards.map(([, , group], index) =>
       cards.flatMap(([, , candidateGroup], candidate) => candidate !== index && candidateGroup === group ? [candidate] : [])),
   ]));
+  const themeIds = Object.keys(themes);
+  const randomTheme = { id: 'random', title: 'Случайная', subtitle: 'Тема откроется в начале раунда.' };
+  const mixedSources = Object.values(themes).flatMap(theme => theme.cards.map((_, index) => ({ theme, index })));
+  const mixedTheme = {
+    id: 'mixed',
+    title: 'Все темы',
+    subtitle: 'Карточки из всех тем в одном раунде.',
+    cards: mixedSources.map(({ theme, index }) => theme.cards[index]),
+  };
+  distractors[mixedTheme.id] = mixedSources.map(({ theme, index }, mixedIndex) =>
+    distractors[theme.id][index].map(alternative => mixedIndex - index + alternative));
   const durations = [30, 45, 60];
+  const countdownSeconds = 3;
   const passCost = 3000;
   const cardsPerRound = 32;
+  const choicesPerCard = 3;
   const feedbackDuration = 500;
 
   function shuffle(count) {
@@ -256,17 +362,58 @@
   }
 
   function getTheme(id) {
+    if (id === randomTheme.id) return randomTheme;
+    if (id === mixedTheme.id) return mixedTheme;
     return typeof id === 'string' && Object.hasOwn(themes, id) ? themes[id] : themes.marvel;
+  }
+
+  function cardSource(theme, index) {
+    return theme === mixedTheme ? mixedSources[index] : { theme, index };
+  }
+
+  function drawTheme() {
+    return themeIds[Math.floor(Math.random() * themeIds.length)];
+  }
+
+  function deal(theme, mode) {
+    const { cards } = getTheme(theme);
+    const pool = cards ? shuffle(cards.length) : [];
+    let order = pool.slice(0, cardsPerRound);
+    if (theme === mixedTheme.id) {
+      const representatives = new Set(themeIds.map(id => pool.find(card => mixedSources[card].theme.id === id)));
+      const selected = [...representatives, ...pool.filter(card => !representatives.has(card)).slice(0, cardsPerRound - representatives.size)];
+      order = shuffle(selected.length).map(index => selected[index]);
+    }
+    return {
+      theme,
+      order,
+      choices: mode === 'solo' || mode === 'online' ? order.map(card => {
+        const pool = distractors[theme][card];
+        const alternatives = shuffle(pool.length).slice(0, choicesPerCard - 1).map(index => pool[index]);
+        const choices = [card, ...alternatives];
+        return shuffle(choices.length).map(index => choices[index]);
+      }) : undefined,
+    };
+  }
+
+  function awaitingFirstCard(state) {
+    return ['ready', 'countdown'].includes(state.status) || state.countdownRemaining !== undefined;
+  }
+
+  function screenRound(state) {
+    if (!awaitingFirstCard(state) || state.themeSelection !== randomTheme.id) return state;
+    return { ...state, ...deal(randomTheme.id, state.mode) };
   }
 
   function makeRound({ names, seconds, starter = 0, version = 0, mode = 'duel', theme }) {
     const duration = durations.includes(seconds) ? seconds : 45;
     const solo = mode === 'solo';
-    const { id, cards } = getTheme(theme);
-    const order = shuffle(cards.length).slice(0, cardsPerRound);
+    const themeSelection = getTheme(theme).id;
+    const roundTheme = themeSelection === randomTheme.id && mode === 'duel' ? drawTheme() : themeSelection;
     return {
       mode,
-      theme: id,
+      themeSelection,
+      ...deal(roundTheme, mode),
       names: solo ? ['Время раунда'] : [0, 1].map(index => String(names?.[index] ?? '').trim().slice(0, 24) || `Игрок ${index + 1}`),
       seconds: duration,
       starter,
@@ -274,12 +421,6 @@
       remaining: solo ? [duration * 1000] : [duration * 1000, duration * 1000],
       correct: solo ? [0] : [0, 0],
       incorrect: solo ? [0] : [0, 0],
-      order,
-      choices: solo || mode === 'online' ? order.map(card => {
-        const pool = distractors[id][card];
-        const distractor = pool[Math.floor(Math.random() * pool.length)];
-        return Math.random() < .5 ? [card, distractor] : [distractor, card];
-      }) : undefined,
       index: 0,
       status: 'ready',
       deadline: null,
@@ -299,6 +440,16 @@
   }
 
   function settle(state, now) {
+    if (state.status === 'countdown' && now >= state.deadline) {
+      const deck = state.theme === randomTheme.id ? deal(drawTheme(), state.mode) : null;
+      state = {
+        ...state,
+        ...deck,
+        status: 'running',
+        deadline: state.deadline + state.remaining[state.active],
+        version: state.version + 1,
+      };
+    }
     if (state.status === 'feedback' && now >= state.feedback.until) {
       const { feedback, ...next } = state;
       next.version++;
@@ -331,18 +482,37 @@
   }
 
   function transition(previous, action, now, choice = null) {
+    if (action === 'pause' && previous.status === 'countdown' && previous.mode === 'online') {
+      return { ...previous, status: 'ready', deadline: null, version: previous.version + 1 };
+    }
     const state = settle(previous, now);
     if (state !== previous) return state;
     const next = { ...state, version: state.version + 1 };
     const solo = state.mode === 'solo';
 
     if (action === 'rematch' && (state.status === 'finished' || state.status === 'paused')) {
-      return makeRound({ ...state, starter: solo ? 0 : 1 - state.starter, version: next.version });
+      return makeRound({
+        ...state,
+        theme: state.themeSelection ?? state.theme,
+        starter: solo ? 0 : 1 - state.starter,
+        version: next.version,
+      });
     }
-    if (action === 'start' && (state.status === 'ready' || state.status === 'paused')) {
+    if (action === 'start' && state.status === 'ready') {
+      return { ...next, status: 'countdown', deadline: now + countdownSeconds * 1000 };
+    }
+    if (action === 'start' && state.status === 'paused') {
+      if (state.countdownRemaining !== undefined) {
+        const { countdownRemaining, ...resumed } = next;
+        return { ...resumed, status: 'countdown', deadline: now + countdownRemaining };
+      }
       return { ...next, status: 'running', deadline: now + state.remaining[state.active] };
     }
-    if (action === 'finish' && (state.status === 'running' || state.status === 'paused')) {
+    if (state.status === 'countdown') {
+      next.countdownRemaining = state.deadline - now;
+      if (action === 'pause') return { ...next, status: 'paused', deadline: null };
+    }
+    if (action === 'finish' && ['countdown', 'running', 'paused'].includes(state.status)) {
       return finish({ ...next, remaining: remainingAt(state, now) }, 'manual');
     }
     if (state.status !== 'running') return state;
@@ -364,14 +534,20 @@
     return { ...next, remaining, status: 'feedback', deadline: null, feedback: { correct, choice, until: now + feedbackDuration } };
   }
 
+  function isChoiceIndex(choices, index) {
+    return Number.isInteger(index) && index >= 0 && index < (choices?.length ?? 0);
+  }
+
   function answerChoice(previous, player, choice, now) {
     const state = settle(previous, now);
-    if (state.status !== 'running' || state.active !== player || !state.choices || ![0, 1].includes(choice)) return state;
-    const correct = state.choices[state.index][choice] === state.order[state.index];
+    const choices = state.choices?.[state.index];
+    if (state.status !== 'running' || state.active !== player || !isChoiceIndex(choices, choice)) return state;
+    const correct = choices[choice] === state.order[state.index];
     return transition(state, correct ? 'correct' : 'pass', now, choice);
   }
 
-  const game = { themes, getTheme, durations, makeRound, remainingAt, settle, transition, answerChoice };
+  const game = { themes, randomTheme, mixedTheme, getTheme, cardSource, durations, countdownSeconds, choicesPerCard,
+    makeRound, awaitingFirstCard, screenRound, remainingAt, settle, transition, isChoiceIndex, answerChoice };
   if (typeof module !== 'undefined') module.exports = game;
   else root.DuelGame = game;
 })(globalThis);

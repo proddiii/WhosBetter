@@ -4,9 +4,8 @@
   const game = root.DuelGame;
   const relayUrl = 'https://ntfy.sh/';
   const tokenPattern = /^[a-f0-9]{32}$/;
-  const roomPattern = /^wb(?:[789]|1[012])-([a-f0-9]{32})$/;
-  const randomRoomPrefix = 'wb11-';
-  const mixedRoomPrefix = 'wb12-';
+  const roomPattern = /^wb(?:[789]|1[0-26-9])-([a-f0-9]{32})$/;
+  const roomPrefixes = { mixed: 'wb16-', random: 'wb17-', films: 'wb19-', cartoons: 'wb18-' };
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
@@ -104,9 +103,12 @@
   function validRound(round, room) {
     const theme = game.getTheme(round?.theme);
     const choiceCount = room.startsWith('wb7-') ? 2 : game.choicesPerCard;
-    const randomRoom = room.startsWith(randomRoomPrefix) || room.startsWith('wb9-');
+    const newRandomRoom = room.startsWith(roomPrefixes.random);
+    const randomRoom = newRandomRoom || ['wb11-', 'wb9-'].some(prefix => room.startsWith(prefix));
     const awaitingTheme = randomRoom && round && game.awaitingFirstCard(round);
-    const mixedRoom = room.startsWith(mixedRoomPrefix);
+    const mixedRoom = room.startsWith(roomPrefixes.mixed) || room.startsWith('wb12-');
+    const filmRoom = room.startsWith(roomPrefixes.films);
+    const cartoonRoom = room.startsWith(roomPrefixes.cartoons);
     const cardCount = theme.cards?.length ?? 0;
     const cardIndex = value => Number.isInteger(value) && value >= 0 && value < cardCount;
     return round?.mode === 'online' && Number.isSafeInteger(round.version) &&
@@ -114,6 +116,10 @@
       (randomRoom === (round.themeSelection === game.randomTheme.id)) &&
       (awaitingTheme === (theme === game.randomTheme)) &&
       (mixedRoom === (theme === game.mixedTheme)) &&
+      (!filmRoom || theme.id === 'films') &&
+      (theme.id !== 'films' || filmRoom || newRandomRoom) &&
+      (!cartoonRoom || theme.id === 'cartoons') &&
+      (theme.id !== 'cartoons' || cartoonRoom || newRandomRoom) &&
       Number.isSafeInteger(round.roundVersion) && round.roundVersion >= 0 && round.roundVersion <= round.version &&
       ['ready', 'countdown', 'running', 'feedback', 'paused', 'finished'].includes(round.status) && [0, 1].includes(round.active) &&
       game.durations.includes(round.seconds) && Array.isArray(round.names) && round.names.length === 2 &&
@@ -136,7 +142,7 @@
   function create({ invite, name, seconds, theme, onChange }) {
     const guest = Boolean(invite);
     const player = guest ? 1 : 0;
-    const prefix = theme === game.mixedTheme.id ? mixedRoomPrefix : theme === game.randomTheme.id ? randomRoomPrefix : 'wb10-';
+    const prefix = roomPrefixes[theme] ?? 'wb10-';
     const id = guest ? invite : prefix + token();
     const ownName = name.trim().slice(0, 24) || 'Игрок ' + (player + 1);
     const key = guest ? guestToken(id) : null;

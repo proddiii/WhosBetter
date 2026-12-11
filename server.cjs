@@ -5,7 +5,7 @@ const { randomBytes } = require('node:crypto');
 const { readFile } = require('node:fs/promises');
 const { networkInterfaces } = require('node:os');
 const { join } = require('node:path');
-const { themes, makeRound, screenRound, settle, transition } = require('./dist/game.js');
+const { themes, cardFilename, makeRound, screenRound, settle, transition } = require('./dist/game.js');
 
 const port = Number(process.env.PORT ?? 4173);
 const maxRooms = 150;
@@ -17,9 +17,9 @@ const files = new Map([
   ['/app.js', 'text/javascript; charset=utf-8'],
   ['/game.js', 'text/javascript; charset=utf-8'],
   ['/online.js', 'text/javascript; charset=utf-8'],
-  ...Object.values(themes).flatMap(({ assets, cards }) => [
-    [`/${assets}/cover.jpg`, 'image/jpeg'],
-    ...cards.map((_, index) => [`/${assets}/card-${index + 1}.jpg`, 'image/jpeg']),
+  ...Object.values(themes).flatMap(theme => [
+    [`/${theme.assets}/cover.jpg`, 'image/jpeg'],
+    ...theme.cards.map((_, index) => [`/${theme.assets}/${cardFilename(theme, index)}`, 'image/jpeg']),
   ]),
 ]);
 

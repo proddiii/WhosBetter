@@ -134,8 +134,12 @@ function pauseAction() {
 
 function cardImagePath(theme, card) {
   const { theme: source, index } = game.cardSource(theme, card);
-  const path = `${source.assets}/card-${index + 1}.jpg`;
+  const path = `${source.assets}/${game.cardFilename(source, index)}`;
   return source.cardImageVersion ? `${path}?v=${source.cardImageVersion}` : path;
+}
+
+function cardQuestion(theme, card) {
+  return game.cardSource(theme, card)?.theme.question ?? 'Кто на кадре?';
 }
 
 function render(next) {
@@ -156,6 +160,7 @@ function render(next) {
   const image = card === undefined ? null : cardImagePath(theme, card);
   const mode = solo ? 'Соло' : state.mode === 'online' ? 'Дуэль по ссылке' : 'Дуэль с ведущим';
   $('arena-title').textContent = `${mode} — ${theme.title}`;
+  $('arena').dataset.themeSelection = state.themeSelection ?? state.theme;
   if (feedback) $('arena').dataset.answerResult = feedback.correct ? 'correct' : 'incorrect';
   else delete $('arena').dataset.answerResult;
   $('answer-message').textContent = feedback ? (feedback.correct ? 'Верно' : 'Неверно') : '';
@@ -193,7 +198,7 @@ function render(next) {
 
   if (ready) {
     $('round-status').textContent = 'ГОТОВНОСТЬ';
-    $('round-title').textContent = theme === game.randomTheme ? 'Тема откроется с началом раунда' : 'Угадайте персонажа';
+    $('round-title').textContent = theme === game.randomTheme ? 'Тема откроется с началом раунда' : 'Угадай по кадру';
     $('round-description').textContent = solo ? 'Выберите правильный ответ.' : `Первым отвечает ${activeName}. Ждём ведущего.`;
   }
   if (paused) {
@@ -226,6 +231,7 @@ function render(next) {
   }
 
   if (solo) {
+    if (showingCard) $('solo-question-title').textContent = cardQuestion(theme, card);
     renderSoloControls({ showingCard, running, ready, paused, countingDown, finished });
     if (wasCountingDown && running) soloChoices[0].focus({ preventScroll: true });
   } else if (isHost && state.mode !== 'online') {
@@ -319,8 +325,9 @@ function renderOnline(view) {
     $('round-description').textContent = state.theme === game.randomTheme.id ?
       `${starter} ${game.randomTheme.subtitle}`.trim() : starter;
   }
+  const question = cardQuestion(game.getTheme(state.theme), showingCard || paused ? state.order[state.index] : undefined);
   $('online-title').textContent = showingCard || countingDown || paused ?
-    (yourTurn ? 'Кто на кадре?' : 'Ход соперника') : 'Дуэль по ссылке';
+    (yourTurn ? question : 'Ход соперника') : 'Дуэль по ссылке';
   const status = view.message || (
     view.phase === 'connecting' ? 'Подключаемся к сервису…' :
     view.phase === 'waiting' ? 'Отправьте ссылку другу и оставьте эту вкладку открытой.' :
@@ -446,7 +453,7 @@ function updateLobbyMode() {
   $('setup-title').textContent = joining ? 'Войти в дуэль' : 'Новая игра';
   $('screen-toggle').hidden = solo || online;
   $('mode-description').textContent = joining ? 'Введите имя и присоединитесь к другу.' : online ?
-    'Создайте комнату и пригласите друга по ссылке.' : solo ? 'Угадайте персонажа по кадру.' :
+    'Создайте комнату и пригласите друга по ссылке.' : solo ? 'Выберите правильный ответ по кадру.' :
     'Два игрока отвечают вслух. Ведущий сверяет ответы.';
   $('time-label').textContent = solo ? 'Время на раунд' : 'Время на игрока';
   $('create-submit').textContent = joining ? 'Присоединиться' : online ? 'Создать комнату' : solo ? 'Начать соло' : 'Подготовить дуэль';

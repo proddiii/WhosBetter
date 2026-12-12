@@ -501,6 +501,96 @@
     ['Паприка', '2006', 'anime-drama'],
     ['Стальной гигант', '1999', 'superheroes'],
   ];
+  // Letter marks share an initial. Other symbols can use a category instead.
+  const logoCards = [
+    ['Netflix', '', 'N'],
+    ['Nintendo', '', 'N'],
+    ['New Yorker', '', 'N'],
+    ['Adobe', '', 'A'],
+    ['Amazon', '', 'A'],
+    ['Airbnb', '', 'A'],
+    ['Google', '', 'G'],
+    ['GitHub', '', 'G'],
+    ['McDonald’s', '', 'M'],
+    ['Motorola', '', 'M'],
+    ['Mazda', '', 'M'],
+    ['PayPal', '', 'P'],
+    ['Pinterest', '', 'P'],
+    ['Puma', '', 'P'],
+    ['Facebook', '', 'F'],
+    ['Figma', '', 'F'],
+    ['Ferrari', '', 'F'],
+    ['YouTube', '', 'social'],
+    ['TikTok', '', 'T'],
+    ['Twitch', '', 'social'],
+    ['Instagram', '', 'social'],
+    ['Snapchat', '', 'S'],
+    ['Telegram', '', 'social'],
+    ['Apple', '', 'electronics'],
+    ['Microsoft', '', 'electronics'],
+    ['Huawei', '', 'electronics'],
+    ['Ozon', '', 'O'],
+    ['Opera', '', 'O'],
+    ['OpenAI', '', 'O'],
+    ['Wildberries', '', 'W'],
+    ['WhatsApp', '', 'W'],
+    ['Warner Bros.', '', 'W'],
+    ['Kaspersky', '', 'K'],
+    ['KFC', '', 'K'],
+    ['Kia', '', 'K'],
+    ['Honda', '', 'H'],
+    ['Hyundai', '', 'H'],
+    ['Haval', '', 'H'],
+    ['BMW', '', 'B'],
+    ['Bentley', '', 'B'],
+    ['Bugatti', '', 'B'],
+    ['Subaru', '', 'S'],
+    ['Suzuki', '', 'S'],
+    ['Volkswagen', '', 'V'],
+    ['Volvo', '', 'V'],
+    ['Vimeo', '', 'V'],
+    ['Tesla', '', 'T'],
+    ['Toyota', '', 'T'],
+    ['Audi', '', 'auto'],
+    ['Mercedes-Benz', '', 'auto'],
+    ['Renault', '', 'auto'],
+    ['Chevrolet', '', 'auto'],
+    ['Škoda', '', 'auto'],
+    ['Mitsubishi', '', 'auto'],
+    ['Opel', '', 'auto'],
+    ['Сбер', '', 'С'],
+    ['Самокат', '', 'С'],
+    ['СДЭК', '', 'С'],
+    ['Ситилинк', '', 'С'],
+    ['МТС', '', 'М'],
+    ['МегаФон', '', 'М'],
+    ['Магнит', '', 'М'],
+    ['М.Видео', '', 'М'],
+    ['Т-Банк', '', 'Т'],
+    ['Точка', '', 'Т'],
+    ['Татнефть', '', 'Т'],
+    ['РЖД', '', 'Р'],
+    ['Ростелеком', '', 'Р'],
+    ['Росатом', '', 'Р'],
+    ['Роснефть', '', 'Р'],
+    ['Лада', '', 'Л'],
+    ['Лукойл', '', 'Л'],
+    ['Лента', '', 'Л'],
+    ['ВКонтакте', '', 'В'],
+    ['Вкусно — и точка', '', 'В'],
+    ['ВкусВилл', '', 'В'],
+    ['ВТБ', '', 'В'],
+    ['Яндекс', '', 'Я'],
+    ['Якитория', '', 'Я'],
+    ['Firefox', '', 'F'],
+    ['Spotify', '', 'S'],
+    ['Photoshop', '', 'P'],
+    ['Яндекс Диск', '', 'Я'],
+    ['Bluetooth', '', 'B'],
+    ['NVIDIA', '', 'N'],
+    ['Discord', '', 'D'],
+  ];
+
   const themes = {
     marvel: {
       id: 'marvel',
@@ -549,10 +639,22 @@
       assets: 'assets/cartoons',
       cards: cartoonCards,
     },
+    logos: {
+      id: 'logos',
+      title: 'Логотипы',
+      subtitle: 'Мировые и российские бренды',
+      question: 'Чей это логотип?',
+      assets: 'assets/logos',
+      cardImageVersion: 3,
+      extraAnswers: { G: ['Garmin'], D: ['Dropbox', 'Duolingo'] },
+      cards: logoCards,
+    },
   };
-  const distractors = Object.fromEntries(Object.values(themes).map(({ id, cards }) => [
+  // Numeric answers refer to cards. Extra names have no image and are never dealt.
+  const distractors = Object.fromEntries(Object.values(themes).map(({ id, cards, extraAnswers }) => [
     id, cards.map(([, , group], index) =>
-      cards.flatMap(([, , candidateGroup], candidate) => candidate !== index && candidateGroup === group ? [candidate] : [])),
+      cards.flatMap(([, , candidateGroup], candidate) => candidate !== index && candidateGroup === group ? [candidate] : [])
+        .concat(extraAnswers?.[group] ?? [])),
   ]));
   const themeIds = Object.keys(themes);
   const randomTheme = { id: 'random', title: 'Случайная', subtitle: 'Тема откроется в начале раунда.' };
@@ -564,7 +666,12 @@
     cards: mixedSources.map(({ theme, index }) => theme.cards[index]),
   };
   distractors[mixedTheme.id] = mixedSources.map(({ theme, index }, mixedIndex) =>
-    distractors[theme.id][index].map(alternative => mixedIndex - index + alternative));
+    distractors[theme.id][index].map(alternative =>
+      typeof alternative === 'number' ? mixedIndex - index + alternative : alternative));
+
+  function validAlternative(theme, card, choice) {
+    return distractors[theme.id]?.[card]?.includes(choice) ?? false;
+  }
   const durations = [30, 45, 60];
   const countdownSeconds = 3;
   const passCost = 3000;
@@ -595,13 +702,17 @@
     return `card-${imageNumber}.jpg`;
   }
 
-  function drawTheme() {
-    return themeIds[Math.floor(Math.random() * themeIds.length)];
+  function drawTheme(excludeFootball) {
+    const pool = excludeFootball ? themeIds.filter(id => id !== 'football') : themeIds;
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
-  function deal(theme, mode) {
+  function deal(theme, mode, excludeFootball = false) {
     const { cards } = getTheme(theme);
-    const order = cards ? shuffle(cards.length) : [];
+    let order = cards ? shuffle(cards.length) : [];
+    if (theme === mixedTheme.id && excludeFootball) {
+      order = order.filter(index => mixedSources[index].theme !== themes.football);
+    }
     return {
       theme,
       order,
@@ -623,15 +734,17 @@
     return { ...state, ...deal(randomTheme.id, state.mode) };
   }
 
-  function makeRound({ names, seconds, starter = 0, version = 0, mode = 'duel', theme }) {
+  function makeRound({ names, seconds, starter = 0, version = 0, mode = 'duel', theme, excludeFootball = false }) {
     const duration = durations.includes(seconds) ? seconds : 45;
     const solo = mode === 'solo';
     const themeSelection = getTheme(theme).id;
-    const roundTheme = themeSelection === randomTheme.id && mode === 'duel' ? drawTheme() : themeSelection;
+    const filtered = excludeFootball === true && [randomTheme.id, mixedTheme.id].includes(themeSelection);
+    const roundTheme = themeSelection === randomTheme.id && mode === 'duel' ? drawTheme(filtered) : themeSelection;
     return {
       mode,
       themeSelection,
-      ...deal(roundTheme, mode),
+      excludeFootball: filtered,
+      ...deal(roundTheme, mode, filtered),
       names: solo ? ['Время раунда'] : [0, 1].map(index => String(names?.[index] ?? '').trim().slice(0, 24) || `Игрок ${index + 1}`),
       seconds: duration,
       starter,
@@ -659,7 +772,7 @@
 
   function settle(state, now) {
     if (state.status === 'countdown' && now >= state.deadline) {
-      const deck = state.theme === randomTheme.id ? deal(drawTheme(), state.mode) : null;
+      const deck = state.theme === randomTheme.id ? deal(drawTheme(state.excludeFootball), state.mode) : null;
       state = {
         ...state,
         ...deck,
@@ -682,7 +795,8 @@
       if (next.index === next.order.length) return finish(next, 'deck');
       state = { ...next, status: 'running', deadline: feedback.until + next.remaining[next.active] };
     }
-    if (state.status === 'running' && now >= state.deadline) {
+    // Only solo keeps the current card open for one last answer at zero.
+    if (state.mode !== 'solo' && state.status === 'running' && now >= state.deadline) {
       return finish({ ...state, remaining: remainingAt(state, now), version: state.version + 1 }, 'time');
     }
     return state;
@@ -765,7 +879,7 @@
   }
 
   const game = { themes, randomTheme, mixedTheme, getTheme, cardSource, cardFilename, durations, countdownSeconds, choicesPerCard,
-    makeRound, awaitingFirstCard, screenRound, remainingAt, settle, transition, isChoiceIndex, answerChoice };
+    makeRound, awaitingFirstCard, screenRound, remainingAt, settle, transition, isChoiceIndex, validAlternative, answerChoice };
   if (typeof module !== 'undefined') module.exports = game;
   else root.DuelGame = game;
 })(globalThis);

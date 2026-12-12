@@ -4,8 +4,8 @@
   const game = root.DuelGame;
   const relayUrl = 'https://ntfy.sh/';
   const tokenPattern = /^[a-f0-9]{32}$/;
-  const roomPattern = /^wb(?:[789]|1[0-26-9])-([a-f0-9]{32})$/;
-  const roomPrefixes = { mixed: 'wb16-', random: 'wb17-', films: 'wb19-', cartoons: 'wb18-' };
+  const roomPattern = /^wb(?:[789]|1[0-26-9]|2[0-2])-([a-f0-9]{32})$/;
+  const roomPrefixes = { mixed: 'wb20-', random: 'wb21-', logos: 'wb22-', films: 'wb19-', cartoons: 'wb18-' };
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
@@ -115,11 +115,13 @@
   function validRound(round, room) {
     const theme = game.getTheme(round?.theme);
     const choiceCount = room.startsWith('wb7-') ? 2 : game.choicesPerCard;
-    const newRandomRoom = room.startsWith(roomPrefixes.random);
+    const randomWithLogos = room.startsWith(roomPrefixes.random);
+    const newRandomRoom = randomWithLogos || room.startsWith('wb17-');
     const randomRoom = newRandomRoom || ['wb11-', 'wb9-'].some(prefix => room.startsWith(prefix));
     const awaitingTheme = randomRoom && round && (game.awaitingFirstCard(round) ||
       (round.status === 'finished' && theme === game.randomTheme));
-    const mixedRoom = room.startsWith(roomPrefixes.mixed) || room.startsWith('wb12-');
+    const mixedRoom = room.startsWith(roomPrefixes.mixed) || room.startsWith('wb16-') || room.startsWith('wb12-');
+    const logoRoom = room.startsWith(roomPrefixes.logos);
     const filmRoom = room.startsWith(roomPrefixes.films);
     const cartoonRoom = room.startsWith(roomPrefixes.cartoons);
     const cardCount = theme.cards?.length ?? 0;
@@ -129,6 +131,8 @@
       (randomRoom === (round.themeSelection === game.randomTheme.id)) &&
       (awaitingTheme === (theme === game.randomTheme)) &&
       (mixedRoom === (theme === game.mixedTheme)) &&
+      (!logoRoom || theme.id === 'logos') &&
+      (theme.id !== 'logos' || logoRoom || randomWithLogos) &&
       (!filmRoom || theme.id === 'films') &&
       (theme.id !== 'films' || filmRoom || newRandomRoom) &&
       (!cartoonRoom || theme.id === 'cartoons') &&
@@ -144,7 +148,9 @@
       round.order.every(cardIndex) && new Set(round.order).size === round.order.length &&
       Array.isArray(round.choices) && round.choices.length === round.order.length &&
       round.choices.every((choices, index) => Array.isArray(choices) && choices.length === choiceCount &&
-        choices.every(cardIndex) && new Set(choices).size === choiceCount && choices.includes(round.order[index])) &&
+        choices.every(choice => cardIndex(choice) || (typeof choice === 'string' &&
+          game.validAlternative(theme, round.order[index], choice))) &&
+        new Set(choices).size === choiceCount && choices.includes(round.order[index])) &&
       Number.isInteger(round.index) && round.index >= 0 &&
       (round.index < round.order.length || ((awaitingTheme || round.status === 'finished') && round.index === round.order.length)) &&
       (!['countdown', 'running'].includes(round.status) || Number.isFinite(round.deadline)) &&
@@ -152,7 +158,7 @@
         typeof round.feedback.correct === 'boolean' && game.isChoiceIndex(round.choices[round.index], round.feedback.choice)));
   }
 
-  function create({ invite, name, seconds, theme, onChange }) {
+  function create({ invite, name, seconds, theme, excludeFootball, onChange }) {
     const guest = Boolean(invite);
     const player = guest ? 1 : 0;
     const prefix = roomPrefixes[theme] ?? 'wb10-';
@@ -253,7 +259,7 @@
         if (seatedSession !== data.session) pauseOnDisconnect();
         seatedKey = data.key;
         seatedSession = data.session;
-        if (!state) state = game.makeRound({ names: [ownName, data.name], seconds, mode: 'online', theme });
+        if (!state) state = game.makeRound({ names: [ownName, data.name], seconds, mode: 'online', theme, excludeFootball });
         lastReceived = Date.now();
         phase = 'connected';
         message = '';

@@ -61,14 +61,14 @@ async function handle(request, response) {
   }
 
   if (request.method === 'POST' && pathname === '/api/rooms') {
-    const { names, seconds, theme } = await body(request);
+    const { names, seconds, theme, excludeFootball } = await body(request);
     const now = Date.now();
     for (const [code, room] of rooms) if (now - room.updated > roomLifetime) rooms.delete(code);
     if (rooms.size >= maxRooms) return json(response, 503, { error: 'Достигнут предел числа комнат.' });
     let code;
     do { code = randomBytes(3).toString('hex').toUpperCase(); } while (rooms.has(code));
     const key = randomBytes(16).toString('hex');
-    rooms.set(code, { key, state: makeRound({ names, seconds, theme }), updated: now });
+    rooms.set(code, { key, state: makeRound({ names, seconds, theme, excludeFootball }), updated: now });
     return json(response, 201, { code, key });
   }
 

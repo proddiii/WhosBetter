@@ -98,6 +98,12 @@ function renderClock() {
     if (countdown.textContent !== digit) countdown.textContent = digit;
   }
   const remaining = game.remainingAt(state, now);
+  const message = $('answer-message');
+  const lastQuestion = state.mode === 'solo' && state.status === 'running' && remaining[state.active] === 0;
+  const feedback = state.status === 'feedback' ? state.feedback : null;
+  const text = feedback ? (feedback.correct ? 'Верно' : 'Неверно') :
+    lastQuestion ? 'Время вышло. Последний вопрос' : '';
+  if (message.textContent !== text) message.textContent = text;
   timers.forEach(({ time, meter, timer }, index) => {
     if (timer.hidden) return;
     const seconds = String(Math.ceil(remaining[index] / 1000)).padStart(2, '0');
@@ -113,7 +119,7 @@ function renderChoices(choiceButtons, locked) {
     const choice = choices[index];
     button.inert = choice === undefined;
     if (button.inert) return;
-    button.textContent = cards[choice][0];
+    button.textContent = typeof choice === 'string' ? choice : cards[choice][0];
     button.disabled = locked;
     button.classList.toggle('answer-selected', state.feedback?.choice === index);
   });
@@ -159,11 +165,11 @@ function render(next) {
   const theme = game.getTheme(state.theme);
   const image = card === undefined ? null : cardImagePath(theme, card);
   const mode = solo ? 'Соло' : state.mode === 'online' ? 'Дуэль по ссылке' : 'Дуэль с ведущим';
-  $('arena-title').textContent = `${mode} — ${theme.title}`;
+  const title = theme === game.mixedTheme && state.excludeFootball ? 'Микс без футбола' : theme.title;
+  $('arena-title').textContent = `${mode} — ${title}`;
   $('arena').dataset.themeSelection = state.themeSelection ?? state.theme;
   if (feedback) $('arena').dataset.answerResult = feedback.correct ? 'correct' : 'incorrect';
   else delete $('arena').dataset.answerResult;
-  $('answer-message').textContent = feedback ? (feedback.correct ? 'Верно' : 'Неверно') : '';
 
   timers.forEach(({ name, status, timer }, index) => {
     timer.hidden = index >= state.names.length;
@@ -182,6 +188,7 @@ function render(next) {
   $('question').classList.toggle('is-finished', finished);
   $('question-art').hidden = !showImage;
   if (showImage && image !== loadedCard) {
+    $('question-art').dataset.theme = game.cardSource(theme, card).theme.id;
     $('question-art').style.backgroundImage = `url('${image}')`;
     loadedCard = image;
   }
@@ -197,7 +204,7 @@ function render(next) {
 
   if (ready) {
     $('round-status').textContent = 'ГОТОВНОСТЬ';
-    $('round-title').textContent = theme === game.randomTheme ? 'Тема откроется с началом раунда' : 'Угадай по кадру';
+    $('round-title').textContent = theme === game.randomTheme ? 'Тема откроется с началом раунда' : (theme.id === 'logos' ? theme.question : 'Угадай по кадру');
     $('round-description').textContent = solo ? 'Выберите правильный ответ.' : `Первым отвечает ${activeName}. Ждём ведущего.`;
   }
   if (paused) {
@@ -262,14 +269,14 @@ function renderSoloControls({ showingCard, running, ready, paused, countingDown,
   if (showingCard) renderChoices(soloChoices, !running);
 }
 
-function openSolo(seconds, theme) {
+function openSolo(seconds, theme, excludeFootball) {
   $('lobby').hidden = true;
   $('arena').hidden = false;
   $('host-panel').hidden = true;
   $('solo-panel').hidden = false;
   document.body.classList.add('solo-mode');
 
-  const round = game.makeRound({ seconds, mode: 'solo', theme });
+  const round = game.makeRound({ seconds, mode: 'solo', theme, excludeFootball });
   render(game.transition(round, 'start', Date.now()));
   setInterval(() => {
     render(game.settle(state, Date.now()));
@@ -348,12 +355,14 @@ function renderOnline(view) {
 
   if (!$('online-invite').hidden) {
     const url = new URL('index.html', location.href);
-    url.hash = new URLSearchParams({ duel: view.id, theme: state.themeSelection ?? state.theme });
+    const invite = new URLSearchParams({ duel: view.id, theme: state.themeSelection ?? state.theme });
+    if (state.excludeFootball) invite.set('excludeFootball', '1');
+    url.hash = invite;
     $('online-link').value = url.href;
   }
 }
 
-function openOnline({ name, seconds, theme }) {
+function openOnline({ name, seconds, theme, excludeFootball }) {
   $('lobby').hidden = true;
   $('arena').hidden = false;
   $('host-panel').hidden = true;
@@ -361,8 +370,8 @@ function openOnline({ name, seconds, theme }) {
   document.body.classList.add('online-mode');
 
   const names = onlineInvite ? ['Друг', name] : [name, 'Соперник'];
-  render(game.makeRound({ names, seconds, mode: 'online', version: -1, theme }));
-  onlineRoom = window.DuelOnline.create({ invite: onlineInvite, name, seconds, theme, onChange: renderOnline });
+  render(game.makeRound({ names, seconds, mode: 'online', version: -1, theme, excludeFootball }));
+  onlineRoom = window.DuelOnline.create({ invite: onlineInvite, name, seconds, theme, excludeFootball, onChange: renderOnline });
   onlineRoom.retry();
   setInterval(renderClock, 60);
 }
@@ -427,15 +436,25 @@ function selectedTheme() {
   return game.getTheme(themeSelect.value);
 }
 
+function footballExcluded() {
+  if (onlineInvite !== null) return fragment.get('excludeFootball') === '1';
+  return themeSelect.value === game.randomTheme.id && $('exclude-football').checked;
+}
+
 function updateLobbyTheme() {
   const theme = selectedTheme();
-  $('cover-title').textContent = theme.title;
-  $('cover-subtitle').textContent = theme.subtitle;
+  const filtered = footballExcluded();
+  $('cover-title').textContent = filtered && theme === game.mixedTheme ? 'Микс' : theme.title;
+  $('cover-subtitle').textContent = filtered && theme === game.mixedTheme ?
+    'Карточки всех тем, кроме футбола.' : filtered && theme === game.randomTheme ?
+      'Случайная тема без футбола. Откроется в начале раунда.' : theme.subtitle;
   const difficulty = $('theme-difficulty');
   difficulty.hidden = !theme.difficulty;
   difficulty.textContent = theme.difficulty ? `Уровень: ${theme.difficulty}` : '';
   $('theme-cover').dataset.theme = theme === game.mixedTheme ? game.randomTheme.id : theme.id;
-  $('mix-theme-option').hidden = onlineInvite !== null || themeSelect.value !== game.randomTheme.id;
+  const hideOptions = onlineInvite !== null || themeSelect.value !== game.randomTheme.id;
+  $('mix-theme-option').hidden = hideOptions;
+  $('exclude-football-option').hidden = hideOptions;
 }
 
 function updateLobbyMode() {
@@ -452,7 +471,7 @@ function updateLobbyMode() {
   $('setup-title').textContent = joining ? 'Войти в дуэль' : 'Новая игра';
   $('screen-toggle').hidden = solo || online;
   $('mode-description').textContent = joining ? 'Введите имя и присоединитесь к другу.' : online ?
-    'Создайте комнату и пригласите друга по ссылке.' : solo ? 'Выберите правильный ответ по кадру.' :
+    'Создайте комнату и пригласите друга по ссылке.' : solo ? 'Выберите один из трёх вариантов ответа.' :
     'Два игрока отвечают вслух. Ведущий сверяет ответы.';
   $('time-label').textContent = solo ? 'Время на раунд' : 'Время на игрока';
   $('create-submit').textContent = joining ? 'Присоединиться' : online ? 'Создать комнату' : solo ? 'Начать соло' : 'Подготовить дуэль';
@@ -474,6 +493,7 @@ if (onlineInvite === null && role !== 'host' && role !== 'screen') {
 $('theme-field').hidden = onlineInvite !== null;
 themeSelect.addEventListener('change', updateLobbyTheme);
 $('mix-themes').addEventListener('change', updateLobbyTheme);
+$('exclude-football').addEventListener('change', updateLobbyTheme);
 themeArrows.forEach(arrow => {
   arrow.hidden = onlineInvite !== null || themeSelect.length < 2;
   arrow.addEventListener('click', () => {
@@ -497,17 +517,18 @@ setupForm.addEventListener('submit', async event => {
   const values = new FormData(form);
   const seconds = Number(values.get('seconds'));
   const theme = selectedTheme().id;
+  const excludeFootball = footballExcluded();
   if (onlineInvite !== null || values.get('mode') === 'online') {
     if (onlineInvite === null || window.DuelOnline.roomPattern.test(onlineInvite)) {
-      openOnline({ name: String(values.get('one') ?? ''), seconds, theme });
+      openOnline({ name: String(values.get('one') ?? ''), seconds, theme, excludeFootball });
     }
     return;
   }
   if (values.get('mode') === 'solo') {
-    openSolo(seconds, theme);
+    openSolo(seconds, theme, excludeFootball);
     return;
   }
-  const options = { names: [values.get('one'), values.get('two')], seconds, theme };
+  const options = { names: [values.get('one'), values.get('two')], seconds, theme, excludeFootball };
   submit.disabled = true;
   setMessage('create-error', '');
   try {

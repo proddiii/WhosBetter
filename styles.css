@@ -52,6 +52,9 @@ p, h1, h2, h3 { margin: 0; }
 .cover[data-theme='films'] .category { color: #ffc2a3; }
 .cover[data-theme='cartoons'] { --cover-image: url('assets/cartoons/cover.jpg'); background: #233d42; }
 .cover[data-theme='cartoons'] .category { color: #ffe29a; }
+.cover[data-theme='logos'] { --cover-image: url('assets/logos/cover.jpg'); background: #19263a; }
+.cover[data-theme='logos']::after { background: linear-gradient(180deg, transparent 20%, #10111b40 39%, #10111be6 71%, #10111b); }
+.cover[data-theme='logos'] .category { color: #b7deff; }
 .cover[data-theme='random'] {
   --cover-image: radial-gradient(ellipse at 50% 33%, #55303f, transparent 65%), linear-gradient(145deg, #262137, #201b2a 62%, #39212d);
   background: #262137;
@@ -71,7 +74,7 @@ p, h1, h2, h3 { margin: 0; }
 .category { font-weight: 850; font-size: .82rem; letter-spacing: .12em; color: #ff746b; }
 .cover h1 { font-family: var(--display); font-weight: 900; line-height: .96; letter-spacing: .015em; }
 .cover h1 { font-size: clamp(4.3rem, 8.7vw, 8rem); margin: 11px 0 16px; text-wrap: balance; }
-.cover:is([data-theme='animation'], [data-theme='football'], [data-theme='random']) h1 { font-size: clamp(2.1rem, 5.2vw, 5.3rem); }
+.cover:is([data-theme='logos'], [data-theme='animation'], [data-theme='football'], [data-theme='random']) h1 { font-size: clamp(2.1rem, 5.2vw, 5.3rem); }
 .cover-subtitle { font-size: clamp(1rem, 1.6vw, 1.2rem); color: #e0d9d4; line-height: 1.35; }
 .theme-arrow {
   position: absolute;
@@ -193,8 +196,9 @@ form > .primary { margin-top: 8px; min-height: 49px; }
 .question { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #3b3338; border-radius: 12px; display: grid; place-items: center; text-align: center; min-height: clamp(250px, 40vw, 489px); background: radial-gradient(ellipse at 75% 15%, #502429, transparent 70%), #1e161b; }
 .question-art { position: absolute; z-index: -1; inset: 0; display: grid; place-items: center; font-size: clamp(5rem, 21vw, 13rem); color: #fff; background-position: center; background-size: contain; background-repeat: no-repeat; }
 .question.has-image { background: #0c0d0f; }
+.question-art[data-theme='logos'] { background-color: white; }
 .question.is-paused .question-art { filter: brightness(.34); }
-.answer-message { position: absolute; z-index: 1; inset-inline: 0; top: clamp(10px, 2vw, 18px); width: max-content; margin-inline: auto; padding: 8px 14px; border: 1px solid var(--answer-line); border-radius: 6px; background: var(--answer-surface); color: var(--answer-color); font-weight: 800; pointer-events: none; }
+.answer-message { position: absolute; z-index: 1; inset-inline: 0; top: clamp(10px, 2vw, 18px); width: max-content; max-width: calc(100% - 20px); margin-inline: auto; padding: 8px 14px; border: 1px solid var(--answer-line, #5c5d66); border-radius: 6px; background: var(--answer-surface, #23242b); color: var(--answer-color, var(--cream)); font-weight: 800; pointer-events: none; }
 .answer-message:empty { opacity: 0; }
 .round-countdown { color: var(--cream); font: 900 clamp(4rem, 14vw, 9rem)/1 var(--display); font-variant-numeric: tabular-nums; }
 .question-copy { padding: 26px; overflow-wrap: anywhere; }
@@ -301,7 +305,7 @@ dialog h2 { padding-right: 21px; }
   .cover-meta { column-gap: 6px; }
   .cover-difficulty { font-size: .72rem; }
   .cover h1 { font-size: clamp(1.7rem, 7.8vw, 3rem); margin-block: 8px 10px; overflow-wrap: anywhere; }
-  .cover:is([data-theme='animation'], [data-theme='football'], [data-theme='random']) h1 { font-size: clamp(1.12rem, 5.9vw, 2.75rem); }
+  .cover:is([data-theme='logos'], [data-theme='animation'], [data-theme='football'], [data-theme='random']) h1 { font-size: clamp(1.12rem, 5.9vw, 2.75rem); }
   .cover-subtitle { font-size: clamp(.82rem, 3.7vw, .94rem); }
   .rules { grid-template-columns: 1fr; }
   .rules p {

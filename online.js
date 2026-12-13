@@ -4,8 +4,8 @@
   const game = root.DuelGame;
   const relayUrl = 'https://ntfy.sh/';
   const tokenPattern = /^[a-f0-9]{32}$/;
-  const roomPattern = /^wb(?:[789]|1[0-26-9]|2[0-2])-([a-f0-9]{32})$/;
-  const roomPrefixes = { mixed: 'wb20-', random: 'wb21-', logos: 'wb22-', films: 'wb19-', cartoons: 'wb18-' };
+  const roomPattern = /^wb(?:[789]|1[0-26-9]|2[0-5])-([a-f0-9]{32})$/;
+  const roomPrefixes = { 'video-games': 'wb23-', random: 'wb24-', mixed: 'wb25-', logos: 'wb22-', films: 'wb19-', cartoons: 'wb18-' };
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
@@ -115,22 +115,29 @@
   function validRound(round, room) {
     const theme = game.getTheme(round?.theme);
     const choiceCount = room.startsWith('wb7-') ? 2 : game.choicesPerCard;
-    const randomWithLogos = room.startsWith(roomPrefixes.random);
+    const randomWithGames = room.startsWith(roomPrefixes.random);
+    const randomWithLogos = randomWithGames || room.startsWith('wb21-');
     const newRandomRoom = randomWithLogos || room.startsWith('wb17-');
     const randomRoom = newRandomRoom || ['wb11-', 'wb9-'].some(prefix => room.startsWith(prefix));
     const awaitingTheme = randomRoom && round && (game.awaitingFirstCard(round) ||
       (round.status === 'finished' && theme === game.randomTheme));
-    const mixedRoom = room.startsWith(roomPrefixes.mixed) || room.startsWith('wb16-') || room.startsWith('wb12-');
+    const mixedWithGames = room.startsWith(roomPrefixes.mixed);
+    const mixedRoom = mixedWithGames || ['wb20-', 'wb16-', 'wb12-'].some(prefix => room.startsWith(prefix));
+    const gamesRoom = room.startsWith(roomPrefixes['video-games']);
     const logoRoom = room.startsWith(roomPrefixes.logos);
     const filmRoom = room.startsWith(roomPrefixes.films);
     const cartoonRoom = room.startsWith(roomPrefixes.cartoons);
-    const cardCount = theme.cards?.length ?? 0;
+    const cardCount = mixedRoom && !mixedWithGames
+      ? game.mixedTheme.cards.length - game.themes['video-games'].cards.length
+      : theme.cards?.length ?? 0;
     const cardIndex = value => Number.isInteger(value) && value >= 0 && value < cardCount;
     return round?.mode === 'online' && Number.isSafeInteger(round.version) &&
       (round.theme === undefined || round.theme === theme.id) &&
       (randomRoom === (round.themeSelection === game.randomTheme.id)) &&
       (awaitingTheme === (theme === game.randomTheme)) &&
       (mixedRoom === (theme === game.mixedTheme)) &&
+      (!gamesRoom || theme.id === 'video-games') &&
+      (theme.id !== 'video-games' || gamesRoom || randomWithGames) &&
       (!logoRoom || theme.id === 'logos') &&
       (theme.id !== 'logos' || logoRoom || randomWithLogos) &&
       (!filmRoom || theme.id === 'films') &&

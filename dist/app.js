@@ -153,20 +153,59 @@ function preloadCard(theme, card) {
 }
 
 function showCardImage(theme, card, url) {
+  const arena = $('arena');
   const art = $('question-art');
-  const screenshot = $('question-screenshot');
   const sources = game.cardScreenshot(theme, card);
   art.dataset.theme = game.cardSource(theme, card).theme.id;
-  screenshot.hidden = !sources;
   art.style.backgroundImage = sources ? '' : `url('${url}')`;
+  art.replaceChildren();
+  art.setAttribute('aria-label', 'Изображение на карточке');
+  arena.classList.toggle('is-loading-screenshot', Boolean(sources));
   if (!sources) return;
-  screenshot.alt = 'Кадр из игры';
-  screenshot.onerror = () => {
-    if (screenshot.src !== sources[0]) return;
-    screenshot.onerror = () => { screenshot.alt = 'Кадр не загрузился'; };
-    screenshot.src = sources[1];
-  };
-  screenshot.src = url;
+
+  const status = document.createElement('p');
+  status.className = 'card-image-status';
+  status.textContent = 'Загружаем кадр…';
+  art.setAttribute('aria-label', status.textContent);
+  art.append(status);
+
+  function loadScreenshot(index) {
+    // A fresh element prevents the browser from displaying the previous image while this one loads.
+    const screenshot = new Image();
+    screenshot.alt = 'Кадр из игры';
+    screenshot.referrerPolicy = 'no-referrer';
+    const timeout = setTimeout(tryBackup, 4000);
+
+    function finishRequest() {
+      clearTimeout(timeout);
+      screenshot.onload = null;
+      screenshot.onerror = null;
+      return status.parentNode === art;
+    }
+
+    function tryBackup() {
+      if (!finishRequest()) return;
+      screenshot.removeAttribute('src');
+      if (index + 1 < sources.length) {
+        loadScreenshot(index + 1);
+      } else {
+        status.textContent = 'Кадр не загрузился';
+        art.setAttribute('aria-label', status.textContent);
+        arena.classList.remove('is-loading-screenshot');
+      }
+    }
+
+    screenshot.onload = () => {
+      if (!finishRequest()) return;
+      art.replaceChildren(screenshot);
+      art.setAttribute('aria-label', 'Изображение на карточке');
+      arena.classList.remove('is-loading-screenshot');
+    };
+    screenshot.onerror = tryBackup;
+    screenshot.src = sources[index];
+  }
+
+  loadScreenshot(0);
 }
 
 function cardQuestion(theme, card) {

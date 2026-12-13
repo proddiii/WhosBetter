@@ -8,16 +8,18 @@
   <meta property="og:title" content="Кто знает больше?">
   <meta property="og:description" content="Квиз-дуэль для компаний">
   <title>Кто знает больше? — Квиз-дуэль для компаний</title>
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=49">
   <script defer src="game-screenshots.js?v=2"></script>
-  <script defer src="game.js?v=32"></script>
-  <script defer src="online.js?v=21"></script>
-  <script defer src="app.js?v=33"></script>
+  <script defer src="game.js?v=40"></script>
+  <script defer src="online.js?v=22"></script>
+  <script defer src="app.js?v=34"></script>
 </head>
 <body>
   <header class="top">
     <div class="container top-inner">
-      <a href="index.html" class="brand" aria-label="Кто знает больше? На главную"><span class="brand-mark" aria-hidden="true">ϟ</span>КТО ЗНАЕТ<br>БОЛЬШЕ?</a>
+      <a href="index.html" class="brand" aria-label="Кто знает больше? На главную">
+        <img src="assets/site-logo.png" width="600" height="273" alt="">
+      </a>
       <button class="outline top-action" id="screen-toggle" type="button">Подключить экран</button>
     </div>
   </header>
@@ -107,9 +109,7 @@
     <div class="arena-grid">
       <section class="board" aria-label="Игровое поле">
         <div class="question" id="question">
-          <div class="question-art" id="question-art" role="img" aria-label="Изображение на карточке">
-            <img id="question-screenshot" alt="Кадр из игры" referrerpolicy="no-referrer" hidden>
-          </div>
+          <div class="question-art" id="question-art" role="img" aria-label="Изображение на карточке"></div>
           <p class="answer-message" id="answer-message" role="status"></p>
           <p class="round-countdown" id="round-countdown" role="status" aria-atomic="true" hidden></p>
           <div class="question-copy" id="question-copy">

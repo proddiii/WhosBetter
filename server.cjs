@@ -18,7 +18,8 @@ const files = new Map([
   ['/game.js', 'text/javascript; charset=utf-8'],
   ['/online.js', 'text/javascript; charset=utf-8'],
   ['/game-screenshots.js', 'text/javascript; charset=utf-8'],
-  ['/assets/video-games/cover.png', 'image/png'],
+  ['/assets/site-logo.png', 'image/png'],
+  ['/assets/video-games/cover.jpg', 'image/jpeg'],
   ...Object.values(themes).filter(theme => theme.assets).flatMap(theme => [
     [`/${theme.assets}/cover.jpg`, 'image/jpeg'],
     ...theme.cards.map((_, index) => [`/${theme.assets}/${cardFilename(theme, index)}`, 'image/jpeg']),
@@ -93,7 +94,7 @@ async function handle(request, response) {
 
   const path = pathname === '/' ? '/index.html' : pathname;
   const mime = files.get(path);
-  const isImage = mime === 'image/jpeg';
+  const isImage = mime?.startsWith('image/');
   if ((request.method === 'GET' || request.method === 'HEAD') && mime) {
     const file = await readFile(join(__dirname, 'dist', path.slice(1)));
     response.writeHead(200, { 'Content-Type': mime, 'Content-Length': file.length, 'Cache-Control': isImage ? 'public, max-age=3600' : 'no-cache' });

@@ -1,5 +1,7 @@
 # Источники кадров
 
+Логотип игры предоставлен пользователем.
+
 Кадры и промоматериалы из фильмов Marvel Studios. Права на изображения принадлежат их правообладателям.
 
 - Железный человек. [Источник](https://www.gamesradar.com/tony-stark-dies-today-marvel-timeline-mcu-iron-man-thanos-death/)
@@ -56,9 +58,91 @@
 - Космо. [Источник](https://d23.com/meet-the-characters-of-guardians-of-the-galaxy-vol-3/)
 - Обложка. [Источник](https://www.looper.com/823018/the-entire-avengers-timeline-explained/)
 
-## Игра по скриншоту
+## Герои кино
 
-Обложка — кадр с Джонни Сильверхендом из Cyberpunk 2077, предоставленный пользователем.
+На обложке кадр из фильма «Амели», предоставленный пользователем.
+
+1. Дарт Вейдер, «Звёздные войны». [Источник кадра](<https://www.imdb.com/title/tt0080684/characters/nm0000469/>)
+2. Джеймс Бонд, Фильмы об агенте 007. [Источник кадра](<https://www.empireonline.com/movies/news/daniel-craig-confirms-will-return-james-bond/>)
+3. Терминатор T-800, «Терминатор». [Источник кадра](<https://www.filmozrout.cz/zakulisni-zajimavosti-o-terminatoru-2-ktere-zmenily-filmovou-historii-a-stvorily-legendu/>)
+4. Индиана Джонс, «Индиана Джонс». [Источник кадра](<https://www.looper.com/748842/the-ending-of-raiders-of-the-lost-ark-explained/>)
+5. Капитан Джек Воробей, «Пираты Карибского моря». [Источник кадра](<https://www.senscritique.com/film/pirates_des_caraibes_la_malediction_du_black_pearl/368560>)
+6. Джокер, «Тёмный рыцарь», Хит Леджер. [Источник кадра](<https://www.redbull.com/kz-ru/how-the-joker-has-changed-over-the-past-50-years>)
+7. Форрест Гамп, «Форрест Гамп». [Источник кадра](<https://www.jeuxvideo.com/news/2036559/cette-replique-du-lieutenant-dan-dans-forrest-gump-est-l-une-des-meilleures-du-film-elle-est-pourtant-ignoree-par-tous-les-fans.htm>)
+8. Нео, «Матрица». [Источник кадра](<https://www.independent.co.uk/arts-entertainment/films/news/keanu-reeves-matrix-transgender-allegory-lilly-wachowski-lana-a9682561.html>)
+9. Марти Макфлай, «Назад в будущее». [Источник кадра](<https://www.listal.com/viewimage/25455578>)
+10. Шурик, «Операция „Ы“», «Кавказская пленница». [Источник кадра](<https://click-or-die.ru/2024/06/kto-mog-sygrat-shurika-v-operaczii-y-leonid-gajdaj-predlagal-rol-legendarnomu-komiku/>)
+11. Эллен Рипли, «Чужой». [Источник кадра](<https://medium.com/the-hard-cut/true-heroism-in-alien-caa9dd777160>)
+12. Рокки Бальбоа, «Рокки». [Источник кадра](<https://web.de/magazine/unterhaltung/stars/hart-erarbeitete-sylvester-stallone-boxszenen-rocky-41943100>)
+13. Гарри Поттер, «Гарри Поттер». [Источник кадра](<https://shawnwhatley.com/crisis-of-trust/harry-potter-philosophers-stone/>)
+14. Глеб Жеглов, «Место встречи изменить нельзя». [Источник кадра](<https://www.kinoafisha.info/articles/vysockiy-silno-ne-vpisalsya-mnogo-let-etot-nyuans-mesta-vstrechi-nikogo-ne-smuschal--a-vy-zadumyvalis-skolko-let-sharapovu-i-zheglovu_id121749_a16283248/>)
+15. Данила Багров, «Брат», «Брат 2». [Источник кадра](<https://kz.kinoafisha.info/articles/s-momenta-vyhoda-brata-proshlo-27-let-raskryvaem-maloizvestnye-fakty-o-legendarnyh-obrazah-danily-bagrova_id92491_a15920448/>)
+16. Ганнибал Лектер, «Молчание ягнят». [Источник кадра](<https://www.digitalspy.com/movies/a40941799/silence-of-the-lambs-influence/>)
+17. Вито Корлеоне, «Крёстный отец». [Источник кадра](<https://www.detik.com/pop/movie/d-7249585/saat-marlon-brando-bikin-pusing-cast-the-godfather>)
+18. Тони Монтана, «Лицо со шрамом». Кадр предоставлен пользователем.
+19. Джон Макклейн, «Крепкий орешек». [Источник кадра](<https://bamfstyle.com/2012/12/22/die-hard/>)
+20. Сара Коннор, «Терминатор». [Источник кадра](<https://gizmodo.com/james-cameron-linda-hamilton-terminator-2-2000689231>)
+21. Хан Соло, «Звёздные войны». [Источник кадра](<https://www.cinemablend.com/star-wars/epic-han-solo-quotes-scenes-star-wars>)
+22. Голлум, «Властелин колец». [Источник кадра](<https://www.cinemablend.com/news/2560230/lord-of-the-rings-peter-jackson-reveals-his-favorite-movie-scene>)
+23. Гэндальф, «Властелин колец». [Источник кадра](<https://kz.kinoafisha.info/articles/a-chto-esli-vzglyanut-na-geografiyu-shire-dazhe-fanaty-vlastelina-kolec-poroy-ne-znayut-chto-nahoditsya-za-predelami-sredizemya_id109395_a15745825/>)
+24. Росомаха, «Люди Икс», «Логан». [Источник кадра](<https://www.looper.com/1946722/wolverine-movies-in-order/>)
+25. Железный человек, «Железный человек», «Мстители». [Источник кадра](<https://kanobu.ru/news/prodyuser-zheleznogo-cheloveka-rasskazal-ob-udalyonnyih-dikih-stsenah-iz-filma-468064/>)
+26. Человек-паук, «Человек-паук». [Источник кадра](<https://medium.com/alittlescripted/unmasking-spider-man-are-powers-and-responsibility-the-true-measures-of-heroism-a809dd5d59a2>)
+27. Бэтмен, Фильмы о Бэтмене. [Источник кадра](<https://www.looper.com/351594/the-batman-begins-scene-that-christian-bale-slept-through-on-set/>)
+28. Супермен, Фильмы о Супермене. [Источник кадра](<https://www.digitalspy.com/movies/a837258/superman-christopher-reeve-subtle-on-screen-transformation-body-language/>)
+29. Джейсон Борн, «Идентификация Борна». [Источник кадра](<https://nofilmschool.com/jason-bourne-universal-deal>)
+30. Джон Уик, «Джон Уик». [Источник кадра](<https://www.eonline.com/news/1369080/these-john-wick-franchise-secrets-are-quite-continental>)
+31. Беатрикс Киддо, «Убить Билла». [Источник кадра](<https://movieplayer.it/news/kill-bill-oggi-al-cinema-versione-mai-vista-prima-capolavoro-tarantino_168088/>)
+32. Тайлер Дёрден, «Бойцовский клуб». [Источник кадра](<https://www.gq-magazin.de/unterhaltung/tv-serien-filme-musik/fightclub-zitate-180202>)
+33. Чувак, «Большой Лебовски». [Источник кадра](<https://note.com/sexysadie/n/n90e8fffc90ef>)
+34. Эдвард Руки-ножницы, «Эдвард Руки-ножницы». [Источник кадра](<https://storage.googleapis.com/dovkuanvgdtnee/what-does-scissor-hands-mean.html>)
+35. Леон, «Леон». [Источник кадра](<https://vistapointe.net/leon-the-professional.html>)
+36. Амели Пулен, «Амели». [Источник кадра](<https://bibliochino.github.io/a15.html>)
+37. Макс Рокатански, «Безумный Макс». [Источник кадра](<https://kino.rambler.ru/movies/46250073-prikvel-k-filmu-bezumnyy-maks-doroga-yarosti-snimut-v-avstralii/amp/>)
+38. Фредди Крюгер, «Кошмар на улице Вязов». [Источник кадра](<https://www.techtudo.com.br/listas/2025/03/13-filmes-muito-bons-que-foram-arruinados-por-finais-decepcionantes-streaming.ghtml>)
+39. Майкл Майерс, «Хэллоуин». [Источник кадра](<https://www.yahoo.com/entertainment/sad-tale-nick-castle-aka-michael-myers-lost-mask-original-halloween-150039998.html>)
+40. Джейсон Вурхиз, «Пятница, 13-е». [Источник кадра](<https://www.slashfilm.com/1737899/friday-the-13th-best-worst-movies-according-rotten-tomatoes/>)
+41. Джек Торранс, «Сияние». [Источник кадра](<https://www.gq-magazin.de/artikel/beste-horrorfilme-klassiker-gruselfilme>)
+42. Дороти Гейл, «Волшебник страны Оз». [Источник кадра](<https://www.backstage.com/magazine/article/play-dorothy-wizard-oz-gigs-7182/>)
+43. Док Браун, «Назад в будущее». [Источник кадра](<https://www.businessinsider.com/back-to-the-future-cast-where-are-they-now>)
+44. Бриджит Джонс, «Дневник Бриджит Джонс». [Источник кадра](<https://www.bustle.com/p/10-rom-coms-like-bridget-joness-diary-that-are-more-british-than-tea-with-the-queen-9219278>)
+45. Джек Доусон, «Титаник». [Источник кадра](<https://www.bustle.com/p/11-reasons-jack-is-actually-kind-of-the-worst-in-titanic-68136>)
+46. Остап Бендер, «Двенадцать стульев», «Золотой телёнок». [Источник кадра](<https://www.1tv.com/announce/4322>)
+47. Семён Семёнович Горбунков, «Бриллиантовая рука». [Источник кадра](<https://www.kinoafisha.info/articles/v-sssr-dumali-chto-nikulin-umer-na-semkah-brilliantovoy-ruki-kak-tak-vyshlo_id76755_a15240189/>)
+48. Иван Васильевич Бунша, «Иван Васильевич меняет профессию». [Источник кадра](<https://www.graycell.ru/picture/big/bunsha.jpg>)
+49. Людмила Прокофьевна Калугина, «Служебный роман». [Источник кадра](<https://kulturologia.ru/blogs/130618/39309/>)
+50. Павел Верещагин, «Белое солнце пустыни». [Источник кадра](<https://7days.ru/stars/privatelife/pavel-luspekaev-izranennyy-geniy.htm>)
+51. T-1000, «Терминатор 2: Судный день». [Источник кадра](<https://theasc.com/articles/terminator-2-greenberg>)
+52. Принцесса Лея Органа, «Звёздные войны». [Источник кадра](<https://www.looper.com/754287/most-memorable-princess-leia-quotes-in-star-wars/>)
+53. Тринити, «Матрица». [Источник кадра](<https://www.vogue.fr/article/matrix-mode-analyse-films-wachowski-keanu-reeves>)
+54. Китнисс Эвердин, «Голодные игры». [Источник кадра](<https://www.picturehouses.com/movie-details/022/HO00016260/the-hunger-games-with-big-night-out>)
+55. Зена, «Зена — королева воинов». [Источник кадра](<https://www.slashfilm.com/1948345/why-lucy-lawless-hates-xena-warrior-princess-finale-death/>)
+56. Миранда Пристли, «Дьявол носит Prada». [Источник кадра](<https://www.yahoo.com/entertainment/articles/devil-wears-prada-2-everything-174314534.html>)
+57. Корбен Даллас, «Пятый элемент». [Источник кадра](<https://www.looper.com/1742009/best-bruce-willis-movies-ranked/>)
+58. Леголас, «Властелин колец». [Источник кадра](<https://www.larazon.es/videojuegos/cine/inesperado-reemplazo-legolas-nueva-pelicula-senor-anillos-supera-regreso-orlando-bloom_202609096aa13b173bfe5d1eff4927be.html>)
+59. Донни Дарко, «Донни Дарко». [Источник кадра](<https://www.kinoafisha.info/movies/5271/>)
+60. Джон Рэмбо, «Рэмбо: Первая кровь». [Источник кадра](<https://www.slashfilm.com/1939210/rambo-controversial-trend-children-tv-shows/>)
+61. Сидни Прескотт, «Крик». [Источник кадра](<https://nofilmschool.com/scream-horror-movies>)
+62. Гостфейс, «Крик». [Источник кадра](<https://www.cinemablend.com/movies/the-original-scream-movies-behind-the-scenes-facts-about-the-hit-horror-franchise>)
+63. Эйс Вентура, «Эйс Вентура: Розыск домашних животных». [Источник кадра](<https://www.domkino.tv/announce/17132>)
+64. Обеликс, «Астерикс и Обеликс: Миссия Клеопатра». [Источник кадра](<https://www.csfd.cz/film/12006-asterix-a-obelix-mise-kleopatra/galerie/?page=2>)
+65. Астерикс, «Астерикс и Обеликс: Миссия Клеопатра». [Источник кадра](<https://kultura.gazeta.pl/kultura/7%2C114438%2C32489271%2Cpo-raz-pierwszy-zagral-asterixa-prawie-30-lat-temu-jak-dzis.html>)
+66. Джонни Инглиш, «Агент Джонни Инглиш». [Источник кадра](<https://www.imdb.com/title/tt0274166/mediaviewer/rm3025663489/>)
+67. Спок, «Звёздный путь». [Источник кадра](<https://medium.com/make-it-so/star-trek-ii-the-wrath-of-khan-4a85976fd0e1>)
+68. Майкл Пирсон, «Джентльмены». [Источник кадра](<https://voyo.markiza.sk/titul/8152-slusni-chlapci>)
+69. Рик О’Коннелл, «Мумия». [Источник кадра](<https://www.soyuz.ru/news/33834>)
+70. Эш Уильямс, «Зловещие мертвецы». [Источник кадра](<https://www.imdb.com/title/tt0092991/mediaviewer/rm1300505088/>)
+71. Йода, «Звёздные войны». [Источник кадра](<https://www.starwars.com/news/from-a-certain-point-of-view-whats-the-best-scene-in-star-was-the-empire-strikes-back>)
+72. Молчаливый Боб, «Джей и Молчаливый Боб наносят ответный удар». [Источник кадра](<https://www.meme-arsenal.com/en/create/template/6962743>)
+73. Кинг-Конг, «Кинг-Конг» (2005). [Источник кадра](<https://www.rottentomatoes.com/m/king_kong/videos/B5eNAlfnkw6E>)
+74. Годзилла, «Годзилла и Конг: Новая империя». [Источник кадра](<https://comicbook.com/anime/news/godzilla-x-kong-pink-godzilla-strength-explained/>)
+75. Лара Крофт, «Лара Крофт: Расхитительница гробниц». [Источник кадра](<https://news.ru/culture/andzhelina-dzholi-ne-hotela-bratsya-za-rol-lary-kroft>)
+76. Эдвард Каллен, «Сумерки». [Источник кадра](<https://www.swooon.com/gallery/mr-darcy-actors-ranked-tv-movie-adaptations/>)
+77. Джордж из джунглей, «Джордж из джунглей». [Источник кадра](<https://www.imdb.com/title/tt0119190/mediaviewer/rm1321180673/>)
+
+## Игры
+
+На обложке иллюстрация Doom, предоставленная пользователем.
 
 [Источники карточек](GAME-SCREENSHOT-SOURCES.csv).
 

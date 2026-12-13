@@ -17,7 +17,9 @@ const files = new Map([
   ['/app.js', 'text/javascript; charset=utf-8'],
   ['/game.js', 'text/javascript; charset=utf-8'],
   ['/online.js', 'text/javascript; charset=utf-8'],
-  ...Object.values(themes).flatMap(theme => [
+  ['/game-screenshots.js', 'text/javascript; charset=utf-8'],
+  ['/assets/video-games/cover.png', 'image/png'],
+  ...Object.values(themes).filter(theme => theme.assets).flatMap(theme => [
     [`/${theme.assets}/cover.jpg`, 'image/jpeg'],
     ...theme.cards.map((_, index) => [`/${theme.assets}/${cardFilename(theme, index)}`, 'image/jpeg']),
   ]),

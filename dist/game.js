@@ -591,6 +591,7 @@
     ['Discord', '', 'D'],
   ];
 
+  const screenshots = typeof module !== 'undefined' ? require('./game-screenshots.js') : root.GameScreenshots;
   const themes = {
     marvel: {
       id: 'marvel',
@@ -649,6 +650,33 @@
       extraAnswers: { G: ['Garmin'], D: ['Dropbox', 'Duolingo'] },
       cards: logoCards,
     },
+    'video-games': {
+      id: 'video-games',
+      title: 'Игра по скриншоту',
+      subtitle: 'Кадры из видеоигр',
+      question: 'Что за игра?',
+      extraAnswers: {
+        'vehicle-combat': ['War Thunder', 'Armored Warfare'],
+        'skateboarding': ['Skate 3', 'Session: Skate Sim'],
+        'truck-simulation': ['American Truck Simulator', 'Truck Driver'],
+        'space-simulation': ['Star Citizen', 'X4: Foundations'],
+        'turn-based-strategy': ['Age of Wonders 4', 'Old World'],
+        'artillery-strategy': ['Worms Armageddon', 'Scorched Earth'],
+        'tower-defense': ['Kingdom Rush', 'Bloons TD 6'],
+        'metroidvania': ['Axiom Verge', 'Ori and the Will of the Wisps'],
+        'rhythm': ['osu!', 'Rhythm Doctor'],
+        'run-and-gun': ['Metal Slug', 'Contra'],
+        'survivors-like': ['Brotato', 'Halls of Torment'],
+        'puzzle': ['The Talos Principle', 'The Witness'],
+        'social-deduction': ['Goose Goose Duck', 'Town of Salem'],
+        'co-op-horror': ['Phasmophobia', 'DEVOUR'],
+        'stealth-action': ['Tom Clancy’s Splinter Cell', 'Hitman: Blood Money'],
+        'retro-rpg': ['EarthBound', 'OMORI'],
+        'mmorpg': ['Final Fantasy XIV', 'Guild Wars 2'],
+      },
+      cards: screenshots.map(([name, group]) => [name, '', group]),
+      screenshots: screenshots.map(([, , primary, backup]) => [primary, backup]),
+    },
   };
   // Numeric answers refer to cards. Extra names have no image and are never dealt.
   const distractors = Object.fromEntries(Object.values(themes).map(({ id, cards, extraAnswers }) => [
@@ -700,6 +728,11 @@
   function cardFilename(theme, index) {
     const imageNumber = theme.cards[index][3] ?? index + 1;
     return `card-${imageNumber}.jpg`;
+  }
+
+  function cardScreenshot(theme, index) {
+    const source = cardSource(theme, index);
+    return source?.theme.screenshots?.[source.index];
   }
 
   function drawTheme(excludeFootball) {
@@ -878,7 +911,7 @@
     return transition(state, correct ? 'correct' : 'pass', now, choice);
   }
 
-  const game = { themes, randomTheme, mixedTheme, getTheme, cardSource, cardFilename, durations, countdownSeconds, choicesPerCard,
+  const game = { themes, randomTheme, mixedTheme, getTheme, cardSource, cardFilename, cardScreenshot, durations, countdownSeconds, choicesPerCard,
     makeRound, awaitingFirstCard, screenRound, remainingAt, settle, transition, isChoiceIndex, validAlternative, answerChoice };
   if (typeof module !== 'undefined') module.exports = game;
   else root.DuelGame = game;

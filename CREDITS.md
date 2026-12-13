@@ -56,6 +56,12 @@
 - Космо. [Источник](https://d23.com/meet-the-characters-of-guardians-of-the-galaxy-vol-3/)
 - Обложка. [Источник](https://www.looper.com/823018/the-entire-avengers-timeline-explained/)
 
+## Игра по скриншоту
+
+Обложка — кадр с Джонни Сильверхендом из Cyberpunk 2077, предоставленный пользователем.
+
+[Источники карточек](GAME-SCREENSHOT-SOURCES.csv).
+
 ## Гарри Поттер
 
 Кадры из фильмов Warner Bros. Права на изображения принадлежат их правообладателям.

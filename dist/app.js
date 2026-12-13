@@ -140,8 +140,33 @@ function pauseAction() {
 
 function cardImagePath(theme, card) {
   const { theme: source, index } = game.cardSource(theme, card);
+  const screenshots = game.cardScreenshot(theme, card);
+  if (screenshots) return screenshots[0];
   const path = `${source.assets}/${game.cardFilename(source, index)}`;
   return source.cardImageVersion ? `${path}?v=${source.cardImageVersion}` : path;
+}
+
+function preloadCard(theme, card) {
+  const image = new Image();
+  image.referrerPolicy = 'no-referrer';
+  image.src = cardImagePath(theme, card);
+}
+
+function showCardImage(theme, card, url) {
+  const art = $('question-art');
+  const screenshot = $('question-screenshot');
+  const sources = game.cardScreenshot(theme, card);
+  art.dataset.theme = game.cardSource(theme, card).theme.id;
+  screenshot.hidden = !sources;
+  art.style.backgroundImage = sources ? '' : `url('${url}')`;
+  if (!sources) return;
+  screenshot.alt = 'Кадр из игры';
+  screenshot.onerror = () => {
+    if (screenshot.src !== sources[0]) return;
+    screenshot.onerror = () => { screenshot.alt = 'Кадр не загрузился'; };
+    screenshot.src = sources[1];
+  };
+  screenshot.src = url;
 }
 
 function cardQuestion(theme, card) {
@@ -188,15 +213,14 @@ function render(next) {
   $('question').classList.toggle('is-finished', finished);
   $('question-art').hidden = !showImage;
   if (showImage && image !== loadedCard) {
-    $('question-art').dataset.theme = game.cardSource(theme, card).theme.id;
-    $('question-art').style.backgroundImage = `url('${image}')`;
+    showCardImage(theme, card, image);
     loadedCard = image;
   }
   const beforeRound = game.awaitingFirstCard(state);
   if (!finished && image && (!beforeRound || state.themeSelection !== game.randomTheme.id)) {
-    if (beforeRound) new Image().src = image;
+    if (beforeRound) preloadCard(theme, card);
     const nextCard = state.order[state.index + 1];
-    if (nextCard !== undefined) new Image().src = cardImagePath(theme, nextCard);
+    if (nextCard !== undefined) preloadCard(theme, nextCard);
   }
   $('question-copy').hidden = showingCard || countingDown;
   $('round-countdown').hidden = !countingDown;
@@ -204,7 +228,7 @@ function render(next) {
 
   if (ready) {
     $('round-status').textContent = 'ГОТОВНОСТЬ';
-    $('round-title').textContent = theme === game.randomTheme ? 'Тема откроется с началом раунда' : (theme.id === 'logos' ? theme.question : 'Угадай по кадру');
+    $('round-title').textContent = theme === game.randomTheme ? 'Тема откроется с началом раунда' : (theme.question ?? 'Угадай по кадру');
     $('round-description').textContent = solo ? 'Выберите правильный ответ.' : `Первым отвечает ${activeName}. Ждём ведущего.`;
   }
   if (paused) {

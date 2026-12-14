@@ -4,9 +4,10 @@
   const game = root.DuelGame;
   const relayUrl = 'https://ntfy.sh/';
   const tokenPattern = /^[a-f0-9]{32}$/;
-  const roomPattern = /^wb(?:[789]|1[0-26-9]|2[0-9]|3[01])-([a-f0-9]{32})$/;
+  const roomPattern = /^wb(?:[789]|1[0-26-9]|2[0-9]|3[015-7])-([a-f0-9]{32})$/;
   const roomPrefixes = {
-    paintings: 'wb29-', random: 'wb30-', mixed: 'wb31-',
+    actors: 'wb35-', random: 'wb36-', mixed: 'wb37-',
+    paintings: 'wb29-',
     'movie-heroes': 'wb26-',
     'video-games': 'wb23-', logos: 'wb22-', films: 'wb19-', cartoons: 'wb18-',
   };
@@ -119,7 +120,8 @@
   function validRound(round, room) {
     const theme = game.getTheme(round?.theme);
     const choiceCount = room.startsWith('wb7-') ? 2 : game.choicesPerCard;
-    const randomWithPaintings = room.startsWith(roomPrefixes.random);
+    const randomWithActors = room.startsWith(roomPrefixes.random);
+    const randomWithPaintings = randomWithActors || room.startsWith('wb30-');
     const randomWithHeroes = randomWithPaintings || room.startsWith('wb27-');
     const randomWithGames = randomWithHeroes || room.startsWith('wb24-');
     const randomWithLogos = randomWithGames || room.startsWith('wb21-');
@@ -127,10 +129,12 @@
     const randomRoom = newRandomRoom || ['wb11-', 'wb9-'].some(prefix => room.startsWith(prefix));
     const awaitingTheme = randomRoom && round && (game.awaitingFirstCard(round) ||
       (round.status === 'finished' && theme === game.randomTheme));
-    const mixedWithPaintings = room.startsWith(roomPrefixes.mixed);
+    const mixedWithActors = room.startsWith(roomPrefixes.mixed);
+    const mixedWithPaintings = mixedWithActors || room.startsWith('wb31-');
     const mixedWithHeroes = mixedWithPaintings || room.startsWith('wb28-');
     const mixedWithGames = mixedWithHeroes || room.startsWith('wb25-');
     const mixedRoom = mixedWithGames || ['wb20-', 'wb16-', 'wb12-'].some(prefix => room.startsWith(prefix));
+    const actorsRoom = room.startsWith(roomPrefixes.actors);
     const paintingsRoom = room.startsWith(roomPrefixes.paintings);
     const heroesRoom = room.startsWith(roomPrefixes['movie-heroes']);
     const gamesRoom = room.startsWith(roomPrefixes['video-games']);
@@ -142,6 +146,7 @@
         - (mixedWithGames ? 0 : game.themes['video-games'].cards.length)
         - (mixedWithHeroes ? 0 : game.themes['movie-heroes'].cards.length)
         - (mixedWithPaintings ? 0 : game.themes.paintings.cards.length)
+        - (mixedWithActors ? 0 : game.themes.actors.cards.length)
       : theme.cards?.length ?? 0;
     const cardIndex = value => Number.isInteger(value) && value >= 0 && value < cardCount;
     return round?.mode === 'online' && Number.isSafeInteger(round.version) &&
@@ -149,6 +154,8 @@
       (randomRoom === (round.themeSelection === game.randomTheme.id)) &&
       (awaitingTheme === (theme === game.randomTheme)) &&
       (mixedRoom === (theme === game.mixedTheme)) &&
+      (!actorsRoom || theme.id === 'actors') &&
+      (theme.id !== 'actors' || actorsRoom || randomWithActors) &&
       (!paintingsRoom || theme.id === 'paintings') &&
       (theme.id !== 'paintings' || paintingsRoom || randomWithPaintings) &&
       (!heroesRoom || theme.id === 'movie-heroes') &&

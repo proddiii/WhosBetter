@@ -548,7 +548,8 @@ function updateLobbyMode() {
   }
 }
 
-const concreteThemes = Object.values(game.themes);
+const { paintings, marvel, ...otherThemes } = game.themes;
+const concreteThemes = [paintings, ...Object.values(otherThemes), marvel];
 themeSelect.replaceChildren(...[game.randomTheme, ...concreteThemes].map(({ id, title }) => new Option(title, id)));
 if (onlineInvite === null && role !== 'host' && role !== 'screen') {
   themeSelect.value = concreteThemes[Math.floor(Math.random() * concreteThemes.length)].id;

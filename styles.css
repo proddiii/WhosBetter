@@ -8,6 +8,7 @@
   --red: #e13b37;
   --red-dark: #a82624;
   --display: Impact, 'Arial Narrow', 'Roboto Condensed', 'Arial Black', sans-serif;
+  --emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -70,6 +71,22 @@ p, h1, h2, h3 { margin: 0; }
 .cover[data-theme='simpsons'] { --cover-image: url('assets/simpsons/cover.jpg'); background: #26203b; }
 .cover[data-theme='simpsons'] .cover-art { background-position: center 42%; }
 .cover[data-theme='simpsons'] .category { color: #ffe476; }
+.cover[data-theme='music-rebuses'] {
+  --cover-image: radial-gradient(ellipse at 72% 24%, #61447f, transparent 59%), linear-gradient(145deg, #242745, #30203e 68%, #21172c);
+  background: #27213d;
+}
+.cover[data-theme='music-rebuses'] .cover-art::before {
+  content: '🎧 🧩 🎵';
+  position: absolute;
+  inset: 16% 12px auto;
+  font: clamp(2.3rem, 8vw, 6.5rem) / 1.25 var(--emoji);
+  text-align: center;
+}
+.cover[data-theme='music-rebuses'] .category { color: #ffd098; }
+.cover:is([data-theme='music-rebuses'], [data-theme='album-covers']) h1 { font-size: clamp(1.75rem, 5.3vw, 5.25rem); overflow-wrap: anywhere; }
+.cover[data-theme='album-covers'] { --cover-image: url('assets/album-covers/cover.jpg'); background: #2c1c1c; }
+.cover[data-theme='album-covers'] .cover-art { background-position: center 40%; }
+.cover[data-theme='album-covers'] .category { color: #ffc88c; }
 .cover[data-theme='random'] {
   --cover-image: radial-gradient(ellipse at 50% 33%, #55303f, transparent 65%), linear-gradient(145deg, #262137, #201b2a 62%, #39212d);
   background: #262137;
@@ -215,6 +232,17 @@ form > .primary { margin-top: 8px; min-height: 49px; }
 .card-image-status { color: var(--cream); font-size: 1rem; }
 #arena.is-loading-screenshot :is(#solo-choices, #online-choices) { visibility: hidden; }
 .question-art[data-theme='logos'] { background-color: white; }
+.question-art[data-theme='music-rebuses'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: .14em;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 38%, #44365e, #231b32 78%);
+  font: clamp(1.6rem, 7vw, 5rem) / 1.35 var(--emoji);
+}
 .question.is-paused .question-art { filter: brightness(.34); }
 .answer-message { position: absolute; z-index: 1; inset-inline: 0; top: clamp(10px, 2vw, 18px); width: max-content; max-width: calc(100% - 20px); margin-inline: auto; padding: 8px 14px; border: 1px solid var(--answer-line, #5c5d66); border-radius: 6px; background: var(--answer-surface, #23242b); color: var(--answer-color, var(--cream)); font-weight: 800; pointer-events: none; }
 .answer-message:empty { opacity: 0; }

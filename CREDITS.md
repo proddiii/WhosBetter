@@ -278,6 +278,48 @@
 69. Марина Александрова. [Источник изображения](<https://www.globalmsk.ru/person/id/5158>)
 70. Елизавета Боярская. [Источник изображения](<https://www.listal.com/viewimage/26173737>)
 
+## Симпсоны
+
+Кадры из мультсериала «Симпсоны» и промоиллюстрация. Права на изображения принадлежат их правообладателям.
+
+- Обложка. [Промоиллюстрация 30-го сезона](https://simpsonswiki.com/wiki/File:Simpson_family_s30.png)
+- Гомер Симпсон. [Frinkiac, S14E11](https://frinkiac.com/caption/S14E11/517350)
+- Мардж Симпсон. [Frinkiac, S05E19](https://frinkiac.com/caption/S05E19/91300)
+- Барт Симпсон. [Frinkiac, S31E14](https://frinkiac.com/caption/S31E14/1139847)
+- Лиза Симпсон. [Frinkiac, S07E05](https://frinkiac.com/caption/S07E05/510051)
+- Мэгги Симпсон. [Frinkiac, S04E10](https://frinkiac.com/caption/S04E10/1321070)
+- Эйб Симпсон. [Frinkiac, S07E22](https://frinkiac.com/caption/S07E22/125083)
+- Пэтти Бувье. [Wikisimpsons](https://simpsonswiki.com/wiki/File:Principal_Charming.png)
+- Сельма Бувье. [Wikisimpsons](https://simpsonswiki.com/wiki/File:A_Fish_Called_Selma_promo.png)
+- Нед Фландерс. [Frinkiac, S11E10](https://frinkiac.com/caption/S11E10/1023272)
+- Мистер Бёрнс. [Frinkiac, S28E09](https://frinkiac.com/caption/S28E09/802218)
+- Вэйлон Смитерс. [Wikisimpsons](https://simpsonswiki.com/wiki/File:Smithers_searching_for_a_replacement.png)
+- Клоун Красти. [Wikisimpsons](https://simpsonswiki.com/wiki/File:Young_Krusty.png)
+- Мо Сизлак. [Frinkiac, S07E17](https://frinkiac.com/caption/S07E17/799924)
+- Апу Нахасапимапетилон. [Frinkiac, S04E03](https://frinkiac.com/caption/S04E03/989906)
+- Сеймур Скиннер. [Frinkiac, S07E21](https://frinkiac.com/caption/S07E21/594928)
+- Эдна Крабаппл. [Frinkiac, S17E13](https://frinkiac.com/caption/S17E13/537579)
+- Отто Манн. [Frinkiac, S04E02](https://frinkiac.com/caption/S04E02/420587)
+- Милхаус Ван Хутен. [Frinkiac, S27E05](https://frinkiac.com/caption/S27E05/1161535)
+- Ральф Виггам. [Wikisimpsons](https://simpsonswiki.com/wiki/File:This_Little_Wiggy.png)
+- Барни Гамбл. [Frinkiac, S06E18](https://frinkiac.com/caption/S06E18/942567)
+- Шеф Виггам. [Wikisimpsons](https://simpsonswiki.com/wiki/File:Chief_Wiggum_catching_an_Ogdenvillian.png)
+- Доктор Хибберт. [Frinkiac, S06E13](https://frinkiac.com/caption/S06E13/1219927)
+- Сайдшоу Боб. [Frinkiac, S05E02](https://frinkiac.com/caption/S05E02/1175091)
+- Мартин Принс. [Frinkiac, S02E01](https://frinkiac.com/caption/S02E01/774899)
+- Нельсон Манц. [Frinkiac, S08E07](https://frinkiac.com/caption/S08E07/644978)
+- Мэр Куимби. [Frinkiac, S17E21](https://frinkiac.com/caption/S17E21/774899)
+- Продавец комиксов. [Frinkiac, S08E14](https://frinkiac.com/caption/S08E14/960501)
+- Кент Брокман. [Frinkiac, S05E15](https://frinkiac.com/caption/S05E15/1056847)
+- Садовник Вилли. [Frinkiac, S06E06](https://frinkiac.com/caption/S06E06/216007)
+- Элизабет Гувер. [Frinkiac, S02E19](https://frinkiac.com/caption/S02E19/52094)
+- Мона Симпсон. [Frinkiac, S07E08](https://frinkiac.com/caption/S07E08/988237)
+- Хелен Лавджой. [Wikisimpsons](https://simpsonswiki.com/wiki/File:Helen_Lovejoy_Spills_the_Tea_on_the_Simpsons_Family.png)
+- Джессика Лавджой. [Wikisimpsons](https://simpsonswiki.com/wiki/File:Bart%27s_Girlfriend.png)
+- Агнес Скиннер. [Frinkiac, S09E02](https://frinkiac.com/caption/S09E02/1034951)
+- Джейни Пауэлл. [Wikisimpsons](https://simpsonswiki.com/wiki/File:Lisa_and_Janey%27s_Patty_Cake_Rhyme.png)
+- Элеанор Абернати. [Frinkiac, S09E21](https://frinkiac.com/caption/S09E21/839964)
+
 ## Игры
 
 На обложке иллюстрация Doom, предоставленная пользователем.

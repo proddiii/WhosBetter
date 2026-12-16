@@ -67,6 +67,9 @@ p, h1, h2, h3 { margin: 0; }
 .cover[data-theme='actors'] { --cover-image: url('assets/actors/card-1.jpg'); background: #202a32; }
 .cover[data-theme='actors'] .cover-art { background-position: center 25%; }
 .cover[data-theme='actors'] .category { color: #f2dbad; }
+.cover[data-theme='simpsons'] { --cover-image: url('assets/simpsons/cover.jpg'); background: #26203b; }
+.cover[data-theme='simpsons'] .cover-art { background-position: center 42%; }
+.cover[data-theme='simpsons'] .category { color: #ffe476; }
 .cover[data-theme='random'] {
   --cover-image: radial-gradient(ellipse at 50% 33%, #55303f, transparent 65%), linear-gradient(145deg, #262137, #201b2a 62%, #39212d);
   background: #262137;

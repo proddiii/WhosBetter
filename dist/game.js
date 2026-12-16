@@ -844,6 +844,108 @@
     ["Элеанор Абернати", "Сумасшедшая кошатница", "Женщины", 90],
   ];
 
+  const musicEmojiCards = [
+    ["Red Hot Chili Peppers", "Красные жгучие перцы", "Растения и еда", "🔴 🔥 🌶️ 🌶️"],
+    ["The Beatles", "Жуки (beetles) отбивают музыкальный ритм (beat)", "Животные", "🪲 🪲 🥁 🎵"],
+    ["Kiss", "Поцелуй и след от помады", "Люди и действия", "😘 💋 💄"],
+    ["Queen", "Королева", "Люди и действия", "👑 👸 🏰"],
+    ["The Smashing Pumpkins", "Молоток разбивает тыквы", "Растения и еда", "🔨 💥 🎃 🎃"],
+    ["The Roots", "Корни под землёй", "Растения и еда", "🌳 ⬇️ 🟫 🫚"],
+    ["Radiohead", "Радио и голова", "Предметы", "📻 ➕ 🗣️"],
+    ["Thirty Seconds to Mars", "30 секунд до красной планеты", "Знаки и понятия", "3️⃣0️⃣ ⏱️ 🚀 🔴"],
+    ["The Doors", "Двери", "Предметы", "🚪 🚪 🚪"],
+    ["Arctic Monkeys", "Обезьяны в Арктике", "Животные", "🧊 ❄️ 🐒 🐒"],
+    ["Gorillaz", "Гориллы", "Животные", "🦍 🦍 🎵"],
+    ["Blur", "Размытое изображение", "Знаки и понятия", "📷 🌫️ 👀"],
+    ["50 Cent", "Монета в 50 центов", "Знаки и понятия", "5️⃣0️⃣ 🪙"],
+    ["The Rolling Stones", "Камни катятся с холма", "Предметы", "🪨 ↘️ 🪨 💨"],
+    ["Guns N’ Roses", "Пистолеты и розы", "Предметы", "🔫 🔫 ➕ 🌹 🌹"],
+    ["Imagine Dragons", "Драконы в воображении", "Животные", "💭 🐉 🐉"],
+    ["The Black Eyed Peas", "Горох с чёрными глазками", "Растения и еда", "⚫ 👁️ 🫛"],
+    ["The Cranberries", "Красные ягоды клюквы", "Растения и еда", "🔴 🫐 🥣"],
+    ["The White Stripes", "Белый цвет и полоски зебры", "Знаки и понятия", "⚪ ➕ 🦓"],
+    ["The Police", "Полицейские", "Люди и действия", "👮 👮‍♀️ 🚓"],
+    ["Green Day", "Зелёный день", "Знаки и понятия", "🟢 ☀️ 📅"],
+    ["Coldplay", "Игра на холоде", "Люди и действия", "❄️ 🧊 ⚽"],
+    ["One Direction", "Стрелки смотрят в одну сторону", "Знаки и понятия", "1️⃣ ➡️ ➡️ ➡️"],
+    ["The Weeknd", "Шестой и седьмой дни недели — выходные", "Знаки и понятия", "📅 6️⃣ 7️⃣ 🥳"],
+    ["Snoop Dogg", "Любопытный пёс ведёт расследование", "Животные", "🕵️ 🔍 🐕"],
+    ["Eminem", "Две буквы M и конфета обыгрывают звучание псевдонима", "Знаки и понятия", "Ⓜ️ 🍬 Ⓜ️"],
+    ["P!nk", "Розовый цвет и восклицательный знак", "Знаки и понятия", "🩷 ❗ 🎤"],
+    ["Spice Girls", "Специи и девушки", "Люди и действия", "🧂 🌶️ 👩 👩"],
+    ["Maroon 5", "Бордовый цвет и пятёрка", "Знаки и понятия", "🍷 🟥 5️⃣"],
+    ["AC/DC", "Переменный и постоянный ток", "Предметы", "⚡ 🔄 ➡️ 🔌"],
+    ["BLACKPINK", "Чёрный и розовый цвета", "Знаки и понятия", "⚫ 🩷 🎤"],
+    ["Twenty One Pilots", "Двадцать один пилот", "Люди и действия", "2️⃣1️⃣ 👨‍✈️ 👩‍✈️"],
+    ["The Chainsmokers", "Цепь и дымящаяся сигарета", "Предметы", "⛓️ 🚬 💨"],
+    ["Монеточка", "Монетка и микрофон", "Российские исполнители", "🪙 💰 🎤"],
+    ["Клава Кока", "Клавиатура и кола", "Российские исполнители", "⌨️ 🥤 🎤"],
+    ["Баста", "Стоп, хватит", "Российские исполнители", "🛑 ✋ 🎤"],
+  ];
+
+  const albumCoverCards = [
+    ["The Beatles", "Abbey Road · 1969", "Рок"],
+    ["Pink Floyd", "The Dark Side of the Moon · 1973", "Рок"],
+    ["Led Zeppelin", "Led Zeppelin IV · 1971", "Рок"],
+    ["Queen", "News of the World · 1977", "Рок"],
+    ["Nirvana", "In Utero · 1993", "Рок"],
+    ["Radiohead", "OK Computer · 1997", "Рок"],
+    ["Linkin Park", "Hybrid Theory · 2000", "Рок"],
+    ["Green Day", "American Idiot · 2004", "Рок"],
+    ["Metallica", "Master of Puppets · 1986", "Рок"],
+    ["The Rolling Stones", "Let It Bleed · 1969", "Рок"],
+    ["2Pac", "All Eyez on Me · 1996", "Хип-хоп"],
+    ["The Notorious B.I.G.", "Ready to Die · 1994", "Хип-хоп"],
+    ["Nas", "Illmatic · 1994", "Хип-хоп"],
+    ["Dr. Dre", "The Chronic · 1992", "Хип-хоп"],
+    ["Eminem", "The Eminem Show · 2002", "Хип-хоп"],
+    ["Kanye West", "Graduation · 2007", "Хип-хоп"],
+    ["Kendrick Lamar", "To Pimp a Butterfly · 2015", "Хип-хоп"],
+    ["Travis Scott", "ASTROWORLD · 2018", "Хип-хоп"],
+    ["Outkast", "Stankonia · 2000", "Хип-хоп"],
+    ["Drake", "Nothing Was the Same · 2013", "Хип-хоп"],
+    ["Michael Jackson", "Thriller · 1982", "Поп"],
+    ["Madonna", "True Blue · 1986", "Поп"],
+    ["Britney Spears", "In the Zone · 2003", "Поп"],
+    ["Lady Gaga", "Born This Way · 2011", "Поп"],
+    ["Rihanna", "ANTI · 2016", "Поп"],
+    ["Beyoncé", "Lemonade · 2016", "Поп"],
+    ["Taylor Swift", "1989 · 2014", "Поп"],
+    ["Adele", "21 · 2011", "Поп"],
+    ["Dua Lipa", "Future Nostalgia · 2020", "Поп"],
+    ["Billie Eilish", "When We All Fall Asleep, Where Do We Go? · 2019", "Поп"],
+    ["AC/DC", "Highway to Hell · 1979", "Рок"],
+    ["Red Hot Chili Peppers", "Californication · 1999", "Рок"],
+    ["Guns N’ Roses", "Appetite for Destruction · 1987", "Рок"],
+    ["Oasis", "(What’s the Story) Morning Glory? · 1995", "Рок"],
+    ["The Clash", "London Calling · 1979", "Рок"],
+    ["Fleetwood Mac", "Rumours · 1977", "Рок"],
+    ["U2", "The Joshua Tree · 1987", "Рок"],
+    ["Eagles", "Hotel California · 1976", "Рок"],
+    ["Foo Fighters", "The Colour and the Shape · 1997", "Рок"],
+    ["Coldplay", "A Rush of Blood to the Head · 2002", "Рок"],
+    ["JAY-Z", "The Blueprint · 2001", "Хип-хоп"],
+    ["Wu-Tang Clan", "Enter the Wu-Tang (36 Chambers) · 1993", "Хип-хоп"],
+    ["50 Cent", "Get Rich or Die Tryin’ · 2003", "Хип-хоп"],
+    ["Tyler, the Creator", "IGOR · 2019", "Хип-хоп"],
+    ["Lauryn Hill", "The Miseducation of Lauryn Hill · 1998", "Хип-хоп"],
+    ["Nicki Minaj", "Pink Friday · 2010", "Хип-хоп"],
+    ["Lil Wayne", "Tha Carter III · 2008", "Хип-хоп"],
+    ["Snoop Dogg", "Doggystyle · 1993", "Хип-хоп"],
+    ["A Tribe Called Quest", "The Low End Theory · 1991", "Хип-хоп"],
+    ["Cardi B", "Invasion of Privacy · 2018", "Хип-хоп"],
+    ["The Weeknd", "Starboy · 2016", "Поп"],
+    ["Justin Bieber", "Purpose · 2015", "Поп"],
+    ["Bruno Mars", "24K Magic · 2016", "Поп"],
+    ["Ariana Grande", "thank u, next · 2019", "Поп"],
+    ["Katy Perry", "Prism · 2013", "Поп"],
+    ["ABBA", "Arrival · 1976", "Поп"],
+    ["Ed Sheeran", "÷ (Divide) · 2017", "Поп"],
+    ["Olivia Rodrigo", "SOUR · 2021", "Поп"],
+    ["Lana Del Rey", "Born to Die · 2012", "Поп"],
+    ["Harry Styles", "Harry’s House · 2022", "Поп"],
+  ];
+
   const screenshots = typeof module !== 'undefined' ? require('./game-screenshots.js') : root.GameScreenshots;
   const themes = {
     marvel: {
@@ -981,6 +1083,22 @@
       cardImageVersion: 2,
       cards: simpsonsCards,
     },
+    'music-rebuses': {
+      id: 'music-rebuses',
+      title: 'Музыканты по эмоджи',
+      subtitle: 'Названия групп и исполнителей в эмодзи',
+      question: 'Кто зашифрован в эмодзи?',
+      emoji: true,
+      cards: musicEmojiCards,
+    },
+    'album-covers': {
+      id: 'album-covers',
+      title: 'Исполнитель по обложке',
+      subtitle: 'Альбомы рока, хип-хопа и поп-музыки',
+      question: 'Кто выпустил этот альбом?',
+      assets: 'assets/album-covers',
+      cards: albumCoverCards,
+    },
   };
   // Numeric answers refer to cards. Extra names have no image and are never dealt.
   const distractors = Object.fromEntries(Object.values(themes).map(({ id, cards, extraAnswers, fixedAlternatives }) => [
@@ -1043,6 +1161,11 @@
   function cardScreenshot(theme, index) {
     const source = cardSource(theme, index);
     return source?.theme.screenshots?.[source.index];
+  }
+
+  function cardEmoji(theme, index) {
+    const source = cardSource(theme, index);
+    return source?.theme.emoji ? source.theme.cards[source.index]?.[3] : undefined;
   }
 
   function drawTheme(excludeFootball) {
@@ -1232,7 +1355,7 @@
     return transition(state, correct ? 'correct' : 'pass', now, choice);
   }
 
-  const game = { themes, randomTheme, mixedTheme, getTheme, cardSource, cardFilename, cardScreenshot, durations, countdownSeconds, choicesPerCard,
+  const game = { themes, randomTheme, mixedTheme, getTheme, cardSource, cardFilename, cardScreenshot, cardEmoji, durations, countdownSeconds, choicesPerCard,
     makeRound, awaitingFirstCard, screenRound, remainingAt, settle, transition, isChoiceIndex, validAlternative, answerChoice };
   if (typeof module !== 'undefined') module.exports = game;
   else root.DuelGame = game;

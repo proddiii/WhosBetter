@@ -142,24 +142,34 @@ function cardImagePath(theme, card) {
   const { theme: source, index } = game.cardSource(theme, card);
   const screenshots = game.cardScreenshot(theme, card);
   if (screenshots) return screenshots[0];
+  if (!source.assets) return null;
   const path = `${source.assets}/${game.cardFilename(source, index)}`;
   return source.cardImageVersion ? `${path}?v=${source.cardImageVersion}` : path;
 }
 
 function preloadCard(theme, card) {
+  const url = cardImagePath(theme, card);
+  if (!url) return;
   const image = new Image();
   image.referrerPolicy = 'no-referrer';
-  image.src = cardImagePath(theme, card);
+  image.src = url;
 }
 
-function showCardImage(theme, card, url) {
+function showCardArt(theme, card, image, emoji) {
   const arena = $('arena');
   const art = $('question-art');
   const sources = game.cardScreenshot(theme, card);
   art.dataset.theme = game.cardSource(theme, card).theme.id;
-  art.style.backgroundImage = sources ? '' : `url('${url}')`;
+  art.style.backgroundImage = image && !sources ? `url('${image}')` : '';
   art.replaceChildren();
-  art.setAttribute('aria-label', 'Изображение на карточке');
+  if (emoji) {
+    art.append(...emoji.split(' ').map(symbol => {
+      const glyph = document.createElement('span');
+      glyph.textContent = symbol;
+      return glyph;
+    }));
+  }
+  art.setAttribute('aria-label', emoji ?? 'Изображение на карточке');
   arena.classList.toggle('is-loading-screenshot', Boolean(sources));
   if (!sources) return;
 
@@ -228,6 +238,8 @@ function render(next) {
   const card = state.order[state.index];
   const theme = game.getTheme(state.theme);
   const image = card === undefined ? null : cardImagePath(theme, card);
+  const emoji = game.cardEmoji(theme, card);
+  const art = emoji ?? image;
   const mode = solo ? 'Соло' : state.mode === 'online' ? 'Дуэль по ссылке' : 'Дуэль с ведущим';
   const title = theme === game.mixedTheme && state.excludeFootball ? 'Микс без футбола' : theme.title;
   $('arena-title').textContent = `${mode} — ${title}`;
@@ -245,18 +257,18 @@ function render(next) {
     status.textContent = solo || finished || countingDown ? '' : active ? 'Ход игрока' : 'Ожидает хода';
   });
 
-  const showImage = image !== null && (showingCard || (paused && !game.awaitingFirstCard(state)));
-  $('question').classList.toggle('has-image', showImage);
+  const showArt = art !== null && (showingCard || (paused && !game.awaitingFirstCard(state)));
+  $('question').classList.toggle('has-image', showArt);
   $('question').classList.toggle('is-countdown', countingDown);
   $('question').classList.toggle('is-paused', paused);
   $('question').classList.toggle('is-finished', finished);
-  $('question-art').hidden = !showImage;
-  if (showImage && image !== loadedCard) {
-    showCardImage(theme, card, image);
-    loadedCard = image;
+  $('question-art').hidden = !showArt;
+  if (showArt && art !== loadedCard) {
+    showCardArt(theme, card, image, emoji);
+    loadedCard = art;
   }
   const beforeRound = game.awaitingFirstCard(state);
-  if (!finished && image && (!beforeRound || state.themeSelection !== game.randomTheme.id)) {
+  if (!finished && art && (!beforeRound || state.themeSelection !== game.randomTheme.id)) {
     if (beforeRound) preloadCard(theme, card);
     const nextCard = state.order[state.index + 1];
     if (nextCard !== undefined) preloadCard(theme, nextCard);

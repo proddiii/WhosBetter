@@ -8,11 +8,11 @@
   <meta property="og:title" content="Кто знает больше?">
   <meta property="og:description" content="Квиз-дуэль для компаний">
   <title>Кто знает больше? — Квиз-дуэль для компаний</title>
-  <link rel="stylesheet" href="styles.css?v=57">
+  <link rel="stylesheet" href="styles.css?v=64">
   <script defer src="game-screenshots.js?v=2"></script>
-  <script defer src="game.js?v=58"></script>
-  <script defer src="online.js?v=25"></script>
-  <script defer src="app.js?v=37"></script>
+  <script defer src="game.js?v=66"></script>
+  <script defer src="online.js?v=28"></script>
+  <script defer src="app.js?v=43"></script>
 </head>
 <body>
   <header class="top">
@@ -108,10 +108,17 @@
     </div>
     <div class="arena-grid">
       <section class="board" aria-label="Игровое поле">
+        <p class="feedback-announcement" id="feedback-announcement" role="status"></p>
         <div class="question" id="question">
           <div class="question-art" id="question-art" role="img" aria-label="Изображение на карточке"></div>
-          <p class="answer-message" id="answer-message" role="status"></p>
-          <p class="round-countdown" id="round-countdown" role="status" aria-atomic="true" hidden></p>
+          <div class="card-prompt" id="card-prompt" hidden>
+            <p id="card-prompt-text"></p>
+          </div>
+          <p class="last-question-message" id="last-question-message" role="status"></p>
+          <div class="countdown-display" id="countdown-display" hidden>
+            <p class="countdown-theme" id="countdown-theme" hidden></p>
+            <p class="round-countdown" id="round-countdown" role="status" aria-atomic="true"></p>
+          </div>
           <div class="question-copy" id="question-copy">
             <p class="category" id="round-status"></p>
             <h2 id="round-title" tabindex="-1"></h2>
@@ -142,7 +149,7 @@
               <div class="answer"><span>Правильный ответ</span><strong id="answer-main"></strong><span id="answer-alias"></span></div>
               <div class="judge-actions">
                 <button class="answer-choice" data-action="correct" type="button">Верно</button>
-                <button class="answer-choice" data-action="pass" type="button">Пропуск <small>−3 с</small></button>
+                <button class="answer-choice" data-action="pass" type="button">Пропуск</button>
               </div>
             </div>
             <button class="primary wide answer-stage-action" data-action="start" type="button">Начать дуэль</button>

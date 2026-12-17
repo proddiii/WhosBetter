@@ -322,7 +322,7 @@
 
 ## Исполнитель по обложке
 
-Источники обложек альбомов. Права на оригиналы принадлежат их правообладателям. На отдельных карточках имена исполнителей скрыты. Иллюстрация темы создана для игры с помощью генерации изображений.
+Источники обложек альбомов. Права на оригиналы принадлежат их правообладателям. Полные обложки взяты со страниц альбомов, из [Deezer](https://www.deezer.com/) и [Apple Music](https://music.apple.com/). Нанесённые на обложки имена исполнителей размываются во время игры. В иллюстрацию на обложке темы добавлены три предоставленных пользователем изображения — *Meteora* (Linkin Park), *Madvillainy* (Madvillain) и *Parklife* (Blur).
 
 - The Beatles, *Abbey Road* (1969). [Источник](<https://en.wikipedia.org/wiki/Abbey_Road>)
 - Pink Floyd, *The Dark Side of the Moon* (1973). [Источник](<https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon>)
@@ -384,6 +384,37 @@
 - Olivia Rodrigo, *SOUR* (2021). [Источник](<https://en.wikipedia.org/wiki/Sour_(album)>)
 - Lana Del Rey, *Born to Die* (2012). [Источник](<https://en.wikipedia.org/wiki/Born_to_Die>)
 - Harry Styles, *Harry’s House* (2022). [Источник](<https://en.wikipedia.org/wiki/Harry's_House>)
+- Madvillain, *Madvillainy* (2004). Изображение предоставлено пользователем. [Об альбоме](https://www.stonesthrow.com/store/madvillainy/)
+- Linkin Park, *Meteora* (2003). Изображение предоставлено пользователем. [Источник](<https://linkinpark.com/music>)
+- Blur, *Parklife* (1994). Изображение предоставлено пользователем. [Источник](<https://en.wikipedia.org/wiki/Parklife>)
+- The Beatles, *Revolver* (1966). [Источник](<https://www.deezer.com/album/12047948>)
+- The Beatles, *Sgt. Pepper’s Lonely Hearts Club Band* (1967). [Источник](<https://www.deezer.com/album/12047960>)
+- Queen, *A Night at the Opera* (1975). [Источник](<https://www.deezer.com/album/1007321681>)
+- Queen, *The Game* (1980). [Источник](<https://music.apple.com/us/album/the-game/6781074926?uo=4>)
+- Pink Floyd, *Wish You Were Here* (1975). [Источник](<https://www.deezer.com/album/12114242>)
+- Pink Floyd, *Animals* (1977). [Источник](<https://www.deezer.com/album/12114246>)
+- Metallica, *Ride the Lightning* (1984). [Источник](<https://www.deezer.com/album/14581762>)
+- Metallica, *Metallica* (1991). [Источник](<https://music.apple.com/us/album/metallica-remastered/1572046434?uo=4>)
+- Red Hot Chili Peppers, *Blood Sugar Sex Magik* (1991). [Источник](<https://en.wikipedia.org/wiki/Blood_Sugar_Sex_Magik>)
+- Red Hot Chili Peppers, *By the Way* (2002). [Источник](<https://www.deezer.com/album/91616>)
+- Eminem, *The Marshall Mathers LP* (2000). [Источник](<https://www.deezer.com/album/125748>)
+- Eminem, *The Slim Shady LP* (1999). [Источник](<https://www.deezer.com/album/11047846>)
+- Noize MC, *Последний альбом* (2010). [Источник](<https://ru.wikipedia.org/wiki/Последний_альбом_(альбом_Noize_MC)>)
+- Noize MC, *Выход в город* (2021). [Источник](<https://www.deezer.com/album/426380967>)
+- Монеточка, *Раскраски для взрослых* (2018). [Источник](<https://music.apple.com/us/album/%D1%80%D0%B0%D1%81%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%B8-%D0%B4%D0%BB%D1%8F-%D0%B2%D0%B7%D1%80%D0%BE%D1%81%D0%BB%D1%8B%D1%85/1381474770?uo=4>)
+- Монеточка, *Декоративно-прикладное искусство* (2020). [Источник](<https://music.apple.com/us/album/%D0%B4%D0%B5%D0%BA%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%BE-%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D0%BD%D0%BE%D0%B5-%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%BE/1533423729?uo=4>)
+- FEDUK, *F&Q* (2017). [Источник](<https://feduk.bandcamp.com/album/f-q>)
+- FEDUK, *ЙАЙ* (2020). [Источник](<https://open.spotify.com/album/7tcsJ2805uW1ruXnk2LIV8>)
+- Гуф, *Город дорог* (2007). [Источник](<https://ru.wikipedia.org/wiki/Город_дорог_(альбом)>)
+- Гуф, *Дома* (2009). [Источник](<https://ru.wikipedia.org/wiki/Дома_(альбом)>)
+- CENTR, *Качели* (2007). [Источник](<https://ru.wikipedia.org/wiki/Качели_(альбом_Centr)>)
+- CENTR, *Эфир в норме* (2008). [Источник](<https://ru.wikipedia.org/wiki/Эфир_в_норме>)
+
+## Столицы
+
+На обложке «Столиц» — Эйфелева башня, фото [Edisonblus](https://commons.wikimedia.org/wiki/File:Eiffel_tower-Paris.jpg) по лицензии [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+Карты на карточках построены по [данным Natural Earth Admin 0](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/), которые находятся в [общественном достоянии](https://www.naturalearthdata.com/about/terms-of-use/). Координаты столиц взяты из [Natural Earth Populated Places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/). На некоторых карточках показана основная территория страны.
 
 ## Игры
 

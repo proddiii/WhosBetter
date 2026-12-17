@@ -4,9 +4,11 @@
   const game = root.DuelGame;
   const relayUrl = 'https://ntfy.sh/';
   const tokenPattern = /^[a-f0-9]{32}$/;
-  const roomPattern = /^wb(?:[789]|1[0-26-9]|2[0-9]|3[015-7])-([a-f0-9]{32})$/;
+  const roomPattern = /^wb(?:[789]|1[0-26-9]|2[0-9]|3[015-9]|4[0-4])-([a-f0-9]{32})$/;
   const roomPrefixes = {
-    actors: 'wb35-', random: 'wb36-', mixed: 'wb37-',
+    capitals: 'wb38-', random: 'wb42-', mixed: 'wb43-',
+    'album-covers': 'wb44-',
+    actors: 'wb35-',
     paintings: 'wb29-',
     'movie-heroes': 'wb26-',
     'video-games': 'wb23-', logos: 'wb22-', films: 'wb19-', cartoons: 'wb18-',
@@ -120,7 +122,9 @@
   function validRound(round, room) {
     const theme = game.getTheme(round?.theme);
     const choiceCount = room.startsWith('wb7-') ? 2 : game.choicesPerCard;
-    const randomWithActors = room.startsWith(roomPrefixes.random);
+    const randomWithNewAlbums = room.startsWith(roomPrefixes.random);
+    const randomWithCapitals = randomWithNewAlbums || room.startsWith('wb39-');
+    const randomWithActors = randomWithCapitals || room.startsWith('wb36-');
     const randomWithPaintings = randomWithActors || room.startsWith('wb30-');
     const randomWithHeroes = randomWithPaintings || room.startsWith('wb27-');
     const randomWithGames = randomWithHeroes || room.startsWith('wb24-');
@@ -129,11 +133,16 @@
     const randomRoom = newRandomRoom || ['wb11-', 'wb9-'].some(prefix => room.startsWith(prefix));
     const awaitingTheme = randomRoom && round && (game.awaitingFirstCard(round) ||
       (round.status === 'finished' && theme === game.randomTheme));
-    const mixedWithActors = room.startsWith(roomPrefixes.mixed);
+    const mixedWithNewAlbums = room.startsWith(roomPrefixes.mixed);
+    const mixedWithCapitals = mixedWithNewAlbums || room.startsWith('wb40-');
+    const mixedWithActors = mixedWithCapitals || room.startsWith('wb37-');
     const mixedWithPaintings = mixedWithActors || room.startsWith('wb31-');
     const mixedWithHeroes = mixedWithPaintings || room.startsWith('wb28-');
     const mixedWithGames = mixedWithHeroes || room.startsWith('wb25-');
     const mixedRoom = mixedWithGames || ['wb20-', 'wb16-', 'wb12-'].some(prefix => room.startsWith(prefix));
+    const newAlbumRoom = room.startsWith(roomPrefixes['album-covers']);
+    const albumRoom = newAlbumRoom || room.startsWith('wb41-');
+    const capitalsRoom = room.startsWith(roomPrefixes.capitals);
     const actorsRoom = room.startsWith(roomPrefixes.actors);
     const paintingsRoom = room.startsWith(roomPrefixes.paintings);
     const heroesRoom = room.startsWith(roomPrefixes['movie-heroes']);
@@ -146,14 +155,21 @@
         - (mixedWithGames ? 0 : game.themes['video-games'].cards.length)
         - (mixedWithHeroes ? 0 : game.themes['movie-heroes'].cards.length)
         - (mixedWithPaintings ? 0 : game.themes.paintings.cards.length)
-        - (mixedWithActors ? 0 : game.themes.actors.cards.length)
-      : theme.cards?.length ?? 0;
+        - (mixedWithActors ? 0 : game.themes.actors.cards.length + game.themes.simpsons.cards.length)
+        // The old mix placed the retired deck before albums, so its later IDs cannot be used directly.
+        - (mixedWithCapitals ? 0 : game.themes.capitals.cards.length + game.originalAlbumCardCount)
+        - (mixedWithNewAlbums ? 0 : game.themes['album-covers'].cards.length - game.originalAlbumCardCount)
+      : theme.id === 'album-covers' && !newAlbumRoom && !randomWithNewAlbums
+        ? game.originalAlbumCardCount : theme.cards?.length ?? 0;
     const cardIndex = value => Number.isInteger(value) && value >= 0 && value < cardCount;
     return round?.mode === 'online' && Number.isSafeInteger(round.version) &&
       (round.theme === undefined || round.theme === theme.id) &&
       (randomRoom === (round.themeSelection === game.randomTheme.id)) &&
       (awaitingTheme === (theme === game.randomTheme)) &&
       (mixedRoom === (theme === game.mixedTheme)) &&
+      (!albumRoom || theme.id === 'album-covers') &&
+      (!capitalsRoom || theme.id === 'capitals') &&
+      (theme.id !== 'capitals' || capitalsRoom || randomWithCapitals) &&
       (!actorsRoom || theme.id === 'actors') &&
       (theme.id !== 'actors' || actorsRoom || randomWithActors) &&
       (!paintingsRoom || theme.id === 'paintings') &&

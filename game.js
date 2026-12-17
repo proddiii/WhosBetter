@@ -844,43 +844,79 @@
     ["Элеанор Абернати", "Сумасшедшая кошатница", "Женщины", 90],
   ];
 
-  const musicEmojiCards = [
-    ["Red Hot Chili Peppers", "Красные жгучие перцы", "Растения и еда", "🔴 🔥 🌶️ 🌶️"],
-    ["The Beatles", "Жуки (beetles) отбивают музыкальный ритм (beat)", "Животные", "🪲 🪲 🥁 🎵"],
-    ["Kiss", "Поцелуй и след от помады", "Люди и действия", "😘 💋 💄"],
-    ["Queen", "Королева", "Люди и действия", "👑 👸 🏰"],
-    ["The Smashing Pumpkins", "Молоток разбивает тыквы", "Растения и еда", "🔨 💥 🎃 🎃"],
-    ["The Roots", "Корни под землёй", "Растения и еда", "🌳 ⬇️ 🟫 🫚"],
-    ["Radiohead", "Радио и голова", "Предметы", "📻 ➕ 🗣️"],
-    ["Thirty Seconds to Mars", "30 секунд до красной планеты", "Знаки и понятия", "3️⃣0️⃣ ⏱️ 🚀 🔴"],
-    ["The Doors", "Двери", "Предметы", "🚪 🚪 🚪"],
-    ["Arctic Monkeys", "Обезьяны в Арктике", "Животные", "🧊 ❄️ 🐒 🐒"],
-    ["Gorillaz", "Гориллы", "Животные", "🦍 🦍 🎵"],
-    ["Blur", "Размытое изображение", "Знаки и понятия", "📷 🌫️ 👀"],
-    ["50 Cent", "Монета в 50 центов", "Знаки и понятия", "5️⃣0️⃣ 🪙"],
-    ["The Rolling Stones", "Камни катятся с холма", "Предметы", "🪨 ↘️ 🪨 💨"],
-    ["Guns N’ Roses", "Пистолеты и розы", "Предметы", "🔫 🔫 ➕ 🌹 🌹"],
-    ["Imagine Dragons", "Драконы в воображении", "Животные", "💭 🐉 🐉"],
-    ["The Black Eyed Peas", "Горох с чёрными глазками", "Растения и еда", "⚫ 👁️ 🫛"],
-    ["The Cranberries", "Красные ягоды клюквы", "Растения и еда", "🔴 🫐 🥣"],
-    ["The White Stripes", "Белый цвет и полоски зебры", "Знаки и понятия", "⚪ ➕ 🦓"],
-    ["The Police", "Полицейские", "Люди и действия", "👮 👮‍♀️ 🚓"],
-    ["Green Day", "Зелёный день", "Знаки и понятия", "🟢 ☀️ 📅"],
-    ["Coldplay", "Игра на холоде", "Люди и действия", "❄️ 🧊 ⚽"],
-    ["One Direction", "Стрелки смотрят в одну сторону", "Знаки и понятия", "1️⃣ ➡️ ➡️ ➡️"],
-    ["The Weeknd", "Шестой и седьмой дни недели — выходные", "Знаки и понятия", "📅 6️⃣ 7️⃣ 🥳"],
-    ["Snoop Dogg", "Любопытный пёс ведёт расследование", "Животные", "🕵️ 🔍 🐕"],
-    ["Eminem", "Две буквы M и конфета обыгрывают звучание псевдонима", "Знаки и понятия", "Ⓜ️ 🍬 Ⓜ️"],
-    ["P!nk", "Розовый цвет и восклицательный знак", "Знаки и понятия", "🩷 ❗ 🎤"],
-    ["Spice Girls", "Специи и девушки", "Люди и действия", "🧂 🌶️ 👩 👩"],
-    ["Maroon 5", "Бордовый цвет и пятёрка", "Знаки и понятия", "🍷 🟥 5️⃣"],
-    ["AC/DC", "Переменный и постоянный ток", "Предметы", "⚡ 🔄 ➡️ 🔌"],
-    ["BLACKPINK", "Чёрный и розовый цвета", "Знаки и понятия", "⚫ 🩷 🎤"],
-    ["Twenty One Pilots", "Двадцать один пилот", "Люди и действия", "2️⃣1️⃣ 👨‍✈️ 👩‍✈️"],
-    ["The Chainsmokers", "Цепь и дымящаяся сигарета", "Предметы", "⛓️ 🚬 💨"],
-    ["Монеточка", "Монетка и микрофон", "Российские исполнители", "🪙 💰 🎤"],
-    ["Клава Кока", "Клавиатура и кола", "Российские исполнители", "⌨️ 🥤 🎤"],
-    ["Баста", "Стоп, хватит", "Российские исполнители", "🛑 ✋ 🎤"],
+  const capitalCards = [
+    ["Лондон", "Великобритания", "Северная Европа"],
+    ["Дублин", "Ирландия", "Северная Европа"],
+    ["Осло", "Норвегия", "Северная Европа"],
+    ["Стокгольм", "Швеция", "Северная Европа"],
+    ["Хельсинки", "Финляндия", "Северная Европа"],
+    ["Копенгаген", "Дания", "Северная Европа"],
+    ["Рейкьявик", "Исландия", "Северная Европа"],
+    ["Париж", "Франция", "Западная Европа"],
+    ["Берлин", "Германия", "Западная Европа"],
+    ["Брюссель", "Бельгия", "Западная Европа"],
+    ["Амстердам", "Нидерланды", "Западная Европа"],
+    ["Вена", "Австрия", "Западная Европа"],
+    ["Берн", "Швейцария", "Западная Европа"],
+    ["Мадрид", "Испания", "Южная Европа"],
+    ["Лиссабон", "Португалия", "Южная Европа"],
+    ["Рим", "Италия", "Южная Европа"],
+    ["Афины", "Греция", "Южная Европа"],
+    ["Загреб", "Хорватия", "Южная Европа"],
+    ["Москва", "Россия", "Восточная Европа"],
+    ["Варшава", "Польша", "Восточная Европа"],
+    ["Прага", "Чехия", "Восточная Европа"],
+    ["Будапешт", "Венгрия", "Восточная Европа"],
+    ["Бухарест", "Румыния", "Восточная Европа"],
+    ["Киев", "Украина", "Восточная Европа"],
+    ["Рабат", "Марокко", "Северная Африка"],
+    ["Алжир", "Алжир", "Северная Африка"],
+    ["Тунис", "Тунис", "Северная Африка"],
+    ["Каир", "Египет", "Северная Африка"],
+    ["Найроби", "Кения", "Восточная Африка"],
+    ["Аддис-Абеба", "Эфиопия", "Восточная Африка"],
+    ["Кампала", "Уганда", "Восточная Африка"],
+    ["Антананариву", "Мадагаскар", "Восточная Африка"],
+    ["Аккра", "Гана", "Западная и Центральная Африка"],
+    ["Абуджа", "Нигерия", "Западная и Центральная Африка"],
+    ["Дакар", "Сенегал", "Западная и Центральная Африка"],
+    ["Яунде", "Камерун", "Западная и Центральная Африка"],
+    ["Анкара", "Турция", "Кавказ и Турция"],
+    ["Тбилиси", "Грузия", "Кавказ и Турция"],
+    ["Ереван", "Армения", "Кавказ и Турция"],
+    ["Баку", "Азербайджан", "Кавказ и Турция"],
+    ["Астана", "Казахстан", "Центральная Азия"],
+    ["Ташкент", "Узбекистан", "Центральная Азия"],
+    ["Бишкек", "Кыргызстан", "Центральная Азия"],
+    ["Эр-Рияд", "Саудовская Аравия", "Ближний Восток"],
+    ["Абу-Даби", "ОАЭ", "Ближний Восток"],
+    ["Амман", "Иордания", "Ближний Восток"],
+    ["Доха", "Катар", "Ближний Восток"],
+    ["Пекин", "Китай", "Восточная Азия"],
+    ["Токио", "Япония", "Восточная Азия"],
+    ["Сеул", "Южная Корея", "Восточная Азия"],
+    ["Улан-Батор", "Монголия", "Восточная Азия"],
+    ["Ханой", "Вьетнам", "Юго-Восточная Азия"],
+    ["Бангкок", "Таиланд", "Юго-Восточная Азия"],
+    ["Манила", "Филиппины", "Юго-Восточная Азия"],
+    ["Нью-Дели", "Индия", "Южная Азия"],
+    ["Исламабад", "Пакистан", "Южная Азия"],
+    ["Катманду", "Непал", "Южная Азия"],
+    ["Оттава", "Канада", "Северная Америка"],
+    ["Вашингтон", "США", "Северная Америка"],
+    ["Мехико", "Мексика", "Северная Америка"],
+    ["Гавана", "Куба", "Северная Америка"],
+    ["Гватемала", "Гватемала", "Северная Америка"],
+    ["Бразилиа", "Бразилия", "Юг и восток Южной Америки"],
+    ["Буэнос-Айрес", "Аргентина", "Юг и восток Южной Америки"],
+    ["Сантьяго", "Чили", "Юг и восток Южной Америки"],
+    ["Монтевидео", "Уругвай", "Юг и восток Южной Америки"],
+    ["Лима", "Перу", "Север и запад Южной Америки"],
+    ["Богота", "Колумбия", "Север и запад Южной Америки"],
+    ["Кито", "Эквадор", "Север и запад Южной Америки"],
+    ["Канберра", "Австралия", "Океания"],
+    ["Веллингтон", "Новая Зеландия", "Океания"],
+    ["Порт-Морсби", "Папуа — Новая Гвинея", "Океания"],
   ];
 
   const albumCoverCards = [
@@ -944,7 +980,93 @@
     ["Olivia Rodrigo", "SOUR · 2021", "Поп"],
     ["Lana Del Rey", "Born to Die · 2012", "Поп"],
     ["Harry Styles", "Harry’s House · 2022", "Поп"],
+    ["Madvillain", "Madvillainy · 2004", "Хип-хоп"],
+    ["Linkin Park", "Meteora · 2003", "Рок"],
+    ["Blur", "Parklife · 1994", "Рок"],
+    ["The Beatles", "Revolver · 1966", "Рок"],
+    ["The Beatles", "Sgt. Pepper’s Lonely Hearts Club Band · 1967", "Рок"],
+    ["Queen", "A Night at the Opera · 1975", "Рок"],
+    ["Queen", "The Game · 1980", "Рок"],
+    ["Pink Floyd", "Wish You Were Here · 1975", "Рок"],
+    ["Pink Floyd", "Animals · 1977", "Рок"],
+    ["Metallica", "Ride the Lightning · 1984", "Рок"],
+    ["Metallica", "Metallica · 1991", "Рок"],
+    ["Red Hot Chili Peppers", "Blood Sugar Sex Magik · 1991", "Рок"],
+    ["Red Hot Chili Peppers", "By the Way · 2002", "Рок"],
+    ["Eminem", "The Marshall Mathers LP · 2000", "Хип-хоп"],
+    ["Eminem", "The Slim Shady LP · 1999", "Хип-хоп"],
+    ["Noize MC", "Последний альбом · 2010", "Российская музыка"],
+    ["Noize MC", "Выход в город · 2021", "Российская музыка"],
+    ["Монеточка", "Раскраски для взрослых · 2018", "Российская музыка"],
+    ["Монеточка", "Декоративно-прикладное искусство · 2020", "Российская музыка"],
+    ["FEDUK", "F&Q · 2017", "Российская музыка"],
+    ["FEDUK", "ЙАЙ · 2020", "Российская музыка"],
+    ["Гуф", "Город дорог · 2007", "Российская музыка"],
+    ["Гуф", "Дома · 2009", "Российская музыка"],
+    ["CENTR", "Качели · 2007", "Российская музыка"],
+    ["CENTR", "Эфир в норме · 2008", "Российская музыка"],
   ];
+
+  // Artist name rectangles as percentages of the full album artwork.
+  const albumArtistMasks = {
+    "News of the World · 1977": [[33, 0, 34, 11]],
+    "In Utero · 1993": [[33, 2, 35, 13]],
+    "OK Computer · 1997": [[5, 16, 14.4, 3.5]],
+    "Hybrid Theory · 2000": [[4, 9, 92, 22]],
+    "American Idiot · 2004": [[4, 6, 44, 46]],
+    "Master of Puppets · 1986": [[7, 2, 88, 33]],
+    "Let It Bleed · 1969": [[2, 2, 36, 7]],
+    "All Eyez on Me · 1996": [[62, 2, 36, 22]],
+    "Ready to Die · 1994": [[18, 12, 62, 10]],
+    "Illmatic · 1994": [[54, 0, 46, 32]],
+    "The Chronic · 1992": [[10, 5, 81, 27]],
+    "The Eminem Show · 2002": [[12.2, 10, 76.8, 12], [25.5, 22, 37, 3.5]],
+    "Graduation · 2007": [[26, 3, 32, 8], [1, 93, 20, 4]],
+    "Nothing Was the Same · 2013": [[76, 90, 23, 6]],
+    "Thriller · 1982": [[3, 2, 42, 19.5]],
+    "In the Zone · 2003": [[1, 3, 31, 11]],
+    "1989 · 2014": [[7, 82, 50, 17]],
+    "21 · 2011": [[35, 79, 49, 17]],
+    "Highway to Hell · 1979": [[32, 4, 36, 14]],
+    "Californication · 1999": [[1, 3, 37, 5]],
+    "Appetite for Destruction · 1987": [[21, 5, 58, 30]],
+    "(What’s the Story) Morning Glory? · 1995": [[68, 81, 28, 16]],
+    "London Calling · 1979": [[17, 5, 40, 11]],
+    "Rumours · 1977": [[36, 5, 51, 10]],
+    "The Joshua Tree · 1987": [[91, 0, 9, 5]],
+    "The Colour and the Shape · 1997": [[6, 44, 89, 20]],
+    "The Blueprint · 2001": [[3, 3, 57, 12]],
+    "Enter the Wu-Tang (36 Chambers) · 1993": [[67, 21.5, 33, 17], [66, 79, 34, 11]],
+    "Get Rich or Die Tryin’ · 2003": [[74, 3, 25, 27]],
+    "IGOR · 2019": [[42, 95.8, 18, 3.5]],
+    "The Miseducation of Lauryn Hill · 1998": [[14, 14.8, 69, 7.6]],
+    "Pink Friday · 2010": [[4, 82, 46, 10]],
+    "Tha Carter III · 2008": [[63, 3, 35, 18]],
+    "Doggystyle · 1993": [[0, 0, 33, 17], [0, 15, 49, 20], [88, 78, 12, 7]],
+    "The Low End Theory · 1991": [[49, 61, 25, 22]],
+    "Invasion of Privacy · 2018": [[3, 10, 29, 10]],
+    "24K Magic · 2016": [[62, 11, 24, 7]],
+    "Prism · 2013": [[22, 0, 56, 11]],
+    "Arrival · 1976": [[33, 2, 16, 9]],
+    "Born to Die · 2012": [[1, 1, 98, 29]],
+    "Madvillainy · 2004": [[2, 3, 28, 7]],
+    "Meteora · 2003": [[2.6, 48.3, 43.4, 13.8]],
+    "Parklife · 1994": [[60.7, 63.5, 39.3, 23.8]],
+    "Sgt. Pepper’s Lonely Hearts Club Band · 1967": [[4, 70, 94, 17]],
+    "A Night at the Opera · 1975": [[36, 63, 28, 13]],
+    "The Game · 1980": [[36, 0, 27, 8]],
+    "Ride the Lightning · 1984": [[0, 2, 100, 35]],
+    "Metallica · 1991": [[0, 7, 56, 51]],
+    "Blood Sugar Sex Magik · 1991": [[37, 1, 12, 6], [92, 39, 8, 11], [47, 92, 14, 8], [0, 48, 7, 20]],
+    "By the Way · 2002": [[3, 0, 17, 91], [54, 0, 45, 26], [84, 28, 16, 69]],
+    "The Marshall Mathers LP · 2000": [[24, 34, 52, 10]],
+    "Последний альбом · 2010": [[11, 12, 78, 24]],
+    "F&Q · 2017": [[14, 88, 23, 5]],
+    "Город дорог · 2007": [[25, 28, 54, 26]],
+    "Дома · 2009": [[36, 5, 32, 18]],
+    "Качели · 2007": [[4, 4, 36, 34]],
+    "Эфир в норме · 2008": [[26, 11, 48, 19]],
+  };
 
   const screenshots = typeof module !== 'undefined' ? require('./game-screenshots.js') : root.GameScreenshots;
   const themes = {
@@ -1083,21 +1205,26 @@
       cardImageVersion: 2,
       cards: simpsonsCards,
     },
-    'music-rebuses': {
-      id: 'music-rebuses',
-      title: 'Музыканты по эмоджи',
-      subtitle: 'Названия групп и исполнителей в эмодзи',
-      question: 'Кто зашифрован в эмодзи?',
-      emoji: true,
-      cards: musicEmojiCards,
-    },
     'album-covers': {
       id: 'album-covers',
       title: 'Исполнитель по обложке',
       subtitle: 'Альбомы рока, хип-хопа и поп-музыки',
+      difficulty: 'сложно',
       question: 'Кто выпустил этот альбом?',
       assets: 'assets/album-covers',
+      cardImageVersion: 2,
+      artistNameMasks: albumArtistMasks,
       cards: albumCoverCards,
+    },
+    capitals: {
+      id: 'capitals',
+      title: 'Столицы',
+      subtitle: 'Столицы стран мира по карте',
+      difficulty: 'очень сложно',
+      question: 'Назовите столицу страны',
+      assets: 'assets/capitals',
+      cardImageVersion: 2,
+      cards: capitalCards,
     },
   };
   // Numeric answers refer to cards. Extra names have no image and are never dealt.
@@ -1114,16 +1241,29 @@
   ]));
   const themeIds = Object.keys(themes);
   const randomTheme = { id: 'random', title: 'Случайная', subtitle: 'Тема откроется в начале раунда.' };
-  const mixedSources = Object.values(themes).flatMap(theme => theme.cards.map((_, index) => ({ theme, index })));
+  // Keep existing mixed card IDs stable when the album deck grows.
+  const originalAlbumCardCount = 61;
+  const albumTheme = themes['album-covers'];
+  const mixedSources = Object.values(themes).flatMap(theme => {
+    const cards = theme === albumTheme ? theme.cards.slice(0, originalAlbumCardCount) : theme.cards;
+    return cards.map((_, index) => ({ theme, index }));
+  });
+  for (let index = originalAlbumCardCount; index < albumTheme.cards.length; index++) {
+    mixedSources.push({ theme: albumTheme, index });
+  }
+  const mixedIndices = Object.fromEntries(themeIds.map(id => [id, []]));
+  mixedSources.forEach(({ theme, index }, mixedIndex) => {
+    mixedIndices[theme.id][index] = mixedIndex;
+  });
   const mixedTheme = {
     id: 'mixed',
     title: 'Все темы',
     subtitle: 'Карточки из всех тем в одном раунде.',
     cards: mixedSources.map(({ theme, index }) => theme.cards[index]),
   };
-  distractors[mixedTheme.id] = mixedSources.map(({ theme, index }, mixedIndex) =>
+  distractors[mixedTheme.id] = mixedSources.map(({ theme, index }) =>
     distractors[theme.id][index].map(alternative =>
-      typeof alternative === 'number' ? mixedIndex - index + alternative : alternative));
+      typeof alternative === 'number' ? mixedIndices[theme.id][alternative] : alternative));
 
   function validAlternative(theme, card, choice) {
     return distractors[theme.id]?.[card]?.includes(choice) ?? false;
@@ -1161,11 +1301,6 @@
   function cardScreenshot(theme, index) {
     const source = cardSource(theme, index);
     return source?.theme.screenshots?.[source.index];
-  }
-
-  function cardEmoji(theme, index) {
-    const source = cardSource(theme, index);
-    return source?.theme.emoji ? source.theme.cards[source.index]?.[3] : undefined;
   }
 
   function drawTheme(excludeFootball) {
@@ -1208,6 +1343,7 @@
 
   function screenRound(state) {
     if (!awaitingFirstCard(state) || state.themeSelection !== randomTheme.id) return state;
+    if (state.mode === 'duel' && state.status !== 'ready') return { ...state, order: [] };
     return { ...state, ...deal(randomTheme.id, state.mode) };
   }
 
@@ -1271,10 +1407,6 @@
       if (feedback.correct && state.mode !== 'solo') next.active = 1 - state.active;
       if (next.index === next.order.length) return finish(next, 'deck');
       state = { ...next, status: 'running', deadline: feedback.until + next.remaining[next.active] };
-    }
-    // Only solo keeps the current card open for one last answer at zero.
-    if (state.mode !== 'solo' && state.status === 'running' && now >= state.deadline) {
-      return finish({ ...state, remaining: remainingAt(state, now), version: state.version + 1 }, 'time');
     }
     return state;
   }
@@ -1355,7 +1487,7 @@
     return transition(state, correct ? 'correct' : 'pass', now, choice);
   }
 
-  const game = { themes, randomTheme, mixedTheme, getTheme, cardSource, cardFilename, cardScreenshot, cardEmoji, durations, countdownSeconds, choicesPerCard,
+  const game = { themes, randomTheme, mixedTheme, originalAlbumCardCount, getTheme, cardSource, cardFilename, cardScreenshot, durations, countdownSeconds, choicesPerCard,
     makeRound, awaitingFirstCard, screenRound, remainingAt, settle, transition, isChoiceIndex, validAlternative, answerChoice };
   if (typeof module !== 'undefined') module.exports = game;
   else root.DuelGame = game;

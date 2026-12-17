@@ -98,11 +98,9 @@ function renderClock() {
     if (countdown.textContent !== digit) countdown.textContent = digit;
   }
   const remaining = game.remainingAt(state, now);
-  const message = $('answer-message');
-  const lastQuestion = state.mode === 'solo' && state.status === 'running' && remaining[state.active] === 0;
-  const feedback = state.status === 'feedback' ? state.feedback : null;
-  const text = feedback ? (feedback.correct ? 'Верно' : 'Неверно') :
-    lastQuestion ? 'Время вышло. Последний вопрос' : '';
+  const message = $('last-question-message');
+  const lastQuestion = state.status === 'running' && remaining[state.active] === 0;
+  const text = lastQuestion ? 'Время вышло. Последний вопрос' : '';
   if (message.textContent !== text) message.textContent = text;
   timers.forEach(({ time, meter, timer }, index) => {
     if (timer.hidden) return;
@@ -142,35 +140,53 @@ function cardImagePath(theme, card) {
   const { theme: source, index } = game.cardSource(theme, card);
   const screenshots = game.cardScreenshot(theme, card);
   if (screenshots) return screenshots[0];
-  if (!source.assets) return null;
   const path = `${source.assets}/${game.cardFilename(source, index)}`;
   return source.cardImageVersion ? `${path}?v=${source.cardImageVersion}` : path;
 }
 
 function preloadCard(theme, card) {
-  const url = cardImagePath(theme, card);
-  if (!url) return;
   const image = new Image();
   image.referrerPolicy = 'no-referrer';
+  image.src = cardImagePath(theme, card);
+}
+
+function showMaskedAlbumCover(art, url, regions) {
+  const frame = document.createElement('div');
+  frame.className = 'masked-album-cover';
+  frame.hidden = true;
+  const image = new Image();
+  image.alt = '';
+  frame.append(image);
+  for (const [left, top, width, height] of regions) {
+    const mask = document.createElement('span');
+    mask.className = 'artist-name-blur';
+    mask.style.left = left + '%';
+    mask.style.top = top + '%';
+    mask.style.width = width + '%';
+    mask.style.height = height + '%';
+    frame.append(mask);
+  }
+  image.addEventListener('load', () => {
+    frame.style.setProperty('--album-aspect', image.naturalWidth / image.naturalHeight);
+    frame.hidden = false;
+  }, { once: true });
+  art.append(frame);
   image.src = url;
 }
 
-function showCardArt(theme, card, image, emoji) {
+function showCardImage(theme, card, url) {
   const arena = $('arena');
   const art = $('question-art');
   const sources = game.cardScreenshot(theme, card);
-  art.dataset.theme = game.cardSource(theme, card).theme.id;
-  art.style.backgroundImage = image && !sources ? `url('${image}')` : '';
+  const { theme: source, index } = game.cardSource(theme, card);
+  const artistMasks = source.artistNameMasks?.[source.cards[index][1]];
+  art.dataset.theme = source.id;
+  art.style.backgroundImage = sources || artistMasks ? '' : `url('${url}')`;
   art.replaceChildren();
-  if (emoji) {
-    art.append(...emoji.split(' ').map(symbol => {
-      const glyph = document.createElement('span');
-      glyph.textContent = symbol;
-      return glyph;
-    }));
-  }
-  art.setAttribute('aria-label', emoji ?? 'Изображение на карточке');
+  const imageLabel = source.id === 'capitals' ? source.cards[index][1] : 'Изображение на карточке';
+  art.setAttribute('aria-label', imageLabel);
   arena.classList.toggle('is-loading-screenshot', Boolean(sources));
+  if (artistMasks) showMaskedAlbumCover(art, url, artistMasks);
   if (!sources) return;
 
   const status = document.createElement('p');
@@ -238,14 +254,13 @@ function render(next) {
   const card = state.order[state.index];
   const theme = game.getTheme(state.theme);
   const image = card === undefined ? null : cardImagePath(theme, card);
-  const emoji = game.cardEmoji(theme, card);
-  const art = emoji ?? image;
   const mode = solo ? 'Соло' : state.mode === 'online' ? 'Дуэль по ссылке' : 'Дуэль с ведущим';
   const title = theme === game.mixedTheme && state.excludeFootball ? 'Микс без футбола' : theme.title;
   $('arena-title').textContent = `${mode} — ${title}`;
   $('arena').dataset.themeSelection = state.themeSelection ?? state.theme;
   if (feedback) $('arena').dataset.answerResult = feedback.correct ? 'correct' : 'incorrect';
   else delete $('arena').dataset.answerResult;
+  $('feedback-announcement').textContent = feedback ? (feedback.correct ? 'Верно' : 'Неверно') : '';
 
   timers.forEach(({ name, status, timer }, index) => {
     timer.hidden = index >= state.names.length;
@@ -257,24 +272,33 @@ function render(next) {
     status.textContent = solo || finished || countingDown ? '' : active ? 'Ход игрока' : 'Ожидает хода';
   });
 
-  const showArt = art !== null && (showingCard || (paused && !game.awaitingFirstCard(state)));
-  $('question').classList.toggle('has-image', showArt);
+  const showImage = image !== null && (showingCard || (paused && !game.awaitingFirstCard(state)));
+  $('question').classList.toggle('has-image', showImage);
   $('question').classList.toggle('is-countdown', countingDown);
   $('question').classList.toggle('is-paused', paused);
   $('question').classList.toggle('is-finished', finished);
-  $('question-art').hidden = !showArt;
-  if (showArt && art !== loadedCard) {
-    showCardArt(theme, card, image, emoji);
-    loadedCard = art;
+  $('question-art').hidden = !showImage;
+  const cardPrompt = $('card-prompt');
+  cardPrompt.hidden = role !== 'screen' || !showImage || !showingCard;
+  if (!cardPrompt.hidden) {
+    cardPrompt.dataset.player = state.active + 1;
+    $('card-prompt-text').textContent = cardQuestion(theme, card);
+  }
+  if (showImage && image !== loadedCard) {
+    showCardImage(theme, card, image);
+    loadedCard = image;
   }
   const beforeRound = game.awaitingFirstCard(state);
-  if (!finished && art && (!beforeRound || state.themeSelection !== game.randomTheme.id)) {
+  if (!finished && image && (!beforeRound || state.themeSelection !== game.randomTheme.id)) {
     if (beforeRound) preloadCard(theme, card);
     const nextCard = state.order[state.index + 1];
     if (nextCard !== undefined) preloadCard(theme, nextCard);
   }
   $('question-copy').hidden = showingCard || countingDown;
-  $('round-countdown').hidden = !countingDown;
+  $('countdown-display').hidden = !countingDown;
+  const countdownTheme = $('countdown-theme');
+  countdownTheme.hidden = !countingDown || role !== 'screen' || theme === game.randomTheme;
+  if (!countdownTheme.hidden) countdownTheme.textContent = title;
   $('round-results').hidden = !finished;
 
   if (ready) {
